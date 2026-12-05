@@ -1,5 +1,8 @@
 <Solution>
   <Folder Name="/NotificationService/" />
+  <Folder Name="/NotificationService/Domain/">
+    <Project Path="NotificationService/Domain/WhatCouldPossiblyGoWrong.NotificationService.Domain.csproj" />
+  </Folder>
   <Folder Name="/Shared/" />
   <Folder Name="/Shared/HostSide/" />
   <Folder Name="/Shared/HostSide/SignalR/">
@@ -34,4 +37,5 @@
     <File Path="nuget.config" />
     <File Path="roslynator.config" />
   </Folder>
+  <Folder Name="/Static/" />
 </Solution>
