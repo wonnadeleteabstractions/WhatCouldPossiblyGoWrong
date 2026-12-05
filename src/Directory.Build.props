@@ -1,0 +1,19 @@
+<Project>
+  <!-- See https://aka.ms/dotnet/msbuild/customize for more details on customizing your build -->
+  <PropertyGroup>
+	<TargetFramework>net11.0</TargetFramework>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<UseArtifactsOutput>true</UseArtifactsOutput>
+	<Nullable>enable</Nullable>
+	<AnalysisLevel>latest</AnalysisLevel>
+	<AnalysisMode>Recommended</AnalysisMode>
+	<EnableNETAnalyzers>true</EnableNETAnalyzers>
+	<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+	<!-- Enable Runtime Async support -->
+	<Features>$(Features);runtime-async=on</Features>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)roslynator.config" />
+  </ItemGroup>
+</Project>
