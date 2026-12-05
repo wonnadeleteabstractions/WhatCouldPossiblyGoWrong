@@ -1,5 +1,10 @@
 <Solution>
+  <Folder Name="/NotificationService/" />
   <Folder Name="/Shared/" />
+  <Folder Name="/Shared/HostSide/" />
+  <Folder Name="/Shared/HostSide/SignalR/">
+    <Project Path="Shared/HostSide/SignalR/WhatCouldPossiblyGoWrong.Shared.HostSide.SignalR.csproj" />
+  </Folder>
   <Folder Name="/Shared/Postgres/" />
   <Folder Name="/Shared/Postgres/Abstractions/">
     <Project Path="Shared/Postgres/Abstractions/WhatCouldPossiblyGoWrong.Shared.Postgres.Abstractions.csproj" />
