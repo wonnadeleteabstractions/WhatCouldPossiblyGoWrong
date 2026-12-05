@@ -1,8 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Infrastructure;
+using WhatCouldPossiblyGoWrong.Shared.Postgres.Configurations.Conventions;
 using WhatCouldPossiblyGoWrong.Shared.Postgres.Configurations.Interceptors;
 
 namespace WhatCouldPossiblyGoWrong.Shared.Postgres.Configurations;
@@ -10,9 +12,6 @@ namespace WhatCouldPossiblyGoWrong.Shared.Postgres.Configurations;
 /// <summary>
 ///     An abstract base class for configuring a DbContext with PostgreSQL settings.
 /// </summary>
-/// <remarks>
-///     See <c>Configurations\README.md</c> for EF Core performance tuning recommendations.
-/// </remarks>
 /// <typeparam name="TDbContext">The type of the DbContext.</typeparam>
 public abstract class DbContextConfiguratorBase<TDbContext>(
     IConfiguration configuration,
@@ -23,7 +22,7 @@ public abstract class DbContextConfiguratorBase<TDbContext>(
     /// <summary>
     ///     Used to create a DbContext configuration based on the provided template.
     /// </summary>
-    protected abstract DbContextSettings ConfigureSettings(DbContextSettings blueprint);
+    protected abstract DbContextSettings ConfigureSettings(DbContextSettings settings);
 
     /// <summary>
     ///     Provides a collection of interceptors for tooling purposes.
@@ -44,12 +43,12 @@ public abstract class DbContextConfiguratorBase<TDbContext>(
         DbContextOptionsBuilder<TDbContext> optionsBuilder,
         Action<NpgsqlDbContextOptionsBuilder> optionsAction)
     {
-        var blueprint = ConfigureSettings(new DbContextSettings());
-        var connectionString = configuration.GetConnectionString(blueprint.ConnectionString);
+        var settings = ConfigureSettings(new DbContextSettings());
+        var connectionString = configuration.GetConnectionString(settings.ConnectionString);
 
         if (string.IsNullOrWhiteSpace(connectionString))
         {
-            throw new InvalidOperationException($"Connection string '{blueprint.ConnectionString}' could not be found.");
+            throw new InvalidOperationException($"Connection string '{settings.ConnectionString}' could not be found.");
         }
 
         // It is better to use the configuration that is defined by default; it is selected with optimality.
@@ -58,29 +57,33 @@ public abstract class DbContextConfiguratorBase<TDbContext>(
             .UseNpgsql(connectionString, builder =>
             {
                 builder
-                    .CommandTimeout(blueprint.CommandTimeout)
-                    .MaxBatchSize(blueprint.MaxBatchSize)
+                    .CommandTimeout(settings.CommandTimeout)
+                    .MaxBatchSize(settings.MaxBatchSize)
+                    .UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)
                     .EnableRetryOnFailure(
-                        maxRetryCount: blueprint.MaxRetryCount,
-                        maxRetryDelay: blueprint.MaxRetryDelay,
+                        maxRetryCount: settings.MaxRetryCount,
+                        maxRetryDelay: settings.MaxRetryDelay,
                         errorCodesToAdd: null);
 
                 optionsAction(builder);
             })
-            .UseNamingStyle(blueprint.NamingStyle)
+            .UseNamingStyle(settings.NamingStyle)
             .AddInterceptors(
             [
                 ..Tooling(),
                 new SlowDbCommandInterceptor(
                     loggerFactory.CreateLogger<SlowDbCommandInterceptor>(),
-                    blueprint.SlowQueryThreshold)
+                    settings.SlowQueryThreshold)
             ]);
 
-        if (blueprint.SensitiveDataLogging)
+        ((IDbContextOptionsBuilderInfrastructure)optionsBuilder)
+            .AddOrUpdateExtension(new UtcDateTimeOffsetOptionsExtension());
+
+        if (settings.SensitiveDataLogging)
         {
             optionsBuilder.EnableSensitiveDataLogging();
         }
-        if (blueprint.DetailedErrorsEnabled)
+        if (settings.DetailedErrorsEnabled)
         {
             optionsBuilder.EnableDetailedErrors();
         }

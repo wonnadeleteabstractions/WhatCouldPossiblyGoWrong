@@ -14,6 +14,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <AdditionalFiles Include="$(MSBuildThisFileDirectory)roslynator.config" />
+	  <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory)roslynator.config" />
   </ItemGroup>
 </Project>
