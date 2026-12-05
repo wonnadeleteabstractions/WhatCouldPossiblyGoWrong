@@ -5,6 +5,9 @@ using WhatCouldPossiblyGoWrong.Shared.Postgres.Configurations;
 
 namespace WhatCouldPossiblyGoWrong.Shared.Postgres.Registration;
 
+/// <summary>
+///     Registers Postgres services.
+/// </summary>
 public static class PostgresRegistrar
 {
     public const int DbContextPoolSize = 128;
