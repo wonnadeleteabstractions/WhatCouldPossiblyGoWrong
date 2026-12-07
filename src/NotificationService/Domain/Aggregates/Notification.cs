@@ -16,16 +16,16 @@ public sealed class Notification
     public NotificationId Id { get; }
 
     /// <summary>Identifier of the recipient user.</summary>
-    public NotificationId RecipientUserId { get; }
+    public RecipientUserId RecipientUserId { get; }
 
     /// <summary>Optional identifier of the source entity that triggered the notification.</summary>
-    public NotificationSourceId? SourceId { get; }
+    public NotificationSourceId SourceId { get; }
 
     /// <summary>Optional type of the source entity.</summary>
-    public NotificationSourceType? SourceType { get; }
+    public NotificationSourceType SourceType { get; }
 
     /// <summary>Optional template key used for rendering.</summary>
-    public NotificationTemplateKey? TemplateKey { get; }
+    public NotificationTemplateKey TemplateKey { get; }
 
     /// <summary>Notification title.</summary>
     public NotificationTitle Title { get; }
@@ -36,8 +36,11 @@ public sealed class Notification
     /// <summary>Additional metadata payload for templates or clients.</summary>
     public IReadOnlyDictionary<string, string> Data { get; } = new Dictionary<string, string>();
 
+    /// <summary>Relative route of the client that opens the subject of the notification.</summary>
+    public NotificationLink? Link { get; private set; }
+
     /// <summary>Current lifecycle status of the notification.</summary>
-    public NotificationStatus Status { get; private set; }
+    public NotificationStatus Status { get; set; }
 
     /// <summary>Severity level of the notification.</summary>
     public NotificationSeverity Severity { get; }
@@ -72,22 +75,17 @@ public sealed class Notification
     /// </summary>
     private Notification(
         NotificationId id,
-        NotificationId recipientUserId,
+        RecipientUserId recipientUserId,
         NotificationTitle title,
         NotificationContent content,
         NotificationSeverity severity,
         UtcTimestamp createdAt,
-        NotificationSourceId? sourceId,
-        NotificationSourceType? sourceType,
-        NotificationTemplateKey? templateKey,
+        NotificationSourceId sourceId,
+        NotificationSourceType sourceType,
+        NotificationTemplateKey templateKey,
+        NotificationLink? link,
         IReadOnlyDictionary<string, string> data)
     {
-        if (sourceId.HasValue != sourceType.HasValue)
-        {
-            throw new NotificationException(
-                "Notification source details are incomplete. Please provide both the source identifier and its type, or leave both empty.");
-        }
-
         Id = id;
         RecipientUserId = recipientUserId;
         Title = title;
@@ -98,6 +96,7 @@ public sealed class Notification
         SourceId = sourceId;
         SourceType = sourceType;
         TemplateKey = templateKey;
+        Link = link;
         Data = data;
         Status = NotificationStatus.Active;
     }
@@ -112,9 +111,10 @@ public sealed class Notification
         string content,
         NotificationSeverity severity,
         DateTimeOffset createdAt,
-        Guid? sourceId = null,
-        string? sourceType = null,
-        string? templateKey = null,
+        Guid sourceId,
+        string sourceType,
+        string templateKey,
+        string? link = null,
         IReadOnlyDictionary<string, string>? data = null)
     {
         var metadata = data is null
@@ -123,15 +123,30 @@ public sealed class Notification
 
         return new Notification(
             NotificationId.Of(id),
-            NotificationId.Of(recipientUserId),
+            RecipientUserId.Of(recipientUserId),
             NotificationTitle.Of(title),
             NotificationContent.Of(content),
             severity,
             UtcTimestamp.Of(createdAt),
-            sourceId.HasValue ? NotificationSourceId.Of(sourceId.Value) : null,
-            sourceType is not null ? NotificationSourceType.Of(sourceType) : null,
-            templateKey is not null ? NotificationTemplateKey.Of(templateKey) : null,
+            NotificationSourceId.Of(sourceId),
+            NotificationSourceType.Of(sourceType),
+            NotificationTemplateKey.Of(templateKey),
+            link is not null ? NotificationLink.Of(link) : null,
             metadata);
+    }
+
+    /// <summary>
+    ///     Updates the relative client route of the notification.
+    /// </summary>
+    public void SetLink(string? link)
+    {
+        if (Status is NotificationStatus.Deleted)
+        {
+            throw new NotificationException(
+                "This notification has been deleted and its link can no longer be changed.");
+        }
+
+        Link = link is not null ? NotificationLink.Of(link) : null;
     }
 
     /// <summary>
@@ -192,7 +207,7 @@ public sealed class Notification
     /// <summary>
     ///     Soft-deletes the notification.
     /// </summary>
-    public void SoftDelete(DateTimeOffset deletedAt)
+    public void Remove(DateTimeOffset deletedAt)
     {
         if (Status is NotificationStatus.Deleted)
         {

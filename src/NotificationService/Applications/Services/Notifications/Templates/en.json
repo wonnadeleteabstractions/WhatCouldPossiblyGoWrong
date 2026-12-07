@@ -1,0 +1,8 @@
+﻿{
+  "texts": {
+    "test.catalog": {
+      "title": "Test message",
+      "body": "{{UserName}}, {{Message}}"
+    }
+  }
+}

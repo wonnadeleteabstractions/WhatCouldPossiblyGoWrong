@@ -1,9 +1,20 @@
 <Solution>
   <Folder Name="/NotificationService/" />
+  <Folder Name="/NotificationService/Applications/" />
+  <Folder Name="/NotificationService/Applications/Services/">
+    <Project Path="NotificationService/Applications/Services/WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.csproj" />
+  </Folder>
+  <Folder Name="/NotificationService/Contracts/">
+    <Project Path="NotificationService/Contracts/WhatCouldPossiblyGoWrong.NotificationService.Contracts.csproj" />
+  </Folder>
   <Folder Name="/NotificationService/Domain/">
     <Project Path="NotificationService/Domain/WhatCouldPossiblyGoWrong.NotificationService.Domain.csproj" />
   </Folder>
   <Folder Name="/Shared/" />
+  <Folder Name="/Shared/Common/" />
+  <Folder Name="/Shared/Common/Pagination/">
+    <Project Path="Shared/Common/Pagination/WhatCouldPossiblyGoWrong.Shared.Common.Pagination.csproj" />
+  </Folder>
   <Folder Name="/Shared/HostSide/" />
   <Folder Name="/Shared/HostSide/SignalR/">
     <Project Path="Shared/HostSide/SignalR/WhatCouldPossiblyGoWrong.Shared.HostSide.SignalR.csproj" />
