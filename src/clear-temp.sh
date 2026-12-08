@@ -2,7 +2,14 @@
 # clean-dotnet.sh - removes temporary files and build artifacts of .NET projects
 #
 # Usage:
-#   ./clean-dotnet.sh [path] [--dry-run] [--deep] [--yes] [--no-pause]
+#   ./clean-dotnet.sh [path] [options]
+#
+# Options:
+#   --dry-run    Only list what would be deleted.
+#   --deep       Also remove .vs, BenchmarkDotNet.Artifacts and *.user.
+#   -y, --yes    Do not ask for confirmation.
+#   --no-pause   Do not wait for a key press before exiting.
+#   -h, --help   Show this help.
 set -euo pipefail
 
 ROOT="."
@@ -11,7 +18,6 @@ DEEP=0
 ASSUME_YES=0
 PAUSE=1
 
-# Wait for a key press before the script exits (on any exit path)
 pause_on_exit() {
   if (( PAUSE )) && [[ -t 0 ]]; then
     echo
@@ -21,15 +27,19 @@ pause_on_exit() {
 }
 trap pause_on_exit EXIT
 
+usage() {
+  awk 'NR > 1 { if (/^#/) { sub(/^# ?/, ""); print } else exit }' "$0"
+}
+
 for arg in "$@"; do
   case "$arg" in
-    --dry-run) DRY_RUN=1 ;;
-    --deep)    DEEP=1 ;;
-    --yes|-y)  ASSUME_YES=1 ;;
+    --dry-run)  DRY_RUN=1 ;;
+    --deep)     DEEP=1 ;;
+    --yes|-y)   ASSUME_YES=1 ;;
     --no-pause) PAUSE=0 ;;
-    -h|--help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
-    -*)        echo "Unknown option: $arg" >&2; exit 1 ;;
-    *)         ROOT="$arg" ;;
+    -h|--help)  usage; exit 0 ;;
+    -*)         echo "Unknown option: $arg" >&2; exit 1 ;;
+    *)          ROOT="$arg" ;;
   esac
 done
 
@@ -38,7 +48,6 @@ ROOT="$(cd "$ROOT" && pwd)"
 
 TARGETS=()
 
-# Does the directory contain a project file? (protects unrelated bin/obj folders)
 has_project() {
   local d="$1"
   compgen -G "$d/*.csproj"  >/dev/null || \
@@ -47,7 +56,6 @@ has_project() {
   compgen -G "$d/*.vcxproj" >/dev/null
 }
 
-# 1) bin/ and obj/ next to a project file
 while IFS= read -r -d '' dir; do
   if has_project "$(dirname "$dir")"; then
     TARGETS+=("$dir")
@@ -55,18 +63,15 @@ while IFS= read -r -d '' dir; do
 done < <(find "$ROOT" \( -name .git -o -name node_modules \) -prune -o \
               -type d \( -name bin -o -name obj \) -print0 -prune)
 
-# 2) TestResults (anywhere)
 while IFS= read -r -d '' dir; do
   TARGETS+=("$dir")
 done < <(find "$ROOT" \( -name .git -o -name node_modules \) -prune -o \
               -type d -name TestResults -print0 -prune)
 
-# 3) artifacts/
 if [[ -d "$ROOT/artifacts" ]]; then
   TARGETS+=("$ROOT/artifacts")
 fi
 
-# 4) Deep clean
 if (( DEEP )); then
   while IFS= read -r -d '' p; do
     TARGETS+=("$p")

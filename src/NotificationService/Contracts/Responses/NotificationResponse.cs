@@ -1,5 +1,8 @@
 ﻿namespace WhatCouldPossiblyGoWrong.NotificationService.Contracts.Responses;
 
+/// <summary>
+///     Represents a notification response.
+/// </summary>
 public sealed record NotificationResponse(
     Guid Id,
     Guid RecipientUserId,

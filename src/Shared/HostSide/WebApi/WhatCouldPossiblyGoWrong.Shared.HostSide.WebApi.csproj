@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="FluentValidation" />
+		<PackageReference Include="Microsoft.AspNetCore.Http" />
+		<PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+		<PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" />
+		<PackageReference Include="Microsoft.OpenApi" />
+		<PackageReference Include="Npgsql" />
+		<PackageReference Include="Serilog.AspNetCore" />
+		<PackageReference Include="Serilog.Enrichers.Environment" />
+		<PackageReference Include="Serilog.Enrichers.Process" />
+		<PackageReference Include="Serilog.Enrichers.Thread" />
+		<PackageReference Include="Serilog.Settings.Configuration" />
+		<PackageReference Include="Serilog.Sinks.Console" />
+		<PackageReference Include="Serilog.Sinks.Seq" />
+		<PackageReference Include="Swashbuckle.AspNetCore" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" />
+	</ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\Authorization\WhatCouldPossiblyGoWrong.Shared.Common.Authorization.csproj" />
+    <ProjectReference Include="..\..\Common\Domain\WhatCouldPossiblyGoWrong.Shared.Common.Domain.csproj" />
+    <ProjectReference Include="..\..\Common\Exceptions\WhatCouldPossiblyGoWrong.Shared.Common.Exceptions.csproj" />
+    <ProjectReference Include="..\..\Common\Utilities\WhatCouldPossiblyGoWrong.Shared.Common.Utilities.csproj" />
+    <ProjectReference Include="..\RateLimit\WhatCouldPossiblyGoWrong.Shared.HostSide.RateLimit.csproj" />
+  </ItemGroup>
+
+</Project>

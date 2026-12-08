@@ -1,0 +1,11 @@
+@WhatCouldPossiblyGoWrong.NotificationServer.HostSide.WebApi_HostAddress = http://localhost:5263
+
+GET {{WhatCouldPossiblyGoWrong.NotificationServer.HostSide.WebApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{WhatCouldPossiblyGoWrong.NotificationServer.HostSide.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

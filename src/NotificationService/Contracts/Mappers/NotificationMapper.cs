@@ -2,8 +2,15 @@
 using WhatCouldPossiblyGoWrong.NotificationService.Domain.Aggregates;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Contracts.Mappers;
+
+/// <summary>
+///     Provides mappings between notification domain entities and response contracts.
+/// </summary>
 public static class NotificationMapper
 {
+    /// <summary>
+    ///     Maps a notification to its response representation.
+    /// </summary>
     public static NotificationResponse ToResponse(this Notification notification) =>
         new(
             notification.Id.Value,

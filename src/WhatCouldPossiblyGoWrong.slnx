@@ -1,6 +1,9 @@
 <Solution>
   <Folder Name="/NotificationService/" />
   <Folder Name="/NotificationService/Applications/" />
+  <Folder Name="/NotificationService/Applications/Handlers/">
+    <Project Path="NotificationService/Applications/Handlers/WhatCouldPossiblyGoWrong.NotificationService.Applications.Handlers.csproj" />
+  </Folder>
   <Folder Name="/NotificationService/Applications/Services/">
     <Project Path="NotificationService/Applications/Services/WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.csproj" />
   </Folder>
@@ -9,6 +12,10 @@
   </Folder>
   <Folder Name="/NotificationService/Domain/">
     <Project Path="NotificationService/Domain/WhatCouldPossiblyGoWrong.NotificationService.Domain.csproj" />
+  </Folder>
+  <Folder Name="/NotificationService/HostSide/" />
+  <Folder Name="/NotificationService/HostSide/WebApi/">
+    <Project Path="NotificationService/HostSide/WebApi/WhatCouldPossiblyGoWrong.NotificationServer.HostSide.WebApi.csproj" />
   </Folder>
   <Folder Name="/Shared/" />
   <Folder Name="/Shared/Common/" />
@@ -24,6 +31,9 @@
   <Folder Name="/Shared/Common/Pagination/">
     <Project Path="Shared/Common/Pagination/WhatCouldPossiblyGoWrong.Shared.Common.Pagination.csproj" />
   </Folder>
+  <Folder Name="/Shared/Common/Utilities/">
+    <Project Path="Shared/Common/Utilities/WhatCouldPossiblyGoWrong.Shared.Common.Utilities.csproj" />
+  </Folder>
   <Folder Name="/Shared/Cqs/" />
   <Folder Name="/Shared/Cqs/Abstractions/">
     <Project Path="Shared/Cqs/Abstractions/WhatCouldPossiblyGoWrong.Shared.Cqs.Abstractions.csproj" />
@@ -35,8 +45,17 @@
     <Project Path="Shared/Cqs/Contracts/WhatCouldPossiblyGoWrong.Shared.Cqs.Contracts.csproj" />
   </Folder>
   <Folder Name="/Shared/HostSide/" />
+  <Folder Name="/Shared/HostSide/Endpoints/">
+    <Project Path="Shared/HostSide/Endpoints/WhatCouldPossiblyGoWrong.Shared.HostSide.Endpoints.csproj" />
+  </Folder>
+  <Folder Name="/Shared/HostSide/RateLimit/">
+    <Project Path="Shared/HostSide/RateLimit/WhatCouldPossiblyGoWrong.Shared.HostSide.RateLimit.csproj" />
+  </Folder>
   <Folder Name="/Shared/HostSide/SignalR/">
     <Project Path="Shared/HostSide/SignalR/WhatCouldPossiblyGoWrong.Shared.HostSide.SignalR.csproj" />
+  </Folder>
+  <Folder Name="/Shared/HostSide/WebApi/">
+    <Project Path="Shared/HostSide/WebApi/WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.csproj" />
   </Folder>
   <Folder Name="/Shared/Postgres/" />
   <Folder Name="/Shared/Postgres/Abstractions/">
