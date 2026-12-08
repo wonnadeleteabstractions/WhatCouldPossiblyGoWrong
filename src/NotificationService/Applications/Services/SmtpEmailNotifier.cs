@@ -8,6 +8,7 @@ using System.Net.Sockets;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Options;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Templates;
+using WhatCouldPossiblyGoWrong.Shared.Common.Exceptions.Integration;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services;
 
@@ -40,12 +41,12 @@ public sealed class SmtpEmailNotifier(
         catch (AuthenticationException exception)
         {
             logger.LogError(exception, "Email {Template} could not be delivered over SMTP.", template);
-            throw new InvalidOperationException("SMTP server rejected the credentials.");
+            throw new ExternalAuthException("SMTP server rejected the credentials.");
         }
         catch (TimeoutException exception)
         {
             logger.LogError(exception, "Email {Template} could not be delivered over SMTP.", template);
-            throw new InvalidOperationException("SMTP server did not respond in time.");
+            throw new ExternalTimeoutException("SMTP server did not respond in time.");
         }
         catch (Exception exception) when (exception is CommandException
             or ProtocolException
@@ -54,7 +55,7 @@ public sealed class SmtpEmailNotifier(
             or IOException)
         {
             logger.LogError(exception, "Email {Template} could not be delivered over SMTP.", template);
-            throw new InvalidOperationException("SMTP server is unavailable or rejected the email.");
+            throw new ExternalUnavailableException("SMTP server is unavailable or rejected the email.");
         }
 
         logger.LogInformation("Email {Template} sent with message {MessageId}", template, message.MessageId);

@@ -101,6 +101,15 @@ public static class CqsRegistrar
         }
 
         /// <summary>
+        ///     Registers the transactional pipeline behavior.
+        /// </summary>
+        public IServiceCollection AddTransactionalBehavior()
+        {
+            services.TryAddEnumerable(ServiceDescriptor.Transient(typeof(IPipelineBehavior<,>), typeof(TransactionalBehavior<,>)));
+            return services;
+        }
+
+        /// <summary>
         ///     Registers the authorization pipeline behavior.
         /// </summary>
         public IServiceCollection AddAuthorizationBehavior()

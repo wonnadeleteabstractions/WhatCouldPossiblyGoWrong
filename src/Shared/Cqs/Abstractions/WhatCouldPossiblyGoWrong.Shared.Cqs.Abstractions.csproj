@@ -7,6 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Common\Authorization\WhatCouldPossiblyGoWrong.Shared.Common.Authorization.csproj" />
+    <ProjectReference Include="..\..\Common\Exceptions\WhatCouldPossiblyGoWrong.Shared.Common.Exceptions.csproj" />
     <ProjectReference Include="..\Contracts\WhatCouldPossiblyGoWrong.Shared.Cqs.Contracts.csproj" />
   </ItemGroup>
 

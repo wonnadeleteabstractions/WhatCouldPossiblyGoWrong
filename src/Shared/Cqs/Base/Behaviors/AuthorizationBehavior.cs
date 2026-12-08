@@ -1,4 +1,6 @@
 ﻿using MediatR;
+using WhatCouldPossiblyGoWrong.Shared.Common.Authorization;
+using WhatCouldPossiblyGoWrong.Shared.Common.Exceptions.Client;
 using WhatCouldPossiblyGoWrong.Shared.Cqs.Abstractions.Handlers;
 
 namespace WhatCouldPossiblyGoWrong.Shared.Cqs.Behaviors;

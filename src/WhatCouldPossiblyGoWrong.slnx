@@ -12,6 +12,15 @@
   </Folder>
   <Folder Name="/Shared/" />
   <Folder Name="/Shared/Common/" />
+  <Folder Name="/Shared/Common/Authorization/">
+    <Project Path="Shared/Common/Authorization/WhatCouldPossiblyGoWrong.Shared.Common.Authorization.csproj" />
+  </Folder>
+  <Folder Name="/Shared/Common/Domain/">
+    <Project Path="Shared/Common/Domain/WhatCouldPossiblyGoWrong.Shared.Common.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Shared/Common/Exceptions/">
+    <Project Path="Shared/Common/Exceptions/WhatCouldPossiblyGoWrong.Shared.Common.Exceptions.csproj" />
+  </Folder>
   <Folder Name="/Shared/Common/Pagination/">
     <Project Path="Shared/Common/Pagination/WhatCouldPossiblyGoWrong.Shared.Common.Pagination.csproj" />
   </Folder>
@@ -58,5 +67,4 @@
     <File Path="nuget.config" />
     <File Path="roslynator.config" />
   </Folder>
-  <Folder Name="/Static/" />
 </Solution>

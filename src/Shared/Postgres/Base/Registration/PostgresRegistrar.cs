@@ -1,6 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using System.Reflection;
 using WhatCouldPossiblyGoWrong.Shared.Postgres.Abstractions.Repositories;
+using WhatCouldPossiblyGoWrong.Shared.Postgres.Abstractions.Transactions;
 using WhatCouldPossiblyGoWrong.Shared.Postgres.Configurations;
 
 namespace WhatCouldPossiblyGoWrong.Shared.Postgres.Registration;
@@ -72,6 +74,21 @@ public static class PostgresRegistrar
             configureRepository(services);
 
             return services;
+        }
+
+        /// <summary>
+        ///     Registers the transactional scope.
+        /// </summary>
+        public IServiceCollection AddTransactionalScope<TDbContext>(
+            Assembly handlersAssembly,
+            TransactionMode mode = TransactionMode.Transaction)
+            where TDbContext : DbContext
+        {
+            ArgumentNullException.ThrowIfNull(handlersAssembly);
+
+            return services.AddKeyedScoped<ITransactionalScope>(
+                handlersAssembly,
+                (provider, _) => new DefaultTransactionalScope(provider.GetRequiredService<TDbContext>(), mode));
         }
 
         /// <summary>

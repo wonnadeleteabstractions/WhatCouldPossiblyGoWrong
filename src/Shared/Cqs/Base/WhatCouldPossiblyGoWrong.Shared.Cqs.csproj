@@ -14,6 +14,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Common\Authorization\WhatCouldPossiblyGoWrong.Shared.Common.Authorization.csproj" />
+    <ProjectReference Include="..\..\Common\Exceptions\WhatCouldPossiblyGoWrong.Shared.Common.Exceptions.csproj" />
+    <ProjectReference Include="..\..\Postgres\Abstractions\WhatCouldPossiblyGoWrong.Shared.Postgres.Abstractions.csproj" />
     <ProjectReference Include="..\Abstractions\WhatCouldPossiblyGoWrong.Shared.Cqs.Abstractions.csproj" />
   </ItemGroup>
 

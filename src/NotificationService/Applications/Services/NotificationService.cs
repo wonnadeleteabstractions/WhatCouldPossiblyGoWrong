@@ -8,6 +8,7 @@ using WhatCouldPossiblyGoWrong.NotificationService.Contracts.Responses;
 using WhatCouldPossiblyGoWrong.NotificationService.Domain.Aggregates;
 using WhatCouldPossiblyGoWrong.NotificationService.Domain.Enums;
 using WhatCouldPossiblyGoWrong.NotificationService.Domain.ValueObjects;
+using WhatCouldPossiblyGoWrong.Shared.Common.Exceptions.Client;
 using WhatCouldPossiblyGoWrong.Shared.Common.Pagination;
 using WhatCouldPossiblyGoWrong.Shared.Postgres.Abstractions.Repositories;
 
@@ -267,7 +268,7 @@ public sealed class NotificationService(
         return await notificationRepository
             .Where(n => n.Id == nid && n.RecipientUserId == rid)
             .SingleOrDefaultAsync(cancellationToken)
-            ?? throw new InvalidOperationException($"Notification {notificationId} was not found.");
+            ?? throw new NotFoundException($"Notification {notificationId} was not found.");
     }
 
     private static Expression<Func<Notification, bool>> CanBeMarkedAsRead(UtcTimestamp readAt) =>
