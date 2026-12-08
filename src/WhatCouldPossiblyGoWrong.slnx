@@ -15,6 +15,16 @@
   <Folder Name="/Shared/Common/Pagination/">
     <Project Path="Shared/Common/Pagination/WhatCouldPossiblyGoWrong.Shared.Common.Pagination.csproj" />
   </Folder>
+  <Folder Name="/Shared/Cqs/" />
+  <Folder Name="/Shared/Cqs/Abstractions/">
+    <Project Path="Shared/Cqs/Abstractions/WhatCouldPossiblyGoWrong.Shared.Cqs.Abstractions.csproj" />
+  </Folder>
+  <Folder Name="/Shared/Cqs/Base/">
+    <Project Path="Shared/Cqs/Base/WhatCouldPossiblyGoWrong.Shared.Cqs.csproj" />
+  </Folder>
+  <Folder Name="/Shared/Cqs/Contracts/">
+    <Project Path="Shared/Cqs/Contracts/WhatCouldPossiblyGoWrong.Shared.Cqs.Contracts.csproj" />
+  </Folder>
   <Folder Name="/Shared/HostSide/" />
   <Folder Name="/Shared/HostSide/SignalR/">
     <Project Path="Shared/HostSide/SignalR/WhatCouldPossiblyGoWrong.Shared.HostSide.SignalR.csproj" />
