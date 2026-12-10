@@ -8,5 +8,5 @@ public enum NotificationStatus
     Active,
     Read,
     Dismissed,
-    Deleted
+    Removed
 }

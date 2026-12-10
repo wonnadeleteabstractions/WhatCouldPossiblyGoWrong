@@ -1,11 +1,12 @@
 ﻿using WhatCouldPossiblyGoWrong.NotificationService.Domain.Exceptions;
+using WhatCouldPossiblyGoWrong.Shared.Common.Domain;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Domain.ValueObjects;
 
 /// <summary>
 ///     Value Object representing the content of a notification.
 /// </summary>
-public readonly record struct NotificationContent
+public readonly record struct NotificationContent : IValueObject<string>
 {
     public const int MinLength = 1;
     public const int MaxLength = 4000;

@@ -1,11 +1,12 @@
 ﻿using WhatCouldPossiblyGoWrong.NotificationService.Domain.Exceptions;
+using WhatCouldPossiblyGoWrong.Shared.Common.Domain;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Domain.ValueObjects;
 
 /// <summary>
 ///     Value Object representing a notification source ID.
 /// </summary>
-public readonly record struct NotificationSourceId
+public readonly record struct NotificationSourceId : IValueObject<Guid>
 {
     /// <summary>Value.</summary>
     public Guid Value { get; }

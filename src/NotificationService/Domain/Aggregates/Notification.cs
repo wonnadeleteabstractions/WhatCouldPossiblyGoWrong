@@ -140,7 +140,7 @@ public sealed class Notification
     /// </summary>
     public void SetLink(string? link)
     {
-        if (Status is NotificationStatus.Deleted)
+        if (Status is NotificationStatus.Removed)
         {
             throw new NotificationException(
                 "This notification has been deleted and its link can no longer be changed.");
@@ -154,7 +154,7 @@ public sealed class Notification
     /// </summary>
     public void MarkAsRead(DateTimeOffset readAt)
     {
-        if (Status is NotificationStatus.Deleted)
+        if (Status is NotificationStatus.Removed)
         {
             throw new NotificationException(
                 "This notification has been deleted and can no longer be marked as read.");
@@ -181,7 +181,7 @@ public sealed class Notification
     /// </summary>
     public void Dismiss(DateTimeOffset dismissedAt)
     {
-        if (Status is NotificationStatus.Deleted)
+        if (Status is NotificationStatus.Removed)
         {
             throw new NotificationException(
                 "This notification has been deleted and cannot be dismissed.");
@@ -209,7 +209,7 @@ public sealed class Notification
     /// </summary>
     public void Remove(DateTimeOffset deletedAt)
     {
-        if (Status is NotificationStatus.Deleted)
+        if (Status is NotificationStatus.Removed)
         {
             return;
         }
@@ -223,7 +223,7 @@ public sealed class Notification
         }
 
         DeletedAt = timestamp;
-        Status = NotificationStatus.Deleted;
+        Status = NotificationStatus.Removed;
     }
 
     /// <summary>
@@ -236,7 +236,7 @@ public sealed class Notification
     ///     Checks whether the notification can be permanently removed.
     /// </summary>
     public bool IsEligibleForCleanup(DateTimeOffset now) =>
-        Status is NotificationStatus.Deleted || IsExpired(now);
+        Status is NotificationStatus.Removed || IsExpired(now);
 
     private static UtcTimestamp CalculateExpiration(UtcTimestamp createdAt) =>
         UtcTimestamp.Of(createdAt.Value.Add(DefaultLifetime));

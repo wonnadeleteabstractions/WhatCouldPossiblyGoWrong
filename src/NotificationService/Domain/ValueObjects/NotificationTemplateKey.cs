@@ -1,9 +1,10 @@
 ﻿using System.Text.RegularExpressions;
 using WhatCouldPossiblyGoWrong.NotificationService.Domain.Exceptions;
+using WhatCouldPossiblyGoWrong.Shared.Common.Domain;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Domain.ValueObjects;
 
-public readonly partial record struct NotificationTemplateKey
+public readonly partial record struct NotificationTemplateKey : IValueObject<string>
 {
     public const int MinLength = 2;
     public const int MaxLength = 100;

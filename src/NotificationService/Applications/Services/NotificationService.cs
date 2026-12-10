@@ -272,7 +272,7 @@ public sealed class NotificationService(
     }
 
     private static Expression<Func<Notification, bool>> CanBeMarkedAsRead(UtcTimestamp readAt) =>
-        n => n.Status != NotificationStatus.Deleted
+        n => n.Status != NotificationStatus.Removed
             && n.ReadAt == null
             && n.CreatedAt.Value <= readAt.Value;
 }

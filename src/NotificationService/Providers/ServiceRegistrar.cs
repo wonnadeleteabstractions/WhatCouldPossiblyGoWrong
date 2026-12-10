@@ -5,7 +5,10 @@ using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Options;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Storage;
+using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Configuratos;
+using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Contexts;
 using WhatCouldPossiblyGoWrong.Shared.Cqs.Registration;
+using WhatCouldPossiblyGoWrong.Shared.Postgres.Registration;
 using WhatCouldPossiblyGoWrong.Shared.RabbitMq.Configurations;
 using WhatCouldPossiblyGoWrong.Shared.RabbitMq.Registration;
 
@@ -76,6 +79,11 @@ public static class ServiceRegistrar
         /// </summary>
         public IServiceCollection AddDataAccess()
         {
+            services
+                .AddSingleton<NotificationDbContextSettings>()
+                .AddPostgres<NotificationDbContext, NotificationDbContextConfigurator>()
+                .AddTransactionalScope<NotificationDbContext>(HandlersAssemblyMarker.Assembly);
+
             return services;
         }
 

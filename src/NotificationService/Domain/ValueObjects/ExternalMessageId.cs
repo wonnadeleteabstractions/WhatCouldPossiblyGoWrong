@@ -1,11 +1,12 @@
 ﻿using WhatCouldPossiblyGoWrong.NotificationService.Domain.Exceptions;
+using WhatCouldPossiblyGoWrong.Shared.Common.Domain;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Domain.ValueObjects;
 
 /// <summary>
 ///     Value Object representing an external message ID.
 /// </summary>
-public readonly record struct ExternalMessageId
+public readonly record struct ExternalMessageId : IValueObject<string>
 {
     public const int MinLength = 1;
     public const int MaxLength = 256;

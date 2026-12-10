@@ -1,12 +1,13 @@
 ﻿using System.Text.RegularExpressions;
 using WhatCouldPossiblyGoWrong.NotificationService.Domain.Exceptions;
+using WhatCouldPossiblyGoWrong.Shared.Common.Domain;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Domain.ValueObjects;
 
 /// <summary>
 ///     Value Object representing a notification source type.
 /// </summary>
-public readonly partial record struct NotificationSourceType
+public readonly partial record struct NotificationSourceType : IValueObject<string>
 {
     public const int MinLength = 2;
     public const int MaxLength = 64;

@@ -16,6 +16,7 @@
     <ProjectReference Include="..\..\Shared\RabbitMq\Base\WhatCouldPossiblyGoWrong.Shared.RabbitMq.csproj" />
     <ProjectReference Include="..\Applications\Handlers\WhatCouldPossiblyGoWrong.NotificationService.Applications.Handlers.csproj" />
     <ProjectReference Include="..\Contracts\WhatCouldPossiblyGoWrong.NotificationService.Contracts.csproj" />
+    <ProjectReference Include="..\Infrastructures\DataAccess\WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.csproj" />
   </ItemGroup>
 
 </Project>

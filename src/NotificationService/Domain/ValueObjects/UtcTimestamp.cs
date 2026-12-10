@@ -1,11 +1,13 @@
 ﻿using WhatCouldPossiblyGoWrong.NotificationService.Domain.Exceptions;
+using WhatCouldPossiblyGoWrong.Shared.Common.Domain;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Domain.ValueObjects;
 
 /// <summary>
 ///     Value Object representing a UTC timestamp.
 /// </summary>
-public readonly record struct UtcTimestamp : IComparable<UtcTimestamp>
+public readonly record struct UtcTimestamp
+    : IComparable<UtcTimestamp>, IValueObject<DateTimeOffset>
 {
     /// <summary>Value.</summary>
     public DateTimeOffset Value { get; }

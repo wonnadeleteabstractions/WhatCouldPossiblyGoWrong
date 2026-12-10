@@ -14,11 +14,18 @@
     <Project Path="NotificationService/Domain/WhatCouldPossiblyGoWrong.NotificationService.Domain.csproj" />
   </Folder>
   <Folder Name="/NotificationService/HostSide/" />
+  <Folder Name="/NotificationService/HostSide/Migrations/">
+    <Project Path="NotificationService/HostSide/Migrations/WhatCouldPossiblyGoWrong.NotificationService.HostSide.Migrations.csproj" />
+  </Folder>
   <Folder Name="/NotificationService/HostSide/SignalR/">
     <Project Path="NotificationService/HostSide/SignalR/WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.csproj" />
   </Folder>
   <Folder Name="/NotificationService/HostSide/WebApi/">
     <Project Path="NotificationService/HostSide/WebApi/WhatCouldPossiblyGoWrong.NotificationServer.HostSide.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/NotificationService/Infrastructures/" />
+  <Folder Name="/NotificationService/Infrastructures/DataAccess/">
+    <Project Path="NotificationService/Infrastructures/DataAccess/WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.csproj" />
   </Folder>
   <Folder Name="/NotificationService/Providers/">
     <Project Path="NotificationService/Providers/WhatCouldPossiblyGoWrong.NotificationService.Providers.csproj" />
@@ -92,6 +99,7 @@
     <File Path="nuget.config" />
     <File Path="roslynator.config" />
   </Folder>
+  <Folder Name="/StaticService/" />
   <Folder Name="/TempService/" />
   <Folder Name="/TempService/Contracts/">
     <Project Path="TempService/Contracts/WhatCouldPossiblyGoWrong.TempService.Contracts.csproj" />
