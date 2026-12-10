@@ -21,7 +21,7 @@ public static class SignalRRegistrar
     ///     Adds SignalR services configured with MessagePack and a Redis backplane.
     /// </summary>
     public static IServiceCollection AddSignalR(
-        IServiceCollection services,
+        this IServiceCollection services,
         IConfiguration configuration,
         IWebHostEnvironment environment,
         string authScheme = JwtBearerDefaults.AuthenticationScheme)

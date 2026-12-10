@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Shared\HostSide\SignalR\WhatCouldPossiblyGoWrong.Shared.HostSide.SignalR.csproj" />
+    <ProjectReference Include="..\..\..\Shared\HostSide\WebApi\WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.csproj" />
+    <ProjectReference Include="..\..\..\TempService\Contracts\WhatCouldPossiblyGoWrong.TempService.Contracts.csproj" />
+    <ProjectReference Include="..\..\Providers\WhatCouldPossiblyGoWrong.NotificationService.Providers.csproj" />
+  </ItemGroup>
+
+</Project>

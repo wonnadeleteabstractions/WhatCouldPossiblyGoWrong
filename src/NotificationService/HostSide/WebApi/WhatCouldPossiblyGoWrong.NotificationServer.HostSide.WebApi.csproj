@@ -13,7 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\Shared\HostSide\Endpoints\WhatCouldPossiblyGoWrong.Shared.HostSide.Endpoints.csproj" />
     <ProjectReference Include="..\..\..\Shared\HostSide\WebApi\WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.csproj" />
-    <ProjectReference Include="..\..\Applications\Handlers\WhatCouldPossiblyGoWrong.NotificationService.Applications.Handlers.csproj" />
+    <ProjectReference Include="..\..\Providers\WhatCouldPossiblyGoWrong.NotificationService.Providers.csproj" />
   </ItemGroup>
 
 </Project>

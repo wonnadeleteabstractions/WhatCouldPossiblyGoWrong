@@ -1,0 +1,105 @@
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using WhatCouldPossiblyGoWrong.NotificationService.Applications.Handlers;
+using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services;
+using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
+using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Options;
+using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Storage;
+using WhatCouldPossiblyGoWrong.Shared.Cqs.Registration;
+using WhatCouldPossiblyGoWrong.Shared.RabbitMq.Configurations;
+using WhatCouldPossiblyGoWrong.Shared.RabbitMq.Registration;
+
+namespace WhatCouldPossiblyGoWrong.NotificationService.Providers;
+
+/// <summary>
+///     Registers services.
+/// </summary>
+public static class ServiceRegistrar
+{
+    public const string EndpointPrefix = "notifications";
+
+    extension (IServiceCollection services)
+    { 
+        /// <summary>
+        ///     Adds all services.
+        /// </summary>
+        public IServiceCollection AddAllLayers(
+            IConfiguration configuration,
+            Action<RabbitMqConsumerBuilder>? consumers = null)
+        {
+            services
+                .AddServices()
+                .AddHandlers()
+                .AddDataAccess()
+                .AddOptions(configuration)
+                .AddBroker(configuration, consumers);
+
+            return services;
+        }
+
+        /// <summary>
+        ///     Adds Applications.Services. 
+        /// </summary>
+        public IServiceCollection AddServices()
+        {
+            services
+                .AddScoped<INotificationService, Applications.Services.NotificationService>()
+                .AddScoped<IEmailNotifier, SmtpEmailNotifier>()
+                .AddScoped<IRealtimeNotifier, EmptyRealtimeNotifier>()
+                .AddSingleton(TimeProvider.System)
+                .AddSingleton<IEmailTemplateStorage, FileEmailTemplateStorage>();
+
+            return services;
+        }
+
+        /// <summary>
+        ///     Adds Applications.Handlers.
+        /// </summary>
+        public IServiceCollection AddHandlers()
+        {
+            services.AddCqs(options =>
+            {
+                options
+                    .FromAssembly(HandlersAssemblyMarker.Assembly)
+                    .UseAuthorization()
+                    .UseValidation()
+                    .UseTransactions()
+                    .UseCaching()
+                    .UsePerformanceTracking();
+            });
+
+            return services;
+        }
+
+        /// <summary>
+        ///     Adds Infrastructures.DataAccess.
+        /// </summary>
+        public IServiceCollection AddDataAccess()
+        {
+            return services;
+        }
+
+        /// <summary>
+        ///     Adds Shared.RabbitMq.
+        /// </summary>
+        public IServiceCollection AddBroker(
+            IConfiguration configuration,
+            Action<RabbitMqConsumerBuilder>? consumers = null)
+        {
+            services.AddRabbitMq(configuration, consumers);
+            return services;
+        }
+
+        /// <summary>
+        ///     Adds Applications.Services options.
+        /// </summary>
+        public IServiceCollection AddOptions(IConfiguration configuration)
+        {
+            services
+                .AddOptions<SmtpOptions>()
+                .Bind(configuration.GetSection(SmtpOptions.SectionName));
+
+            return services;
+        }
+    }
+}

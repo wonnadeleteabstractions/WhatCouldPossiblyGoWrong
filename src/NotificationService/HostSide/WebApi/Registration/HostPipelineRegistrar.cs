@@ -4,8 +4,7 @@ using WhatCouldPossiblyGoWrong.Shared.HostSide.Endpoints.Registration;
 namespace WhatCouldPossiblyGoWrong.NotificationServer.HostSide.WebApi.Registration;
 
 /// <summary>
-///     Provides extension methods for configuring the WebApi
-///     HTTP request pipeline.
+///     Configures the WebApi HTTP request pipeline.
 /// </summary>
 public static class HostPipelineRegistrar
 {
@@ -16,7 +15,7 @@ public static class HostPipelineRegistrar
         /// <summary>
         ///     Configures the HTTP request pipeline.
         /// </summary>
-        public WebApplication UseWebApiHostPipeline()
+        public WebApplication UseHostPipeline()
         {
             if (application.Environment.IsDevelopment())
             {

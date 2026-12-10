@@ -14,8 +14,14 @@
     <Project Path="NotificationService/Domain/WhatCouldPossiblyGoWrong.NotificationService.Domain.csproj" />
   </Folder>
   <Folder Name="/NotificationService/HostSide/" />
+  <Folder Name="/NotificationService/HostSide/SignalR/">
+    <Project Path="NotificationService/HostSide/SignalR/WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.csproj" />
+  </Folder>
   <Folder Name="/NotificationService/HostSide/WebApi/">
     <Project Path="NotificationService/HostSide/WebApi/WhatCouldPossiblyGoWrong.NotificationServer.HostSide.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/NotificationService/Providers/">
+    <Project Path="NotificationService/Providers/WhatCouldPossiblyGoWrong.NotificationService.Providers.csproj" />
   </Folder>
   <Folder Name="/Shared/" />
   <Folder Name="/Shared/Common/" />
@@ -85,5 +91,9 @@
     <File Path="global.json" />
     <File Path="nuget.config" />
     <File Path="roslynator.config" />
+  </Folder>
+  <Folder Name="/TempService/" />
+  <Folder Name="/TempService/Contracts/">
+    <Project Path="TempService/Contracts/WhatCouldPossiblyGoWrong.TempService.Contracts.csproj" />
   </Folder>
 </Solution>

@@ -9,6 +9,6 @@ var host = builder.Host;
 services.AddWebApiHost(configuration, environment, host);
 
 var app = builder.Build();
-app.UseWebApiHostPipeline();
+app.UseHostPipeline();
 
 await app.RunAsync();
