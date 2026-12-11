@@ -5,7 +5,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using StackExchange.Redis;
-using System.Threading.RateLimiting;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.RateLimit;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.RateLimit.Abstractions;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.RateLimit.Configuration;

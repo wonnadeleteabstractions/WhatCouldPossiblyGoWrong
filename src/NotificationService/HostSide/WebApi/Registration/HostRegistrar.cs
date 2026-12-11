@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Configurators;
 using WhatCouldPossiblyGoWrong.NotificationService.Providers;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Modules.Caching;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Modules.HealthCheck.Contributors.Postgres;
@@ -12,7 +13,7 @@ namespace WhatCouldPossiblyGoWrong.NotificationServer.HostSide.WebApi.Registrati
 /// </summary>
 public static class HostRegistrar
 {
-    private const string PostgresConnectionStringName = "Postgres";
+    private const string PostgresConnectionStringName = NotificationDbContextSettings.ConnectingStringName;
 
     /// <summary>
     ///     Adds all services required by the WebApi host.

@@ -14,11 +14,11 @@
     <Project Path="NotificationService/Domain/WhatCouldPossiblyGoWrong.NotificationService.Domain.csproj" />
   </Folder>
   <Folder Name="/NotificationService/HostSide/" />
+  <Folder Name="/NotificationService/HostSide/Migrations/">
+    <Project Path="NotificationService/HostSide/Migrations/WhatCouldPossiblyGoWrong.NotificationService.HostSide.Migrations.csproj" />
+  </Folder>
   <Folder Name="/NotificationService/HostSide/SignalR/">
     <Project Path="NotificationService/HostSide/SignalR/WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.csproj" />
-  </Folder>
-  <Folder Name="/NotificationService/HostSide/SignalR/Migrations/">
-    <Project Path="NotificationService/HostSide/Migrations/WhatCouldPossiblyGoWrong.NotificationService.HostSide.Migrations.csproj" />
   </Folder>
   <Folder Name="/NotificationService/HostSide/WebApi/">
     <Project Path="NotificationService/HostSide/WebApi/WhatCouldPossiblyGoWrong.NotificationServer.HostSide.WebApi.csproj" />
@@ -100,6 +100,23 @@
     <File Path="roslynator.config" />
   </Folder>
   <Folder Name="/StaticService/" />
+  <Folder Name="/StaticService/Applications/" />
+  <Folder Name="/StaticService/Applications/Handlers/">
+    <Project Path="StaticService/Applications/Handlers/WhatCouldPossiblyGoWrong.StaticService.Applications.Handlers.csproj" />
+  </Folder>
+  <Folder Name="/StaticService/Applications/Services/">
+    <Project Path="StaticService/Applications/Services/WhatCouldPossiblyGoWrong.StaticService.Applications.Services.csproj" />
+  </Folder>
+  <Folder Name="/StaticService/Contracts/">
+    <Project Path="StaticService/Contracts/WhatCouldPossiblyGoWrong.StaticService.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/StaticService/HostSide/" />
+  <Folder Name="/StaticService/HostSide/Grpc/">
+    <Project Path="StaticService/HostSide/Grpc/WhatCouldPossiblyGoWrong.StaticService.HostSide.Grpc.csproj" />
+  </Folder>
+  <Folder Name="/StaticService/Providers/">
+    <Project Path="StaticService/Providers/WhatCouldPossiblyGoWrong.StaticService.Providers.csproj" />
+  </Folder>
   <Folder Name="/TempService/" />
   <Folder Name="/TempService/Contracts/">
     <Project Path="TempService/Contracts/WhatCouldPossiblyGoWrong.TempService.Contracts.csproj" />

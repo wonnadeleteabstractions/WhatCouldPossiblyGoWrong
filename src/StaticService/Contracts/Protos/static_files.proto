@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package whatcouldpossiblygowrong.staticservice;
+
+option csharp_namespace = "WhatCouldPossiblyGoWrong.StaticService.Contracts.Grpc";
+
+service StaticFiles {
+  rpc GetFile (GetFileRequest) returns (GetFileResponse);
+}
+
+message GetFileRequest {
+  string collection = 1;
+  string name = 2;
+}
+
+message GetFileResponse {
+  bytes content = 1;
+  string content_type = 2;
+}

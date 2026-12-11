@@ -17,13 +17,4 @@
     <PackageReference Include="MailKit" />
   </ItemGroup>
 
-	<ItemGroup>
-		<EmbeddedResource 
-			Include="Notifications\Templates\en.json"
-			LogicalName="Notifications.Templates.en.json" />
-		<Content 
-			Include="Emails\Templates\**\*.html;Emails\Templates\**\*.txt"
-			CopyToOutputDirectory="PreserveNewest" />
-	</ItemGroup>
-
 </Project>
