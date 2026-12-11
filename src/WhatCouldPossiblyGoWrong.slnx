@@ -14,11 +14,11 @@
     <Project Path="NotificationService/Domain/WhatCouldPossiblyGoWrong.NotificationService.Domain.csproj" />
   </Folder>
   <Folder Name="/NotificationService/HostSide/" />
-  <Folder Name="/NotificationService/HostSide/Migrations/">
-    <Project Path="NotificationService/HostSide/Migrations/WhatCouldPossiblyGoWrong.NotificationService.HostSide.Migrations.csproj" />
-  </Folder>
   <Folder Name="/NotificationService/HostSide/SignalR/">
     <Project Path="NotificationService/HostSide/SignalR/WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.csproj" />
+  </Folder>
+  <Folder Name="/NotificationService/HostSide/SignalR/Migrations/">
+    <Project Path="NotificationService/HostSide/Migrations/WhatCouldPossiblyGoWrong.NotificationService.HostSide.Migrations.csproj" />
   </Folder>
   <Folder Name="/NotificationService/HostSide/WebApi/">
     <Project Path="NotificationService/HostSide/WebApi/WhatCouldPossiblyGoWrong.NotificationServer.HostSide.WebApi.csproj" />

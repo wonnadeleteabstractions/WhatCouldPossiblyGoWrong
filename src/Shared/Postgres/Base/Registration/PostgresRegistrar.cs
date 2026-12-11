@@ -102,7 +102,8 @@ public static class PostgresRegistrar
             return services
                 .AddDbContextPool<TDbContext>(ConfigureDbContext<TDbContext>, poolSize)
                 .AddSingleton<IDbContextConfigurator<TDbContext>, TDbContextConfigurator>()
-                .AddScoped<DbContext>(sp => sp.GetRequiredService<TDbContext>());
+                .AddScoped<DbContext>(sp => sp.GetRequiredService<TDbContext>())
+                .AddScoped<ITransactionalManager, DefaultTransactionalManager>();
         }
     }
 

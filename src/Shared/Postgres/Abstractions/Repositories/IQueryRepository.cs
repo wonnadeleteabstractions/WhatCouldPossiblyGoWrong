@@ -55,4 +55,9 @@ public interface IQueryRepository<TEntity, TId>
         string sql,
         CancellationToken cancellationToken,
         params object[] parameters);
+
+    /// <summary>
+    ///     Creates a query from a raw SQL interpolated string.
+    /// </summary>
+    IQueryable<TEntity> FromSql(FormattableString sql);
 }

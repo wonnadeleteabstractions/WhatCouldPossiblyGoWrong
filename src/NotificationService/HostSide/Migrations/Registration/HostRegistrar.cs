@@ -2,8 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
-using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Configuratos;
-using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Contexts;
+using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Configurators;
+using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.DbContexts;
 using WhatCouldPossiblyGoWrong.Shared.Postgres.Migrations.Registration;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.HostSide.Migrations.Registration;

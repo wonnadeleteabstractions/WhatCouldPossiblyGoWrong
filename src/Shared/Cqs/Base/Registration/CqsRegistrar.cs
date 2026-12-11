@@ -44,14 +44,6 @@ public static class CqsRegistrar
             {
                 services.AddValidationBehavior();
             }
-            if (cqsOptions.LoggingEnabled)
-            {
-                services.AddLoggingBehavior();
-            }
-            if (cqsOptions.PerformanceEnabled)
-            {
-                services.AddPerformanceBehavior();
-            }
             if (cqsOptions.CachingEnabled)
             {
                 services.AddCachingBehavior();
@@ -61,24 +53,6 @@ public static class CqsRegistrar
                 services.AddTransactionalBehavior();
             }
 
-            return services;
-        }
-
-        /// <summary>
-        ///     Registers the logging pipeline behavior.
-        /// </summary>
-        public IServiceCollection AddLoggingBehavior()
-        {
-            services.TryAddEnumerable(ServiceDescriptor.Transient(typeof(IPipelineBehavior<,>), typeof(LoggingBehavior<,>)));
-            return services;
-        }
-
-        /// <summary>
-        ///     Registers the performance tracking pipeline behavior.
-        /// </summary>
-        public IServiceCollection AddPerformanceBehavior()
-        {
-            services.TryAddEnumerable(ServiceDescriptor.Transient(typeof(IPipelineBehavior<,>), typeof(PerformanceBehavior<,>)));
             return services;
         }
 

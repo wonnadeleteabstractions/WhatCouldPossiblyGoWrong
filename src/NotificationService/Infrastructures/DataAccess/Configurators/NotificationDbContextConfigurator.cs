@@ -1,9 +1,9 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Contexts;
+using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.DbContexts;
 using WhatCouldPossiblyGoWrong.Shared.Postgres.Configurations;
 
-namespace WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Configuratos;
+namespace WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Configurators;
 
 /// <summary>
 ///     Configures <see cref="NotificationDbContext"/> with custom settings.

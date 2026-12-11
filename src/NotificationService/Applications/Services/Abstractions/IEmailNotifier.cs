@@ -8,7 +8,7 @@ public interface IEmailNotifier
     /// <summary>
     ///     Sends an email using the specified template and model.
     /// </summary>
-    Task SendAsync(
+    Task<string?> SendAsync(
         string to,
         string template,
         IReadOnlyDictionary<string, string> model,

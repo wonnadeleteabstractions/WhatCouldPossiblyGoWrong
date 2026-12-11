@@ -182,6 +182,14 @@ public sealed class DefaultRepository<TEntity, TId>
 
     /// <inheritdoc />
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public IQueryable<TEntity> FromSql(FormattableString sql)
+    {
+        ArgumentNullException.ThrowIfNull(sql);
+        return _dbSet.FromSql(sql);
+    }
+
+    /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void AddManyToBatch(TEntity[] entities)
     {
         ArgumentNullException.ThrowIfNull(entities);

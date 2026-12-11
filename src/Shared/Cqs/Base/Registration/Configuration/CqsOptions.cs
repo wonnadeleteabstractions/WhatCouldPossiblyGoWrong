@@ -13,16 +13,6 @@ public sealed class CqsOptions
     internal Assembly? Assembly { get; private set; }
 
     /// <summary>
-    ///     Indicates whether logging behavior is enabled in the pipeline.
-    /// </summary>
-    internal bool LoggingEnabled { get; private set; }
-
-    /// <summary>
-    ///     Indicates whether performance behavior is enabled in the pipeline.
-    /// </summary>
-    internal bool PerformanceEnabled { get; private set; }
-
-    /// <summary>
     ///     Indicates whether caching behavior is enabled in the pipeline.
     /// </summary>
     internal bool CachingEnabled { get; private set; }
@@ -57,24 +47,6 @@ public sealed class CqsOptions
     public CqsOptions FromAssembly<TMarker>()
     {
         Assembly = typeof(TMarker).Assembly;
-        return this;
-    }
-
-    /// <summary>
-    ///     Enables logging behavior in the CQS pipeline.
-    /// </summary>
-    public CqsOptions UseLogging()
-    {
-        LoggingEnabled = true;
-        return this;
-    }
-
-    /// <summary>
-    ///     Enables performance tracking behavior in the CQS pipeline.
-    /// </summary>
-    public CqsOptions UsePerformanceTracking()
-    {
-        PerformanceEnabled = true;
         return this;
     }
 
@@ -122,8 +94,7 @@ public sealed class CqsOptions
     {
         return UseAuthorization()
             .UseValidation()
-            .UseLogging()
-            .UsePerformanceTracking()
+            .UseTransactions()
             .UseCaching();
     }
 }

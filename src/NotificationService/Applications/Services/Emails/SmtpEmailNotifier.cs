@@ -10,7 +10,7 @@ using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Options
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Templates;
 using WhatCouldPossiblyGoWrong.Shared.Common.Exceptions.Integration;
 
-namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services;
+namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Emails;
 
 /// <summary>
 ///     Renders templated notifications and delivers them through the configured SMTP server.
@@ -23,7 +23,7 @@ public sealed class SmtpEmailNotifier(
     private readonly SmtpOptions _smtpOptions = options.Value;
 
     /// <inheritdoc />
-    public async Task SendAsync(
+    public async Task<string?> SendAsync(
         string to,
         string template,
         IReadOnlyDictionary<string, string> model,
@@ -59,6 +59,7 @@ public sealed class SmtpEmailNotifier(
         }
 
         logger.LogInformation("Email {Template} sent with message {MessageId}", template, message.MessageId);
+        return message.MessageId;
     }
 
     private MimeMessage CreateMessage(

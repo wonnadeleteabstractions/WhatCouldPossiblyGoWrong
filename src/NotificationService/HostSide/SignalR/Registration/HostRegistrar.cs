@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection.Extensions;
 using System.Reflection;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
+using WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.BackgroundJobs;
 using WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.Consumers;
 using WhatCouldPossiblyGoWrong.NotificationService.Providers;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.SignalR.Registration;
@@ -38,7 +39,10 @@ public static class HostRegistrar
             })
             .AddAllLayers(configuration, AddConsumers)
             .AddSignalR(configuration, environment)
-            .Replace(ServiceDescriptor.Scoped<IRealtimeNotifier, SignalRRealtimeNotifier>());
+            .Replace(ServiceDescriptor.Scoped<IRealtimeNotifier, SignalRRealtimeNotifier>())
+            .AddBackgroundJobs()
+            .AddHostedService<EmailDeliveryWorker>()
+            .AddHostedService<NotificationCleanupWorker>();
 
         return services;
     }

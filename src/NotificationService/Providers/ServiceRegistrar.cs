@@ -1,12 +1,13 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Handlers;
-using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
+using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Emails;
+using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Notifications;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Options;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Storage;
-using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Configuratos;
-using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Contexts;
+using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Configurators;
+using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.DbContexts;
 using WhatCouldPossiblyGoWrong.Shared.Cqs.Registration;
 using WhatCouldPossiblyGoWrong.Shared.Postgres.Registration;
 using WhatCouldPossiblyGoWrong.Shared.RabbitMq.Configurations;
@@ -19,8 +20,6 @@ namespace WhatCouldPossiblyGoWrong.NotificationService.Providers;
 /// </summary>
 public static class ServiceRegistrar
 {
-    public const string EndpointPrefix = "notifications";
-
     extension (IServiceCollection services)
     { 
         /// <summary>
@@ -64,11 +63,8 @@ public static class ServiceRegistrar
             {
                 options
                     .FromAssembly(HandlersAssemblyMarker.Assembly)
-                    .UseAuthorization()
                     .UseValidation()
-                    .UseTransactions()
-                    .UseCaching()
-                    .UsePerformanceTracking();
+                    .UseTransactions();
             });
 
             return services;
@@ -99,6 +95,18 @@ public static class ServiceRegistrar
         }
 
         /// <summary>
+        ///     Adds background jobs.
+        /// </summary>
+        public IServiceCollection AddBackgroundJobs()
+        {
+            services
+                .AddScoped<EmailDeliveryProcessor>()
+                .AddScoped<NotificationCleanupService>();
+
+            return services;
+        }
+
+        /// <summary>
         ///     Adds Applications.Services options.
         /// </summary>
         public IServiceCollection AddOptions(IConfiguration configuration)
@@ -106,6 +114,10 @@ public static class ServiceRegistrar
             services
                 .AddOptions<SmtpOptions>()
                 .Bind(configuration.GetSection(SmtpOptions.SectionName));
+
+            services
+                .AddOptions<BackgroundJobsOptions>()
+                .Bind(configuration.GetSection(BackgroundJobsOptions.SectionName));
 
             return services;
         }

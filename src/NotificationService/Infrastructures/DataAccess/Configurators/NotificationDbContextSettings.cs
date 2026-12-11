@@ -1,6 +1,6 @@
 using WhatCouldPossiblyGoWrong.Shared.Postgres.Configurations;
 
-namespace WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Configuratos;
+namespace WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Configurators;
 
 /// <summary>
 ///     Defines the settings for <see cref="NotificationDbContext"/>.
