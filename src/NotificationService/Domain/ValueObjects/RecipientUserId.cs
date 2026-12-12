@@ -14,19 +14,19 @@ public readonly record struct RecipientUserId : IValueObject<Guid>
     /// <summary>
     ///     Private constructor used by the factory method.
     /// </summary>
-    public RecipientUserId(Guid id) => Value = id;
+    public RecipientUserId(Guid value) => Value = value;
     
     /// <summary>
     ///     Wraps the provided value into a Value Object.
     /// </summary>
-    public static RecipientUserId Of(Guid id)
+    public static RecipientUserId Of(Guid value)
     {
-        if (id == Guid.Empty)
+        if (value == Guid.Empty)
         {
             throw new NotificationException("Recipient user ID cannot be empty.");
         }
 
-        return new(id);
+        return new(value);
     }
 
     /// <inheritdoc />

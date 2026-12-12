@@ -72,8 +72,6 @@ public static class RabbitMqRegistrar
                     rabbitMqCfg.ConnectSendObserver(new SendObservable());
                     rabbitMqCfg.ConnectReceiveObserver(new ReceiveObservable());
 
-                    rabbitMqCfg.ConfigureEndpoints(context);
-
                     // Tech debt: this is a temp solution.
                     foreach (var consumer in consumerBuilder.Consumers.Where(c => c.ConfigureEndpoint is not null))
                     {

@@ -36,7 +36,7 @@ public sealed class StaticFileClient(
                 deadline: deadline,
                 cancellationToken: cancellationToken);
 
-            return response.Content.ToStringUtf8();
+            return response.Content.ToStringUtf8().TrimStart('\uFEFF');
         }
         catch (RpcException exception) when (exception.StatusCode is StatusCode.NotFound)
         {

@@ -1,5 +1,4 @@
 using System.Reflection;
-using System.Reflection.Metadata;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Handlers;
 
@@ -8,5 +7,5 @@ namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Handlers;
 /// </summary>
 public sealed class HandlersAssemblyMarker
 {
-    public static readonly Assembly Assembly = typeof(AssemblyReference).Assembly;
+    public static readonly Assembly Assembly = typeof(HandlersAssemblyMarker).Assembly;
 }

@@ -91,7 +91,6 @@
     <Project Path="Shared/RabbitMq/Contracts/WhatCouldPossiblyGoWrong.Shared.RabbitMq.Contracts.csproj" />
   </Folder>
   <Folder Name="/Solution Items/">
-    <File Path="../infrastructure/docker/docker-compose.infra.yaml" />
     <File Path=".config/dotnet-tools.json" />
     <File Path="Directory.Build.props" />
     <File Path="Directory.Build.targets" />
@@ -99,6 +98,18 @@
     <File Path="global.json" />
     <File Path="nuget.config" />
     <File Path="roslynator.config" />
+  </Folder>
+  <Folder Name="/Solution Items/docker/">
+    <File Path="../infrastructure/docker/docker-compose.infra.yaml" />
+    <File Path="../infrastructure/docker/docker-compose.observability.yaml" />
+    <File Path="../infrastructure/docker/postgres/init/create-databases.sh" />
+  </Folder>
+  <Folder Name="/Solution Items/scripts/">
+    <File Path="../infrastructure/scripts/generate-env.sh" />
+    <File Path="../infrastructure/scripts/lib/common.sh" />
+    <File Path="../infrastructure/scripts/run-development-all.sh" />
+    <File Path="../infrastructure/scripts/run-docker-infra.sh" />
+    <File Path="../infrastructure/scripts/run-docker-observability.sh" />
   </Folder>
   <Folder Name="/StaticService/" />
   <Folder Name="/StaticService/Applications/" />
@@ -121,5 +132,9 @@
   <Folder Name="/TempService/" />
   <Folder Name="/TempService/Contracts/">
     <Project Path="TempService/Contracts/WhatCouldPossiblyGoWrong.TempService.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/TempService/HostSide/" />
+  <Folder Name="/TempService/HostSide/Private/">
+    <Project Path="TempService/HostSide/Private/WhatCouldPossiblyGoWrong.TempService.HostSide.Private.csproj" />
   </Folder>
 </Solution>

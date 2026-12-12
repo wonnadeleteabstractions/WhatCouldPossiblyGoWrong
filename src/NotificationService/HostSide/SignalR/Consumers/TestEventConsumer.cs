@@ -19,7 +19,7 @@ public sealed class TestEventConsumer(ISender sender)
 
         var data = new Dictionary<string, string>
         {
-            ["AppName"] = "HauteCouture",
+            ["AppName"] = "Wcpgw",
             ["UserName"] = message.UserName,
             ["Message"] = message.Message,
             ["ActionUrl"] = "https://example.com/notifications",

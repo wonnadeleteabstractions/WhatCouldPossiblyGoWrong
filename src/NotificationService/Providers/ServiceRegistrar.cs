@@ -53,6 +53,7 @@ public static class ServiceRegistrar
             services
                 .AddScoped<INotificationService, Applications.Services.NotificationService>()
                 .AddScoped<IEmailNotifier, SmtpEmailNotifier>()
+                .AddScoped<IRealtimeNotifier, EmptyRealtimeNotifier>()
                 .AddScoped<IEmailTemplateStorage, GrpcEmailTemplateStorage>()
                 .AddScoped<INotificationTextStorage, GrpcNotificationTextStorage>()
                 .AddScoped<StaticFileClient>()
@@ -155,7 +156,7 @@ public static class ServiceRegistrar
                                 RetryPolicy = new RetryPolicy
                                 {
                                     MaxAttempts = 3,
-                                    InitialBackoff = TimeSpan.FromMicroseconds(200),
+                                    InitialBackoff = TimeSpan.FromMilliseconds(200),
                                     MaxBackoff = TimeSpan.FromSeconds(2),
                                     BackoffMultiplier = 2,
                                     RetryableStatusCodes = { StatusCode.Unavailable}

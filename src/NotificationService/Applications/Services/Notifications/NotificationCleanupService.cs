@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using System.Transactions;
+using System.Data;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Options;
 using WhatCouldPossiblyGoWrong.NotificationService.Domain.Aggregates;
 using WhatCouldPossiblyGoWrong.NotificationService.Domain.Enums;

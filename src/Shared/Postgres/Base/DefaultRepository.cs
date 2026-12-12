@@ -189,6 +189,18 @@ public sealed class DefaultRepository<TEntity, TId>
     }
 
     /// <inheritdoc />
+    public async Task<List<TValue>> SqlQueryAsync<TValue>(
+        FormattableString sql,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(sql);
+
+        return await _dbContext.Database
+            .SqlQuery<TValue>(sql)
+            .ToListAsync(cancellationToken);
+    }
+
+    /// <inheritdoc />
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void AddManyToBatch(TEntity[] entities)
     {

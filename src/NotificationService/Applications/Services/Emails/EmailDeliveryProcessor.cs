@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using System.Transactions;
+using System.Data;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Options;
 using WhatCouldPossiblyGoWrong.NotificationService.Domain.Aggregates;
@@ -36,29 +36,33 @@ public sealed class EmailDeliveryProcessor(
 
         var result = await transactionalManager.StartEffectAsync<bool>(async ct =>
         {
-            // Step1: retrieve the next eligible pending delivery.
-            var notificationDelivery = await notificationDeliveryRepository
-                .FromSql($"""
-                    SELECT * FROM "NotificationDeliveries" 
-                    WHERE "Status" = 'Pending'
-                    AND "Channel" = 'Email'
-                    AND ("LastAttemptedAt" IS NULL
-                        OR "LastAttemptedAt" + make_interval(secs => {baseDelaySeconds} * power(2, "AttemptCount" - 1)) <= {currentTime})
-                    ORDER BY "CreatedAt"
-                    LIMIT 1
-                    FOR UPDATE SKIP LOCKED
-                    """)
-                .AsTracking()
-                .FirstOrDefaultAsync(ct);
+            // Step1: claim the next eligible pending delivery (the row stays locked until the transaction ends).
+            var claimedIds = await notificationDeliveryRepository.SqlQueryAsync<Guid>($"""
+                SELECT "Id" AS "Value" FROM "NotificationDeliveries"
+                WHERE "Status" = 'Pending'
+                AND "Channel" = 'Email'
+                AND ("LastAttemptedAt" IS NULL
+                    OR "LastAttemptedAt" + make_interval(secs => {baseDelaySeconds} * power(2, "AttemptCount" - 1)) <= {currentTime})
+                ORDER BY "CreatedAt"
+                LIMIT 1
+                FOR UPDATE SKIP LOCKED
+                """, ct);
 
-            if (notificationDelivery is null)
+            if (claimedIds.Count == 0)
             {
                 return false;
             }
 
+            var deliveryId = NotificationDeliveryId.Of(claimedIds[0]);
+
+            var notificationDelivery = await notificationDeliveryRepository
+                .AsQueryable()
+                .AsTracking()
+                .SingleAsync(d => d.Id == deliveryId, ct);
+
             var notificationsId = notificationDelivery.NotificationId;
 
-            // Step2: retreive the notification data required to build the email.
+            // Step2: retrieve the notification data required to build the email.
             var source = await notificationRepository
                 .AsQueryable()
                 .AsNoTracking()
@@ -77,7 +81,7 @@ public sealed class EmailDeliveryProcessor(
 
             return true;
 
-        }, IsolationLevel.RepeatableRead, cancellationToken);
+        }, IsolationLevel.ReadCommitted, cancellationToken);
 
         return result;
     }

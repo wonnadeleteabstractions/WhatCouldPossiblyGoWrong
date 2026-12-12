@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using System.Text.Json;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Storage;
@@ -10,7 +11,8 @@ namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Not
 /// </summary>
 public sealed class GrpcNotificationTextStorage(
     StaticFileClient files,
-    StaticContentCache cache) : INotificationTextStorage
+    StaticContentCache cache,
+    ILogger<GrpcNotificationTextStorage> logger) : INotificationTextStorage
 {
     private const string FileName = "notifications.json";
 
@@ -49,6 +51,11 @@ public sealed class GrpcNotificationTextStorage(
             StaticCollections.NotificationTemplates,
             FileName,
             cancellationToken);
+
+        logger.LogInformation(
+    "Loaded notification templates. Length: {Length}, First characters: {Prefix}",
+    json.Length,
+    json[..Math.Min(json.Length, 10)]);
 
         var file = JsonSerializer.Deserialize<TextsFile>(json, JsonOptions)
             ?? throw new InvalidOperationException($"Static file '{FileName}' is empty.");

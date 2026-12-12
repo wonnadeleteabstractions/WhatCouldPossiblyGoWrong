@@ -60,4 +60,12 @@ public interface IQueryRepository<TEntity, TId>
     ///     Creates a query from a raw SQL interpolated string.
     /// </summary>
     IQueryable<TEntity> FromSql(FormattableString sql);
+
+    /// <summary>
+    ///     Executes a raw SQL query that returns a single column named <c>Value</c>
+    ///     and materializes it as a list of scalars.
+    /// </summary>
+    Task<List<TValue>> SqlQueryAsync<TValue>(
+        FormattableString sql,
+        CancellationToken cancellationToken);
 }

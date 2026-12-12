@@ -11,7 +11,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\NotificationService\Applications\Handlers\WhatCouldPossiblyGoWrong.NotificationService.Applications.Handlers.csproj" />
     <ProjectReference Include="..\..\Shared\Cqs\Base\WhatCouldPossiblyGoWrong.Shared.Cqs.csproj" />
     <ProjectReference Include="..\Applications\Handlers\WhatCouldPossiblyGoWrong.StaticService.Applications.Handlers.csproj" />
     <ProjectReference Include="..\Contracts\WhatCouldPossiblyGoWrong.StaticService.Contracts.csproj" />

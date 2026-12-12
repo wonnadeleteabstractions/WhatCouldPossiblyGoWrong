@@ -14,19 +14,19 @@ public readonly record struct NotificationId : IValueObject<Guid>
     /// <summary>
     ///     Private constructor used by the factory method.
     /// </summary>
-    public NotificationId(Guid id) => Value = id;
+    public NotificationId(Guid value) => Value = value;
 
     /// <summary>
     ///     Wraps the provided value into a Value Object.
     /// </summary>
-    public static NotificationId Of(Guid id)
+    public static NotificationId Of(Guid value)
     {
-        if (id == Guid.Empty)
+        if (value == Guid.Empty)
         {
             throw new NotificationException("Notification ID cannot be empty.");
         }
 
-        return new(id);
+        return new(value);
     }
 
     /// <inheritdoc />

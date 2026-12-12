@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using System.Transactions;
+using System.Data;
 using WhatCouldPossiblyGoWrong.Shared.Postgres.Abstractions.Transactions;
 
 namespace WhatCouldPossiblyGoWrong.Shared.Postgres;
@@ -13,24 +13,19 @@ public sealed class DefaultTransactionalManager(
     public DbContext DbContext { get; } = dbContext;
 
     /// <inheritdoc />
-    public async Task StartEffectAsync(
+    public Task StartEffectAsync(
         Func<CancellationToken, Task> action,
         IsolationLevel isolationLevel,
         CancellationToken cancellationToken)
     {
-        await using var transaction = await DbContext.Database.BeginTransactionAsync(cancellationToken);
-
-        try
-        {
-            await action(cancellationToken);
-            await DbContext.SaveChangesAsync(cancellationToken);
-            await transaction.CommitAsync(cancellationToken);
-        }
-        catch
-        {
-            await transaction.RollbackAsync(cancellationToken);
-            throw;
-        }
+        return StartEffectAsync<object?>(
+            async token =>
+            {
+                await action(token);
+                return null;
+            },
+            isolationLevel,
+            cancellationToken);
     }
 
     /// <inheritdoc />
@@ -39,20 +34,19 @@ public sealed class DefaultTransactionalManager(
         IsolationLevel isolationLevel,
         CancellationToken cancellationToken)
     {
-        await using var transaction = await DbContext.Database.BeginTransactionAsync(cancellationToken);
+        var strategy = DbContext.Database.CreateExecutionStrategy();
 
-        try
+        return await strategy.ExecuteAsync(async token =>
         {
-            var result = await action(cancellationToken);
-            await DbContext.SaveChangesAsync(cancellationToken);
-            await transaction.CommitAsync(cancellationToken);
+            await using var transaction = await DbContext.Database.BeginTransactionAsync(
+                isolationLevel,
+                token);
+
+            var result = await action(token);
+            await DbContext.SaveChangesAsync(token);
+            await transaction.CommitAsync(token);
 
             return result;
-        }
-        catch
-        {
-            await transaction.RollbackAsync(cancellationToken);
-            throw;
-        }
+        }, cancellationToken);
     }
 }

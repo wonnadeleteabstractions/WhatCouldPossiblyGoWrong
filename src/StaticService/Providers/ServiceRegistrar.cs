@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using WhatCouldPossiblyGoWrong.NotificationService.Applications.Handlers;
 using WhatCouldPossiblyGoWrong.Shared.Cqs.Registration;
+using WhatCouldPossiblyGoWrong.StaticService.Applications.Handlers;
 using WhatCouldPossiblyGoWrong.StaticService.Applications.Services;
 using WhatCouldPossiblyGoWrong.StaticService.Applications.Services.Abstractions;
 using WhatCouldPossiblyGoWrong.StaticService.Applications.Services.Options;
