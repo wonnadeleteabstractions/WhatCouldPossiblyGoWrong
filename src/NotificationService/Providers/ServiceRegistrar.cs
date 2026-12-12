@@ -1,6 +1,10 @@
+using Grpc.Core;
+using Grpc.Net.Client.Configuration;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Handlers;
+using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Emails;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Notifications;
@@ -12,6 +16,7 @@ using WhatCouldPossiblyGoWrong.Shared.Cqs.Registration;
 using WhatCouldPossiblyGoWrong.Shared.Postgres.Registration;
 using WhatCouldPossiblyGoWrong.Shared.RabbitMq.Configurations;
 using WhatCouldPossiblyGoWrong.Shared.RabbitMq.Registration;
+using WhatCouldPossiblyGoWrong.StaticService.Contracts.Grpc;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Providers;
 
@@ -34,7 +39,8 @@ public static class ServiceRegistrar
                 .AddHandlers()
                 .AddDataAccess()
                 .AddOptions(configuration)
-                .AddBroker(configuration, consumers);
+                .AddBroker(configuration, consumers)
+                .AddStaticServiceClient();
 
             return services;
         }
@@ -47,9 +53,12 @@ public static class ServiceRegistrar
             services
                 .AddScoped<INotificationService, Applications.Services.NotificationService>()
                 .AddScoped<IEmailNotifier, SmtpEmailNotifier>()
-                .AddScoped<IRealtimeNotifier, EmptyRealtimeNotifier>()
+                .AddScoped<IEmailTemplateStorage, GrpcEmailTemplateStorage>()
+                .AddScoped<INotificationTextStorage, GrpcNotificationTextStorage>()
+                .AddScoped<StaticFileClient>()
+                .AddSingleton<StaticContentCache>()
                 .AddSingleton(TimeProvider.System)
-                .AddSingleton<IEmailTemplateStorage, FileEmailTemplateStorage>();
+                .AddMemoryCache();
 
             return services;
         }
@@ -118,6 +127,43 @@ public static class ServiceRegistrar
             services
                 .AddOptions<BackgroundJobsOptions>()
                 .Bind(configuration.GetSection(BackgroundJobsOptions.SectionName));
+
+            services
+                .AddOptions<StaticServiceOptions>()
+                .Bind(configuration.GetSection(StaticServiceOptions.SectionName));
+
+            return services;
+        }
+
+        public IServiceCollection AddStaticServiceClient()
+        {
+            services
+                .AddGrpcClient<StaticFiles.StaticFilesClient>((provider, client) =>
+                {
+                    var options = provider.GetRequiredService<IOptions<StaticServiceOptions>>().Value;
+                    client.Address = new Uri(options.Address);
+                })
+                .ConfigureChannel(channel =>
+                {
+                    channel.ServiceConfig = new ServiceConfig
+                    {
+                        MethodConfigs =
+                        {
+                            new MethodConfig
+                            {
+                                Names = { MethodName.Default },
+                                RetryPolicy = new RetryPolicy
+                                {
+                                    MaxAttempts = 3,
+                                    InitialBackoff = TimeSpan.FromMicroseconds(200),
+                                    MaxBackoff = TimeSpan.FromSeconds(2),
+                                    BackoffMultiplier = 2,
+                                    RetryableStatusCodes = { StatusCode.Unavailable}
+                                }
+                            }
+                        }
+                    };
+                });
 
             return services;
         }

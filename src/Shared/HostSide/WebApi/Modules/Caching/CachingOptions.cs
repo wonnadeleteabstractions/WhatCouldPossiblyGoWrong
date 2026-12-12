@@ -5,7 +5,7 @@
 /// </summary>
 public sealed class CachingOptions
 {
-    public const string SectionName = "RedisCache";
+    public const string SectionName = "RedisCacheSettings";
 
     /// <summary>
     ///     Redis server connection string.

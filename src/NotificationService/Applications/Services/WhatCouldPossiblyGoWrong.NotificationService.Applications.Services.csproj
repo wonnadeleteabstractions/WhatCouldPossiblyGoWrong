@@ -9,11 +9,13 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\Shared\Common\Pagination\WhatCouldPossiblyGoWrong.Shared.Common.Pagination.csproj" />
     <ProjectReference Include="..\..\..\Shared\Postgres\Abstractions\WhatCouldPossiblyGoWrong.Shared.Postgres.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\StaticService\Contracts\WhatCouldPossiblyGoWrong.StaticService.Contracts.csproj" />
     <ProjectReference Include="..\..\Contracts\WhatCouldPossiblyGoWrong.NotificationService.Contracts.csproj" />
     <ProjectReference Include="..\..\Domain\WhatCouldPossiblyGoWrong.NotificationService.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Grpc.Net.ClientFactory" />
     <PackageReference Include="MailKit" />
   </ItemGroup>
 

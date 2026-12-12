@@ -5,7 +5,7 @@
 /// </summary>
 public sealed class RateLimitOptions
 {
-    public const string SectionName = "RateLimit";
+    public const string SectionName = "RateLimitSettings";
 
     /// <summary>
     ///     Maximum number of requests allowed within the window. 

@@ -5,7 +5,7 @@
 /// </summary>
 public sealed class CorsOptions
 {
-    public const string SectionName = "Cors";
+    public const string SectionName = "CorsSettings";
 
     /// <summary>
     ///     Origins allowed to call the API, for example <c>https://app.example.com</c>.

@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Logging;
 using System.Linq.Expressions;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
+using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Notifications;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Storage;
 using WhatCouldPossiblyGoWrong.NotificationService.Contracts.Mappers;
 using WhatCouldPossiblyGoWrong.NotificationService.Contracts.Responses;
@@ -20,6 +21,7 @@ namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services;
 public sealed class NotificationService(
     IRepository<Notification, Guid> notificationRepository,
     IRepository<NotificationDelivery, Guid> deliveryRepository,
+    INotificationTextStorage textStorage,
     IRealtimeNotifier realtimeNotifier,
     ILogger<NotificationService> logger) : INotificationService
 {
@@ -43,7 +45,7 @@ public sealed class NotificationService(
             return null;
         }
 
-        var text = NotificationTextStorage.Render(type, data);
+        var text = await textStorage.RenderAsync(type, data, cancellationToken);
         var definition = NotificationCatalog.GetDefinition(type);
 
         var notification = Notification.Create(

@@ -5,7 +5,7 @@
 /// </summary>
 public sealed class ThrottleOptions
 {
-    public const string SectionName = "Throttle";
+    public const string SectionName = "ThrottleSettings";
 
     /// <summary>
     ///     Maximum number of requests allowed per second. 

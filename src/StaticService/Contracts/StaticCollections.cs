@@ -6,4 +6,6 @@ namespace WhatCouldPossiblyGoWrong.StaticService.Contracts;
 public static class StaticCollections
 {
     public const string EmailTemplates = "email-templates";
+
+    public const string NotificationTemplates = "notification-templates";
 }
