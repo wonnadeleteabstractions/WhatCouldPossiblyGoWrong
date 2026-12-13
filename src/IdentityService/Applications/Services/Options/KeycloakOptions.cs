@@ -1,5 +1,8 @@
 namespace WhatCouldPossiblyGoWrong.IdentityService.Applications.Services.Options;
 
+/// <summary>
+///     Keycloak configuration options.
+/// </summary>
 public sealed class KeycloakOptions
 {
     public const string SectionName = "KeycloakSettings";

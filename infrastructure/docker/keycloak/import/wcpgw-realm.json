@@ -1,0 +1,132 @@
+{
+  "realm": "wcpgw",
+  "enabled": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "registrationAllowed": false,
+  "resetPasswordAllowed": true,
+  "verifyEmail": false,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+
+  "smtpServer": {
+    "host": "papercut",
+    "port": "2525",
+    "from": "noreply@localhost",
+    "fromDisplayName": "WCPGW (dev)"
+  },
+
+  "roles": {
+    "realm": [
+      { "name": "PlatformAdministrator" },
+      { "name": "PlatformSupport" },
+      { "name": "TenantOwner" },
+      { "name": "TenantAdministrator" },
+      { "name": "TenantManager" },
+      { "name": "StaffMember" },
+      { "name": "Client" }
+    ]
+  },
+
+  "clientScopes": [
+    {
+      "name": "wcpgw-api",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "false",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "wcpgw-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "role",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "role",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+
+  "clients": [
+    {
+      "clientId": "wcpgw-web",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/*",
+        "http://localhost:5173/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000",
+        "http://localhost:5173"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:3000/*##http://localhost:5173/*"
+      },
+      "defaultClientScopes": [
+        "basic",
+        "acr",
+        "web-origins",
+        "profile",
+        "email",
+        "roles",
+        "wcpgw-api"
+      ]
+    },
+    {
+      "clientId": "wcpgw-identity-service",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "dev-identity-service-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "defaultClientScopes": [
+        "basic",
+        "acr",
+        "web-origins",
+        "profile",
+        "email",
+        "roles",
+        "wcpgw-api"
+      ]
+    }
+  ],
+
+  "users": [
+    {
+      "username": "service-account-wcpgw-identity-service",
+      "enabled": true,
+      "serviceAccountClientId": "wcpgw-identity-service",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users",
+          "query-users",
+          "view-realm"
+        ]
+      }
+    }
+  ]
+}

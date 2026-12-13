@@ -105,6 +105,8 @@
     <Project Path="Shared/RabbitMq/Contracts/WhatCouldPossiblyGoWrong.Shared.RabbitMq.Contracts.csproj" />
   </Folder>
   <Folder Name="/Solution Items/">
+    <File Path="../infrastructure/docker/.env" />
+    <File Path="../infrastructure/docker/.env.example" />
     <File Path=".config/dotnet-tools.json" />
     <File Path="Directory.Build.props" />
     <File Path="Directory.Build.targets" />
@@ -116,6 +118,7 @@
   <Folder Name="/Solution Items/docker/">
     <File Path="../infrastructure/docker/docker-compose.infra.yaml" />
     <File Path="../infrastructure/docker/docker-compose.observability.yaml" />
+    <File Path="../infrastructure/docker/keycloak/import/wcpgw-realm.json" />
     <File Path="../infrastructure/docker/postgres/init/create-databases.sh" />
   </Folder>
   <Folder Name="/Solution Items/scripts/">

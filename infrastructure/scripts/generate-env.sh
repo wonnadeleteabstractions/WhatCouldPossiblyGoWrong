@@ -81,11 +81,15 @@ RABBITMQ_DEFAULT_PASS=$(random_string 24)
 MINIO_ROOT_USER=minioadmin
 MINIO_ROOT_PASSWORD=$(random_string 24)
 
+# Keycloak
+KEYCLOAK_ADMIN=admin
+KEYCLOAK_ADMIN_PASSWORD=$(random_string 24)
+
 # WebApi (JWT signing key must be at least 32 characters)
 JWT_SIGNING_KEY=$(random_string 64)
 EOF
 ) || fail "failed to write $ENV_FILE"
 
 info ".env generated: $ENV_FILE"
-info "Note: Postgres, pgAdmin, Seq and RabbitMQ apply passwords only on first start."
+info "Note: Postgres, pgAdmin, Keycloak, Seq and RabbitMQ apply passwords only on first start."
 info "If their volumes already exist, run 'docker compose -f <file> down -v' first, or the new passwords will not match."

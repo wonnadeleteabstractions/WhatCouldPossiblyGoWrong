@@ -18,12 +18,6 @@ public sealed class User
     /// <summary>Indicates whether the user's email address has been confirmed.</summary>
     public bool IsEmailConfirmed { get; private set; }
 
-    /// <summary>User's phone number.</summary>
-    public PhoneNumber PhoneNumber { get; private set; }
-
-    /// <summary>Indicates whether the user's phone number has been confirmed.</summary>
-    public bool IsPhoneNumberConfirmed { get; private set; }
-
     /// <summary>Authorization role assigned to the user.</summary>
     public UserRoleTypes Role { get; private set; } = UserRoleTypes.Client;
 
@@ -42,9 +36,6 @@ public sealed class User
     /// <summary>User's date of birth.</summary>
     public BirthDate BirthDate { get; private set; }
 
-    /// <summary>Date and time when the user was last active (UTC).</summary>
-    public UtcTimestamp LastSeenAt { get; private set; }
-
     /// <summary>Date and time when the user account was created (UTC).</summary>
     public UtcTimestamp CreatedAt { get; }
 
@@ -61,7 +52,6 @@ public sealed class User
     private User(
         UserId id,
         Email email,
-        PhoneNumber phoneNumber,
         FirstName firstName,
         LastName lastName,
         Sex sex,
@@ -73,14 +63,11 @@ public sealed class User
         Id = id;
         Email = email;
         IsEmailConfirmed = false;
-        PhoneNumber = phoneNumber;
-        IsPhoneNumberConfirmed = false;
         FirstName = firstName;
         LastName = lastName;
         Sex = sex;
         BirthDate = birthDate;
         CreatedAt = createdAt;
-        LastSeenAt = createdAt;
         Role = role;
         IsSubscribedToNotifications = isSubscribedToNotifications;
     }
@@ -89,29 +76,26 @@ public sealed class User
     ///     Creates a new user.
     /// </summary>
     public static User Create(
-        Guid id,
-        string email,
-        string phoneNumber,
-        string firstName,
-        string lastName,
-        string sex,
-        DateOnly birthDate,
-        DateTimeOffset createdAt,
+        UserId id,
+        Email email,
+        FirstName firstName,
+        LastName lastName,
+        Sex sex,
+        BirthDate birthDate,
+        UtcTimestamp createdAt,
         UserRole role = UserRole.Client,
         bool isSubscribedToNotifications = true)
     {
         var resolvedRole = ToRoleType(role);
-        var createdTimestamp = UtcTimestamp.Of(createdAt);
 
         return new User(
-            UserId.Of(id),
-            Email.Of(email),
-            PhoneNumber.Of(phoneNumber),
-            FirstName.Of(firstName),
-            LastName.Of(lastName),
-            Sex.Of(sex),
-            BirthDate.Of(birthDate),
-            createdTimestamp,
+            id,
+            email,
+            firstName,
+            lastName,
+            sex,
+            birthDate,
+            createdAt,
             resolvedRole,
             isSubscribedToNotifications);
     }
@@ -119,16 +103,14 @@ public sealed class User
     /// <summary>
     ///     Updates the user's email address and resets its confirmation status.
     /// </summary>
-    public void ChangeEmail(string email)
+    public void ChangeEmail(Email email)
     {
-        var updatedEmail = Email.Of(email);
-
-        if (Email == updatedEmail)
+        if (Email == email)
         {
             return;
         }
 
-        Email = updatedEmail;
+        Email = email;
         IsEmailConfirmed = false;
     }
 
@@ -146,47 +128,18 @@ public sealed class User
     }
 
     /// <summary>
-    ///     Updates the user's phone number and resets its confirmation status.
-    /// </summary>
-    public void ChangePhoneNumber(string phoneNumber)
-    {
-        var updatedPhoneNumber = PhoneNumber.Of(phoneNumber);
-
-        if (PhoneNumber == updatedPhoneNumber)
-        {
-            return;
-        }
-
-        PhoneNumber = updatedPhoneNumber;
-        IsPhoneNumberConfirmed = false;
-    }
-
-    /// <summary>
-    ///     Marks the user's phone number as confirmed.
-    /// </summary>
-    public void ConfirmPhoneNumber()
-    {
-        if (IsPhoneNumberConfirmed)
-        {
-            return;
-        }
-
-        IsPhoneNumberConfirmed = true;
-    }
-
-    /// <summary>
     ///     Updates the user's personal profile details.
     /// </summary>
     public void UpdateProfile(
-        string firstName,
-        string lastName,
-        string sex,
-        DateOnly birthDate)
+        FirstName firstName,
+        LastName lastName,
+        Sex sex,
+        BirthDate birthDate)
     {
-        FirstName = FirstName.Of(firstName);
-        LastName = LastName.Of(lastName);
-        Sex = Sex.Of(sex);
-        BirthDate = BirthDate.Of(birthDate);
+        FirstName = firstName;
+        LastName = lastName;
+        Sex = sex;
+        BirthDate = birthDate;
     }
 
     /// <summary>
@@ -254,27 +207,6 @@ public sealed class User
         }
 
         IsSubscribedToNotifications = false;
-    }
-
-    /// <summary>
-    ///     Updates the timestamp of the user's last recorded activity.
-    /// </summary>
-    public void UpdateLastSeen(DateTimeOffset seenAt)
-    {
-        var timestamp = UtcTimestamp.Of(seenAt);
-
-        if (timestamp < CreatedAt)
-        {
-            throw new IdentityException(
-                "The last seen time cannot be earlier than the time the user was created.");
-        }
-
-        if (timestamp <= LastSeenAt)
-        {
-            return;
-        }
-
-        LastSeenAt = timestamp;
     }
 
     /// <summary>
