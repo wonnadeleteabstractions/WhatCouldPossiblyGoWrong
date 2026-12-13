@@ -4,7 +4,7 @@ using WhatCouldPossiblyGoWrong.Shared.Common.Domain;
 namespace WhatCouldPossiblyGoWrong.NotificationService.Domain.ValueObjects;
 
 /// <summary>
-/// Value Object representing a delivery destination.
+///     Value Object representing a delivery destination.
 /// </summary>
 public readonly record struct DeliveryDestination : IValueObject<string>
 {

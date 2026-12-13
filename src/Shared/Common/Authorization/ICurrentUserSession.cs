@@ -25,7 +25,7 @@ public interface ICurrentUserSession
     /// <summary>
     ///     Available role definitions.
     /// </summary>
-    IReadOnlyCollection<UserRoleDefinitions>? RoleDefinitions { get; }
+    IReadOnlyCollection<UserRoleTypes>? RoleDefinitions { get; }
 
     /// <summary>
     ///     Unique identifier of the current session.</summary>

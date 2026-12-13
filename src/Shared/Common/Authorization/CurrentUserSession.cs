@@ -19,7 +19,7 @@ public class CurrentUserSession : ICurrentUserSession
     public IReadOnlyCollection<UserRole>? Roles { get; }
 
     /// <inheritdoc />
-    public IReadOnlyCollection<UserRoleDefinitions>? RoleDefinitions { get; }
+    public IReadOnlyCollection<UserRoleTypes>? RoleDefinitions { get; }
 
     /// <inheritdoc />
     public Guid? SessionId { get; }

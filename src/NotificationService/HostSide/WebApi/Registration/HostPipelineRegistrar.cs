@@ -17,11 +17,6 @@ public static class HostPipelineRegistrar
         /// </summary>
         public WebApplication UseHostPipeline()
         {
-            if (application.Environment.IsDevelopment())
-            {
-                application.MapOpenApi();
-            }
-
             application
                 .MapGroup(ApiPrefix)
                 .WithRateLimit()

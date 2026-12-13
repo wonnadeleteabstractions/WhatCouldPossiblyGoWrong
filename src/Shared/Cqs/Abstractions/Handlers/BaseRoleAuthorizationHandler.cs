@@ -18,7 +18,7 @@ public abstract class BaseRoleAuthorizationHandler<TRequest>(
     /// <inheritdoc/>
     public abstract Task AuthorizeAsync(TRequest request, CancellationToken cancellationToken);
 
-    protected void RequireRole(string operation, params UserRoleDefinitions[] allowedRoles)
+    protected void RequireRole(string operation, params UserRoleTypes[] allowedRoles)
     {
         var userRoles = CurrentUser.RoleDefinitions;
 
@@ -29,7 +29,7 @@ public abstract class BaseRoleAuthorizationHandler<TRequest>(
         }
 
         // Platform administrators have access to all operations.
-        if (userRoles.Any(r => string.Equals(r.Id, UserRoleDefinitions.PlatformAdministrator.Id,
+        if (userRoles.Any(r => string.Equals(r.Id, UserRoleTypes.PlatformAdministrator.Id,
             StringComparison.OrdinalIgnoreCase)))
         {
             return;
@@ -51,7 +51,7 @@ public abstract class BaseRoleAuthorizationHandler<TRequest>(
     /// </summary>
     private static string BuildAccessDeniedMessage(
         string operation,
-        IEnumerable<UserRoleDefinitions> allowedRoles)
+        IEnumerable<UserRoleTypes> allowedRoles)
     {
         var roles = string.Join(", ", allowedRoles.Select(r => r.ToString()));
         return $"Access denied for operation '{operation}'. Required roles: {roles}.";

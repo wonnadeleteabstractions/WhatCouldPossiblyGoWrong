@@ -1,6 +1,7 @@
 ﻿using System.Reflection;
 using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Configurators;
 using WhatCouldPossiblyGoWrong.NotificationService.Providers;
+using WhatCouldPossiblyGoWrong.Shared.HostSide.Endpoints.Registration;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Modules.Caching;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Modules.HealthCheck.Contributors.Postgres;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Modules.HealthCheck.Contributors.Redis;
@@ -50,7 +51,8 @@ public static class HostRegistrar
                             Password = redisPassword
                         }));
             })
-            .AddAllLayers(configuration);
+            .AddAllLayers(configuration)
+            .AddEndpoints(assembly);
 
         return services;
     }

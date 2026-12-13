@@ -23,7 +23,7 @@ app.MapPost("/notifications", async (
     CancellationToken cancellationToken) =>
 {
     var @event = new TestEvent(
-        Guid.CreateVersion7(),
+        Guid.Parse("742078f7-2c00-4bc1-b48d-9407b562eb91"),
         "testevent@gmail.com",
         "testuser",
         "This is a test message",

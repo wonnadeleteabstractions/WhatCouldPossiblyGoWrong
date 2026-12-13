@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\Common\Authorization\WhatCouldPossiblyGoWrong.Shared.Common.Authorization.csproj" />
+    <ProjectReference Include="..\..\Shared\Common\Domain\WhatCouldPossiblyGoWrong.Shared.Common.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

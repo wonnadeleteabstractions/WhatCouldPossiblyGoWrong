@@ -1,4 +1,18 @@
 <Solution>
+  <Folder Name="/IdentityService/" />
+  <Folder Name="/IdentityService/Applications/" />
+  <Folder Name="/IdentityService/Applications/Handlers/">
+    <Project Path="IdentityService/Applications/Handlers/WhatCouldPossiblyGoWrong.IdentityService.Applications.Handlers.csproj" />
+  </Folder>
+  <Folder Name="/IdentityService/Applications/Services/">
+    <Project Path="IdentityService/Applications/Services/WhatCouldPossiblyGoWrong.IdentityService.Applications.Services.csproj" />
+  </Folder>
+  <Folder Name="/IdentityService/Contracts/">
+    <Project Path="IdentityService/Contracts/WhatCouldPossiblyGoWrong.IdentityService.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/IdentityService/Domain/">
+    <Project Path="IdentityService/Domain/WhatCouldPossiblyGoWrong.IdentityService.Domain.csproj" />
+  </Folder>
   <Folder Name="/NotificationService/" />
   <Folder Name="/NotificationService/Applications/" />
   <Folder Name="/NotificationService/Applications/Handlers/">

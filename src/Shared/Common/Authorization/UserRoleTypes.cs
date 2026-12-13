@@ -5,52 +5,52 @@ namespace WhatCouldPossiblyGoWrong.Shared.Common.Authorization;
 /// <summary>
 ///     Provides well-known role definitions used for Keycloak role provisioning and display purposes.
 /// </summary>
-public sealed class UserRoleDefinitions
+public sealed class UserRoleTypes
 {
     /// <summary>Full administrative access to the entire platform.</summary>
-    public static readonly UserRoleDefinitions PlatformAdministrator = new()
+    public static readonly UserRoleTypes PlatformAdministrator = new()
     {
         Id = nameof(UserRole.PlatformAdministrator),
         Name = "Platform Administrator"
     };
 
     /// <summary>Read-only access to tenant data for customer support purposes.</summary>
-    public static readonly UserRoleDefinitions PlatformSupport = new()
+    public static readonly UserRoleTypes PlatformSupport = new()
     {
         Id = nameof(UserRole.PlatformSupport),
         Name = "Platform Support"
     };
 
     /// <summary>Full access to a single tenant, including billing and subscription management.</summary>
-    public static readonly UserRoleDefinitions TenantOwner = new()
+    public static readonly UserRoleTypes TenantOwner = new()
     {
         Id = nameof(UserRole.TenantOwner),
         Name = "Tenant Owner"
     };
 
     /// <summary>Administrative access within a single tenant: catalog, staff, schedules, reports.</summary>
-    public static readonly UserRoleDefinitions TenantAdministrator = new()
+    public static readonly UserRoleTypes TenantAdministrator = new()
     {
         Id = nameof(UserRole.TenantAdministrator),
         Name = "Tenant Administrator"
     };
 
     /// <summary>Operational access within a single tenant: bookings, orders, clients.</summary>
-    public static readonly UserRoleDefinitions TenantManager = new()
+    public static readonly UserRoleTypes TenantManager = new()
     {
         Id = nameof(UserRole.TenantManager),
         Name = "Tenant Manager"
     };
 
     /// <summary>Access scoped to the staff member's own schedule and assigned bookings.</summary>
-    public static readonly UserRoleDefinitions StaffMember = new()
+    public static readonly UserRoleTypes StaffMember = new()
     {
         Id = nameof(UserRole.StaffMember),
         Name = "Staff Member"
     };
 
     /// <summary>End-user access: own bookings, orders, and payment history.</summary>
-    public static readonly UserRoleDefinitions Client = new()
+    public static readonly UserRoleTypes Client = new()
     {
         Id = nameof(UserRole.Client),
         Name = "Client"
