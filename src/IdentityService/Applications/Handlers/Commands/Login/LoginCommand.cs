@@ -9,5 +9,5 @@ namespace WhatCouldPossiblyGoWrong.IdentityService.Applications.Handlers.Command
 public sealed record LoginCommand(
     string Email,
     string Password,
-    string? OtpCode,
-    string? UserIp) : ICommand<AuthResponse>;
+    string? UserIp,
+    string? UserAgent) : ICommand<TokensPairResponse>;

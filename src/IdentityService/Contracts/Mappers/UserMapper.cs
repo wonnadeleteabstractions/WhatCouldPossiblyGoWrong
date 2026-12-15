@@ -10,8 +10,6 @@ public static class UserMapper
             user.Id.Value,
             user.Email.Value,
             user.IsEmailConfirmed,
-            user.PhoneNumber.Value,
-            user.IsPhoneNumberConfirmed,
             user.Role.Id ?? user.Role.ToString(),
             user.FirstName.Value,
             user.LastName.Value,

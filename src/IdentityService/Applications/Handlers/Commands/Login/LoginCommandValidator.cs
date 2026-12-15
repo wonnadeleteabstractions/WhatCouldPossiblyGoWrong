@@ -17,10 +17,5 @@ public sealed class LoginCommandValidator : AbstractValidator<LoginCommand>
         RuleFor(x => x.Password)
             .NotEmpty()
             .MaximumLength(128);
-
-        RuleFor(x => x.OtpCode)
-            .Length(6)
-            .Matches("^[0-9]+$")
-            .When(x => !string.IsNullOrWhiteSpace(x.OtpCode));
     }
 }

@@ -26,7 +26,6 @@ public interface IIdentityService
     Task<TokensPairResponse> LoginAsync(
         string email,
         string password,
-        string? otpCode,
         CancellationToken cancellationToken);
 
     /// <summary>

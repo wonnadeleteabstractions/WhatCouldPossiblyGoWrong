@@ -7,4 +7,4 @@ namespace WhatCouldPossiblyGoWrong.IdentityService.Applications.Handlers.Command
 ///     Command to generate an email verification link for a user.
 /// </summary>
 public sealed record GenerateEmailVerificationLinkCommand(
-    Guid UserId) : ICommand<EmailVerificationResponse>;
+    Guid UserId) : ICommand;

@@ -1,4 +1,4 @@
-﻿namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Templates;
+﻿namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Emails;
 
 /// <summary>
 ///     Raw email template with <c>{{Key}}</c> placeholders.

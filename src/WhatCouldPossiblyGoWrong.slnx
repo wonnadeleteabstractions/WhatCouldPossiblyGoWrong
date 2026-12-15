@@ -13,6 +13,20 @@
   <Folder Name="/IdentityService/Domain/">
     <Project Path="IdentityService/Domain/WhatCouldPossiblyGoWrong.IdentityService.Domain.csproj" />
   </Folder>
+  <Folder Name="/IdentityService/HostSide/" />
+  <Folder Name="/IdentityService/HostSide/Migrations/">
+    <Project Path="IdentityService/HostSide/Migrations/WhatCouldPossiblyGoWrong.IdentityService.HostSide.Migrations.csproj" />
+  </Folder>
+  <Folder Name="/IdentityService/HostSide/WebApi/">
+    <Project Path="IdentityService/HostSide/WebApi/WhatCouldPossiblyGoWrong.IdentityService.HostSide.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/IdentityService/Infrastructures/" />
+  <Folder Name="/IdentityService/Infrastructures/DataAccess/">
+    <Project Path="IdentityService/Infrastructures/DataAccess/WhatCouldPossiblyGoWrong.IdentityService.Infrastructures.DataAccess.csproj" />
+  </Folder>
+  <Folder Name="/IdentityService/Providers/">
+    <Project Path="IdentityService/Providers/WhatCouldPossiblyGoWrong.IdentityService.Providers.csproj" />
+  </Folder>
   <Folder Name="/NotificationService/" />
   <Folder Name="/NotificationService/Applications/" />
   <Folder Name="/NotificationService/Applications/Handlers/">

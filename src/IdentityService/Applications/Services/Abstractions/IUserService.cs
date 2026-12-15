@@ -29,7 +29,13 @@ public interface IUserService
     Task<AuthResponse> LoginAsync(
         string email,
         string password,
-        string? otpCode,
+        CancellationToken cancellationToken);
+
+    /// <summary>
+    ///     Renews the user's access and refresh tokens.
+    /// </summary>
+    Task<TokensPairResponse> RefreshTokenAsync(
+        string refreshToken,
         CancellationToken cancellationToken);
 
     /// <summary>

@@ -7,8 +7,6 @@ public sealed record UserResponse(
     Guid Id,
     string Email,
     bool IsEmailConfirmed,
-    string PhoneNumber,
-    bool IsPhoneNumberConfirmed,
     string Role,
     string FirstName,
     string LastName,

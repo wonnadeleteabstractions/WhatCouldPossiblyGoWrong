@@ -19,6 +19,9 @@ public sealed class KeycloakTokenClient(
 {
     private const string TokenPath = "protocol/openid-connect/token";
     private const string LogoutPath = "protocol/openid-connect/logout";
+    private const string InvalidGrantError = "invalid_grant";
+    private const string InvalidClientError = "invalid_client";
+    private const string UnauthorizedClientError = "unauthorized_client";
 
     private readonly KeycloakOptions _keycloakOptions = keycloakOptions.Value;
 
@@ -28,7 +31,6 @@ public sealed class KeycloakTokenClient(
     public async Task<TokensPairResponse> LoginAsync(
         string email,
         string password,
-        string? otpCode,
         CancellationToken cancellationToken)
     {
         var form = new Dictionary<string, string>
@@ -38,11 +40,6 @@ public sealed class KeycloakTokenClient(
             ["password"] = password,
             ["scope"] = "openid profile email"
         };
-
-        if (!string.IsNullOrWhiteSpace(otpCode))
-        {
-            form["totp"] = otpCode.Trim();
-        }
 
         var (status, body) = await PostFormAsync(TokenPath, form, cancellationToken);
 
@@ -71,16 +68,11 @@ public sealed class KeycloakTokenClient(
             return ParseTokens(body);
         }
 
-        throw status switch
-        {
-            HttpStatusCode.BadRequest or HttpStatusCode.Unauthorized =>
-                new UnauthorizedException("Invalid or expired refresh token."),
-            HttpStatusCode.TooManyRequests =>
-                new TooManyRequestsException("Too many refresh requests."),
-            >= HttpStatusCode.InternalServerError =>
-                new ExternalUnavailableException($"Keycloak error (HTTP {(int)status})."),
-            _ => new ExternalClientException($"Keycloak token refresh failed (HTTP {(int)status}).")
-        };
+        var error = ReadError(body);
+
+        throw error.Code == InvalidGrantError
+            ? new UnauthorizedException("Invalid or expired refresh token.")
+            : MapTokenEndpointError(status, error, "Too many refresh requests.", "token refresh");
     }
 
     /// <summary>
@@ -169,44 +161,64 @@ public sealed class KeycloakTokenClient(
     /// <summary>
     ///     Maps Keycloak authentication errors to application exceptions.
     /// </summary>
+    /// <remarks>
+    ///     Only <c>invalid_grant</c> means wrong credentials. Other errors, such as <c>invalid_scope</c>
+    ///     or <c>invalid_client</c>, are configuration problems and must not look like a wrong password.
+    /// </remarks>
     private static Exception MapLoginError(HttpStatusCode status, string body)
     {
-        var description = ReadErrorDescription(body);
+        var error = ReadError(body);
 
-        if (description.Contains("Account disabled", StringComparison.OrdinalIgnoreCase))
+        if (error.Code != InvalidGrantError)
+        {
+            return MapTokenEndpointError(status, error, "Too many login attempts.", "login");
+        }
+
+        if (error.Description?.Contains("Account disabled", StringComparison.OrdinalIgnoreCase) == true)
         {
             return new ForbiddenException("User account is disabled.");
         }
 
-        if (description.Contains("not fully set up", StringComparison.OrdinalIgnoreCase))
+        if (error.Description?.Contains("not fully set up", StringComparison.OrdinalIgnoreCase) == true)
         {
             return new ForbiddenException("User account requires additional actions before it can be used.");
         }
 
-        return status switch
-        {
-            HttpStatusCode.BadRequest or HttpStatusCode.Unauthorized =>
-                new UnauthorizedException("Invalid email, password or verification code."),
-            HttpStatusCode.TooManyRequests =>
-                new TooManyRequestsException("Too many login attempts."),
-            >= HttpStatusCode.InternalServerError =>
-                new ExternalUnavailableException($"Keycloak error (HTTP {(int)status})."),
-            _ => new ExternalClientException($"Keycloak login failed (HTTP {(int)status}).")
-        };
+        return new UnauthorizedException("Invalid email or password.");
     }
 
     /// <summary>
-    ///     Extracts the error description from a Keycloak error response.
+    ///     Maps token endpoint errors that are not caused by the user's credentials.
     /// </summary>
-    private static string ReadErrorDescription(string body)
+    private static Exception MapTokenEndpointError(
+        HttpStatusCode status,
+        KeycloakError error,
+        string tooManyRequestsMessage,
+        string operation) =>
+        status switch
+        {
+            HttpStatusCode.TooManyRequests =>
+                new TooManyRequestsException(tooManyRequestsMessage),
+            >= HttpStatusCode.InternalServerError =>
+                new ExternalUnavailableException($"Keycloak error (HTTP {(int)status})."),
+            _ when error.Code is InvalidClientError or UnauthorizedClientError =>
+                new ExternalAuthException($"Keycloak rejected the client: {error.Code} ({error.Description})."),
+            _ => new ExternalClientException(
+                $"Keycloak {operation} failed (HTTP {(int)status}): {error.Code} ({error.Description}).")
+        };
+
+    /// <summary>
+    ///     Reads the error code and description from a Keycloak error response.
+    /// </summary>
+    private static KeycloakError ReadError(string body)
     {
         try
         {
-            return JsonSerializer.Deserialize<KeycloakError>(body)?.Description ?? string.Empty;
+            return JsonSerializer.Deserialize<KeycloakError>(body) ?? new KeycloakError(null, null);
         }
         catch (JsonException)
         {
-            return string.Empty;
+            return new KeycloakError(null, null);
         }
     }
 
@@ -224,5 +236,6 @@ public sealed class KeycloakTokenClient(
     ///     Represents an error response returned by Keycloak.
     /// </summary>
     private sealed record KeycloakError(
+        [property: JsonPropertyName("error")] string? Code,
         [property: JsonPropertyName("error_description")] string? Description);
 }

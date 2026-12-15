@@ -1,7 +1,6 @@
 using Microsoft.Extensions.Logging;
 using System.Text.Json;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
-using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Storage;
 using WhatCouldPossiblyGoWrong.StaticService.Contracts;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Notifications;

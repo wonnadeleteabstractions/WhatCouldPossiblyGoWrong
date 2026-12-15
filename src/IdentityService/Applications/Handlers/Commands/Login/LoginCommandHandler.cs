@@ -1,6 +1,8 @@
 using WhatCouldPossiblyGoWrong.IdentityService.Applications.Services.Abstractions;
+using WhatCouldPossiblyGoWrong.IdentityService.Contracts.Events;
 using WhatCouldPossiblyGoWrong.IdentityService.Contracts.Responses;
 using WhatCouldPossiblyGoWrong.Shared.Cqs.Abstractions.Handlers;
+using WhatCouldPossiblyGoWrong.Shared.RabbitMq.Abstractions;
 
 namespace WhatCouldPossiblyGoWrong.IdentityService.Applications.Handlers.Commands.Login;
 
@@ -9,20 +11,36 @@ namespace WhatCouldPossiblyGoWrong.IdentityService.Applications.Handlers.Command
 /// </summary>
 public sealed class LoginCommandHandler(
     IUserService userService,
+    IEventPublisher eventPublisher,
     TimeProvider timeProvider)
-    : ICommandHandler<LoginCommand, AuthResponse>
+    : ICommandHandler<LoginCommand, TokensPairResponse>
 {
     /// <inheritdoc />
-    public async Task<AuthResponse> Handle(
+    public async Task<TokensPairResponse> Handle(
         LoginCommand request,
         CancellationToken cancellationToken)
     {
-        var response =  await userService.LoginAsync(
+        var currentTime = timeProvider.GetUtcNow();
+
+        var response = await userService.LoginAsync(
             request.Email,
             request.Password,
-            request.OtpCode,
             cancellationToken);
 
-        return response;
+        if (response.User is { } user)
+        {
+            await eventPublisher.PublishAsync(
+                new UserLoggedInEvent(
+                    user.Id,
+                    user.Email,
+                    user.FirstName,
+                    user.LastName,
+                    request.UserIp,
+                    request.UserAgent,
+                    currentTime),
+                cancellationToken);
+        }
+
+        return response.Tokens;
     }
 }

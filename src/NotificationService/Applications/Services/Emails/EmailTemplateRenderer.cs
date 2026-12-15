@@ -1,6 +1,5 @@
-﻿using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Storage;
-
-namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Templates;
+﻿
+namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Emails;
 
 /// <summary>
 ///     Renders email templates by replacing placeholders with model values.

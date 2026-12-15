@@ -223,13 +223,12 @@ public sealed class User
 
         return role switch
         {
-            UserRole.PlatformAdministrator => UserRoleTypes.PlatformAdministrator,
-            UserRole.PlatformSupport => UserRoleTypes.PlatformSupport,
-            UserRole.TenantOwner => UserRoleTypes.TenantOwner,
-            UserRole.TenantAdministrator => UserRoleTypes.TenantAdministrator,
-            UserRole.TenantManager => UserRoleTypes.TenantManager,
-            UserRole.StaffMember => UserRoleTypes.StaffMember,
             UserRole.Client => UserRoleTypes.Client,
+            UserRole.Patient => UserRoleTypes.Patient,
+            UserRole.Doctor => UserRoleTypes.Doctor,
+            UserRole.Manager => UserRoleTypes.Manager,
+            UserRole.PlatformSupport => UserRoleTypes.PlatformSupport,
+            UserRole.PlatformAdministrator => UserRoleTypes.PlatformAdministrator,
             _ => throw new IdentityException("The specified user role is invalid.")
         };
     }

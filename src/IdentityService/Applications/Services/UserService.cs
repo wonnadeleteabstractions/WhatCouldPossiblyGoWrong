@@ -84,11 +84,10 @@ public sealed class UserService(
     public async Task<AuthResponse> LoginAsync(
         string email,
         string password,
-        string? otpCode,
         CancellationToken cancellationToken)
     {
         var userEmail = Email.Of(email);
-        var tokens = await identityService.LoginAsync(userEmail.Value, password, otpCode, cancellationToken);
+        var tokens = await identityService.LoginAsync(userEmail.Value, password, cancellationToken);
 
         var user = await userRepository
             .AsQueryable()
@@ -107,6 +106,12 @@ public sealed class UserService(
 
         return new AuthResponse(tokens, user?.ToResponse());
     }
+
+    /// <inheritdoc />
+    public Task<TokensPairResponse> RefreshTokenAsync(
+        string refreshToken,
+        CancellationToken cancellationToken) =>
+        identityService.RefreshTokenAsync(refreshToken, cancellationToken);
 
     /// <inheritdoc />
     public async Task<UserResponse> GetByIdAsync(

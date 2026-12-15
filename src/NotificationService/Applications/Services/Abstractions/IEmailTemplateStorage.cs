@@ -1,4 +1,4 @@
-﻿using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Templates;
+﻿using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Emails;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
 

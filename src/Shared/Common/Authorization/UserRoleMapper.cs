@@ -12,13 +12,12 @@ public static class UserRoleMapper
     public static UserRoleTypes ToDefinition(this UserRole role) =>
         role switch
         {
-            UserRole.PlatformAdministrator => UserRoleTypes.PlatformAdministrator,
-            UserRole.PlatformSupport => UserRoleTypes.PlatformSupport,
-            UserRole.TenantOwner => UserRoleTypes.TenantOwner,
-            UserRole.TenantAdministrator => UserRoleTypes.TenantAdministrator,
-            UserRole.TenantManager => UserRoleTypes.TenantManager,
-            UserRole.StaffMember => UserRoleTypes.StaffMember,
             UserRole.Client => UserRoleTypes.Client,
+            UserRole.Patient => UserRoleTypes.Patient,
+            UserRole.Doctor => UserRoleTypes.Doctor,
+            UserRole.Manager => UserRoleTypes.Manager,
+            UserRole.PlatformSupport => UserRoleTypes.PlatformSupport,
+            UserRole.PlatformAdministrator => UserRoleTypes.PlatformAdministrator,
             _ => new UserRoleTypes { Id = role.ToString(), Name = role.ToString() }
         };
 }

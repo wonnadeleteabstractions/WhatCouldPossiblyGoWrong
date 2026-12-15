@@ -3,6 +3,7 @@ using Keycloak.AuthServices.Sdk.Kiota.Admin.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Microsoft.Kiota.Abstractions;
+using WhatCouldPossiblyGoWrong.IdentityService.Applications.Services.Abstractions;
 using WhatCouldPossiblyGoWrong.IdentityService.Applications.Services.Options;
 using WhatCouldPossiblyGoWrong.IdentityService.Contracts.Responses;
 using WhatCouldPossiblyGoWrong.Shared.Common.Authorization;
@@ -23,6 +24,7 @@ public sealed class KeycloakIdentityService(
     KeycloakTokenClient tokenClient,
     IOptions<KeycloakOptions> keycloakOptions,
     ILogger<KeycloakIdentityService> logger)
+    : IIdentityService
 {
     public const string HttpClientName = "Keycloak";
 
@@ -92,9 +94,8 @@ public sealed class KeycloakIdentityService(
     public Task<TokensPairResponse> LoginAsync(
         string email,
         string password,
-        string? otpCode,
         CancellationToken cancellationToken) =>
-        tokenClient.LoginAsync(email, password, otpCode, cancellationToken);
+        tokenClient.LoginAsync(email, password, cancellationToken);
 
     /// <inheritdoc />
     public Task<TokensPairResponse> RefreshTokenAsync(

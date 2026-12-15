@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection.Extensions;
 using System.Reflection;
+using WhatCouldPossiblyGoWrong.IdentityService.Contracts.Events;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
 using WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.BackgroundJobs;
 using WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.Consumers;
@@ -49,6 +50,9 @@ public static class HostRegistrar
 
     private static void AddConsumers(RabbitMqConsumerBuilder consumers)
     {
-        consumers.AddConsumer<TestEvent, TestEventConsumer>();
+        consumers
+            .AddConsumer<TestEvent, TestEventConsumer>()
+            .AddConsumer<EmailConfirmationRequestedEvent, EmailConfirmationRequestedEventConsumer>()
+            .AddConsumer<UserLoggedInEvent, UserLoggedInEventConsumer>();
     }
 }

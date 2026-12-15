@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Shared\RabbitMq\Contracts\WhatCouldPossiblyGoWrong.Shared.RabbitMq.Contracts.csproj" />
     <ProjectReference Include="..\Domain\WhatCouldPossiblyGoWrong.IdentityService.Domain.csproj" />
   </ItemGroup>
 

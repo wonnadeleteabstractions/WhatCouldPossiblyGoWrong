@@ -1,5 +1,5 @@
 using FluentValidation;
-using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Storage;
+using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Notifications;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Handlers.Commands.CreateNotification;
 

@@ -1,7 +1,7 @@
 ﻿using WhatCouldPossiblyGoWrong.NotificationService.Contracts.Constants;
 using WhatCouldPossiblyGoWrong.NotificationService.Domain.Enums;
 
-namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Storage;
+namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Notifications;
 
 /// <summary>
 ///     Definition of a kind of in-app notification.

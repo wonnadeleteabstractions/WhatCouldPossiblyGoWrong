@@ -9,7 +9,6 @@ using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstrac
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Emails;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Notifications;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Options;
-using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Storage;
 using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Configurators;
 using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.DbContexts;
 using WhatCouldPossiblyGoWrong.Shared.Cqs.Registration;

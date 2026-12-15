@@ -13,6 +13,7 @@ namespace WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Modules.Authorization;
 public static class HttpUserSessionFactory
 {
     private const string SessionIdClaim = "sid";
+    private const string SessionStateClaim = "session_state";
     private const string RoleClaim = "role";
     private const string TenantIdClaim = "tenant_id";
 
@@ -44,7 +45,7 @@ public static class HttpUserSessionFactory
                 ?? user.FindFirstValue(ClaimTypes.NameIdentifier)),
             tenantId: ParseGuid(user.FindFirstValue(TenantIdClaim)),
             roles: ParseRoles(user),
-            sessionId: ParseGuid(user.FindFirstValue(SessionIdClaim)),
+            sessionId: NullIfEmpty(user.FindFirstValue(SessionIdClaim) ?? user.FindFirstValue(SessionStateClaim)),
             ipAddress: request.GetIpAddress()?.ToString(),
             userAgent: NullIfEmpty(request.GetUserAgent()));
     }

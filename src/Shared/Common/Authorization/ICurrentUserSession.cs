@@ -28,8 +28,8 @@ public interface ICurrentUserSession
     IReadOnlyCollection<UserRoleTypes>? RoleDefinitions { get; }
 
     /// <summary>
-    ///     Unique identifier of the current session.</summary>
-    Guid? SessionId { get; }
+    ///     Identifier of the current session (the <c>sid</c> claim). Kept as an opaque string: identity providers do not guarantee a GUID format.</summary>
+    string? SessionId { get; }
 
     /// <summary>
     ///     IP address of the client that initiated the request.

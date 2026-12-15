@@ -7,7 +7,6 @@ using MimeKit;
 using System.Net.Sockets;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Options;
-using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Templates;
 using WhatCouldPossiblyGoWrong.Shared.Common.Exceptions.Integration;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Emails;

@@ -22,7 +22,7 @@ public class CurrentUserSession : ICurrentUserSession
     public IReadOnlyCollection<UserRoleTypes>? RoleDefinitions { get; }
 
     /// <inheritdoc />
-    public Guid? SessionId { get; }
+    public string? SessionId { get; }
 
     /// <inheritdoc />
     public string? IpAddress { get; }
@@ -66,7 +66,7 @@ public class CurrentUserSession : ICurrentUserSession
         Guid? userId,
         Guid? tenantId,
         IReadOnlyCollection<UserRole>? roles,
-        Guid? sessionId,
+        string? sessionId,
         string? ipAddress,
         string? userAgent)
     {

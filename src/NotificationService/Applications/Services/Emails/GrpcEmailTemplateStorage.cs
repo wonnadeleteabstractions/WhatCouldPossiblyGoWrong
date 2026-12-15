@@ -1,9 +1,8 @@
 ﻿using System.Text.RegularExpressions;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
-using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Templates;
 using WhatCouldPossiblyGoWrong.StaticService.Contracts;
 
-namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Storage;
+namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Emails;
 
 /// <summary>
 ///     Loads email templates from the static service.

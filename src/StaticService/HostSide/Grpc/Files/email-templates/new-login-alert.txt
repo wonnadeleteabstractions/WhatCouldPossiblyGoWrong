@@ -3,7 +3,7 @@ Hello, {{UserName}}!
 We noticed a sign-in to your {{AppName}} account. Please check the details below and make sure it was you.
 
 Time: {{LoginTime}}
-Device: {{Device}}
+User agent: {{UserAgent}}
 IP address: {{IpAddress}}
 
 Was this you? If so, no action is needed.

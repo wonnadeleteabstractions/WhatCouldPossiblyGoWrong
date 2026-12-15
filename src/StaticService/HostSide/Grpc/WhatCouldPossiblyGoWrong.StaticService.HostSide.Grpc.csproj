@@ -7,6 +7,25 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Files\email-templates\email-confirmation.html" />
+    <None Remove="Files\email-templates\email-confirmation.txt" />
+    <None Remove="Files\email-templates\new-login-alert.html" />
+    <None Remove="Files\email-templates\new-login-alert.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Files\email-templates\email-confirmation.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Files\email-templates\email-confirmation.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Files\email-templates\new-login-alert.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Files\email-templates\new-login-alert.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Files\email-templates\test-catalog.html">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

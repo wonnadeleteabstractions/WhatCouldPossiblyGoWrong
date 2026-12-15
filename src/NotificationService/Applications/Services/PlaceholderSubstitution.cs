@@ -1,7 +1,7 @@
 ﻿using System.Net;
 using System.Text.RegularExpressions;
 
-namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Storage;
+namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services;
 
 /// <summary>
 ///     Provides placeholder substitution for text templates.

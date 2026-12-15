@@ -1,6 +1,8 @@
 ﻿using MassTransit;
 using MediatR;
+using Microsoft.Extensions.Options;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Handlers.Commands.CreateNotification;
+using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Options;
 using WhatCouldPossiblyGoWrong.NotificationService.Contracts.Constants;
 using WhatCouldPossiblyGoWrong.Shared.RabbitMq.Abstractions;
 using WhatCouldPossiblyGoWrong.TempService.Contracts.Events;
@@ -10,16 +12,19 @@ namespace WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.Consumer
 /// <summary>
 ///     Creates a notification for <see cref="TestEvent"/>.
 /// </summary>
-public sealed class TestEventConsumer(ISender sender)
-    : IConsumer<TestEvent>, IEventConsumer<TestEvent>
+public sealed class TestEventConsumer(
+    ISender sender,
+    IOptions<EmailBrandingOptions> brandingOptions)
+    : IEventConsumer<TestEvent>
 {
+    /// <inheritdoc />
     public async Task Consume(ConsumeContext<TestEvent> context)
     {
         var message = context.Message;
 
         var data = new Dictionary<string, string>
         {
-            ["AppName"] = "Wcpgw",
+            ["AppName"] = brandingOptions.Value.AppName,
             ["UserName"] = message.UserName,
             ["Message"] = message.Message,
             ["ActionUrl"] = "https://example.com/notifications",

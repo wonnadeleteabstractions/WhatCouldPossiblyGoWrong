@@ -1,5 +1,4 @@
 using WhatCouldPossiblyGoWrong.IdentityService.Contracts.Responses;
-using WhatCouldPossiblyGoWrong.Shared.Common.Authorization;
 using WhatCouldPossiblyGoWrong.Shared.Cqs.Contracts.Commands;
 
 namespace WhatCouldPossiblyGoWrong.IdentityService.Applications.Handlers.Commands.RegisterUser;
@@ -14,4 +13,4 @@ public sealed record RegisterUserCommand(
     string LastName,
     string Sex,
     DateOnly BirthDate,
-    bool IsSubscribedToNotifications = true) : ICommand<UserVerificationResponse>;
+    bool IsSubscribedToNotifications = true) : ICommand<UserResponse>;

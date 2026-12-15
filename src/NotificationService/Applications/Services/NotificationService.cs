@@ -3,7 +3,6 @@ using Microsoft.Extensions.Logging;
 using System.Linq.Expressions;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Notifications;
-using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Storage;
 using WhatCouldPossiblyGoWrong.NotificationService.Contracts.Mappers;
 using WhatCouldPossiblyGoWrong.NotificationService.Contracts.Responses;
 using WhatCouldPossiblyGoWrong.NotificationService.Domain.Aggregates;
