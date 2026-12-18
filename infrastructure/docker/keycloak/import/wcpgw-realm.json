@@ -19,10 +19,11 @@
 
   "roles": {
     "realm": [
-      { "name": "Client" },
       { "name": "Patient" },
       { "name": "Doctor" },
-      { "name": "Manager" },
+      { "name": "Nurse" },
+      { "name": "Pharmacist" },
+      { "name": "FacilityManager" },
       { "name": "PlatformSupport" },
       { "name": "PlatformAdministrator" }
     ]

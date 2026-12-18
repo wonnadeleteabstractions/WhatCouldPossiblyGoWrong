@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/ClinicalService/" />
+  <Folder Name="/ClinicalService/Domain/">
+    <Project Path="ClinicalService/Domain/WhatCouldPossiblyGoWrong.ClinicalService.Domain.csproj" />
+  </Folder>
   <Folder Name="/IdentityService/" />
   <Folder Name="/IdentityService/Applications/" />
   <Folder Name="/IdentityService/Applications/Handlers/">

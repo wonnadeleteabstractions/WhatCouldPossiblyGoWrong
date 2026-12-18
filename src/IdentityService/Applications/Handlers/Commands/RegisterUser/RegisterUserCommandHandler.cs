@@ -31,7 +31,7 @@ public sealed class RegisterUserCommandHandler(
             request.Sex,
             request.BirthDate,
             currentTime,
-            UserRole.Client,
+            UserRole.Patient,
             request.IsSubscribedToNotifications,
             cancellationToken);
 

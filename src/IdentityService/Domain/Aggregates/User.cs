@@ -19,7 +19,7 @@ public sealed class User
     public bool IsEmailConfirmed { get; private set; }
 
     /// <summary>Authorization role assigned to the user.</summary>
-    public UserRoleTypes Role { get; private set; } = UserRoleTypes.Client;
+    public UserRoleTypes Role { get; private set; } = UserRoleTypes.Patient;
 
     /// <summary>User's first name.</summary>
     public FirstName FirstName { get; private set; }
@@ -83,7 +83,7 @@ public sealed class User
         Sex sex,
         BirthDate birthDate,
         UtcTimestamp createdAt,
-        UserRole role = UserRole.Client,
+        UserRole role = UserRole.Patient,
         bool isSubscribedToNotifications = true)
     {
         var resolvedRole = ToRoleType(role);
@@ -223,10 +223,11 @@ public sealed class User
 
         return role switch
         {
-            UserRole.Client => UserRoleTypes.Client,
             UserRole.Patient => UserRoleTypes.Patient,
             UserRole.Doctor => UserRoleTypes.Doctor,
-            UserRole.Manager => UserRoleTypes.Manager,
+            UserRole.Nurse => UserRoleTypes.Nurse,
+            UserRole.Pharmacist => UserRoleTypes.Pharmacist,
+            UserRole.FacilityManager => UserRoleTypes.FacilityManager,
             UserRole.PlatformSupport => UserRoleTypes.PlatformSupport,
             UserRole.PlatformAdministrator => UserRoleTypes.PlatformAdministrator,
             _ => throw new IdentityException("The specified user role is invalid.")

@@ -5,13 +5,6 @@ namespace WhatCouldPossiblyGoWrong.Shared.Common.Authorization;
 /// </summary>
 public sealed class UserRoleTypes
 {
-    /// <summary>Registered user without a medical record yet.</summary>
-    public static readonly UserRoleTypes Client = new()
-    {
-        Id = nameof(UserRole.Client),
-        Name = "Client"
-    };
-
     /// <summary>Access to the patient's own appointments, medical records and payments.</summary>
     public static readonly UserRoleTypes Patient = new()
     {
@@ -26,11 +19,25 @@ public sealed class UserRoleTypes
         Name = "Doctor"
     };
 
-    /// <summary>Operational access: schedules, appointments, doctors and patients.</summary>
-    public static readonly UserRoleTypes Manager = new()
+    /// <summary>Clinical support access: assists doctors and works with the records of assigned patients.</summary>
+    public static readonly UserRoleTypes Nurse = new()
     {
-        Id = nameof(UserRole.Manager),
-        Name = "Manager"
+        Id = nameof(UserRole.Nurse),
+        Name = "Nurse"
+    };
+
+    /// <summary>Access to prescriptions and medication dispensing.</summary>
+    public static readonly UserRoleTypes Pharmacist = new()
+    {
+        Id = nameof(UserRole.Pharmacist),
+        Name = "Pharmacist"
+    };
+
+    /// <summary>Operational access within a facility: schedules, appointments, staff and patients.</summary>
+    public static readonly UserRoleTypes FacilityManager = new()
+    {
+        Id = nameof(UserRole.FacilityManager),
+        Name = "Facility Manager"
     };
 
     /// <summary>Read-only access to platform data for customer support purposes.</summary>

@@ -5,10 +5,11 @@ namespace WhatCouldPossiblyGoWrong.Shared.Common.Authorization;
 /// </summary>
 public enum UserRole
 {
-    Client,
     Patient,
     Doctor,
-    Manager,
+    Nurse,
+    Pharmacist,
+    FacilityManager,
     PlatformSupport,
     PlatformAdministrator,
 }

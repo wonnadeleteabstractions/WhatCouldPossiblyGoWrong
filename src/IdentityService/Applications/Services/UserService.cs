@@ -26,7 +26,7 @@ public sealed class UserService(
         string sex,
         DateOnly birthDate,
         DateTimeOffset createdAt,
-        UserRole role = UserRole.Client,
+        UserRole role = UserRole.Patient,
         bool isSubscribedToNotifications = true,
         CancellationToken cancellationToken = default)
     {
