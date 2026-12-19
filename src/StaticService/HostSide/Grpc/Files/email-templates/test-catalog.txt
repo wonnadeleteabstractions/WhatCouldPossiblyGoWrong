@@ -1,7 +1,0 @@
-Hello, {{UserName}}!
-
-{{Message}}
-
-{{ActionText}}: {{ActionUrl}}
-
-This is an automated email. Please do not reply to this message.
