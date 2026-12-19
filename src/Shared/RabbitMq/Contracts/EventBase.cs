@@ -7,5 +7,5 @@ public abstract record EventBase(
     DateTimeOffset OccurredAt) : IEvent
 {
     /// <inheritdoc />
-    public Guid EventId => Guid.CreateVersion7();
+    public Guid EventId { get; init; } = Guid.CreateVersion7();
 }

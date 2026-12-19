@@ -1,3 +1,4 @@
+using MassTransit;
 using Microsoft.EntityFrameworkCore;
 using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.DbContexts.Configurations;
 
@@ -16,5 +17,9 @@ public static class CustomModelBuilder
         modelBuilder
             .ApplyConfiguration(new NotificationConfiguration())
             .ApplyConfiguration(new NotificationDeliveryNotification());
+
+        modelBuilder.AddInboxStateEntity();
+        modelBuilder.AddOutboxMessageEntity();
+        modelBuilder.AddOutboxStateEntity();
     }
 }

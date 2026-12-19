@@ -1,9 +1,11 @@
 ﻿using Microsoft.Extensions.DependencyInjection.Extensions;
 using System.Reflection;
+using WhatCouldPossiblyGoWrong.ClinicalService.Contracts.Events;
 using WhatCouldPossiblyGoWrong.IdentityService.Contracts.Events;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
 using WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.BackgroundJobs;
 using WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.Consumers;
+using WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.Consumers.Clinical;
 using WhatCouldPossiblyGoWrong.NotificationService.Providers;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.SignalR.Registration;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Registration;
@@ -53,6 +55,14 @@ public static class HostRegistrar
         consumers
             .AddConsumer<TestEvent, TestEventConsumer>()
             .AddConsumer<EmailConfirmationRequestedEvent, EmailConfirmationRequestedEventConsumer>()
-            .AddConsumer<UserLoggedInEvent, UserLoggedInEventConsumer>();
+            .AddConsumer<UserLoggedInEvent, UserLoggedInEventConsumer>()
+            .AddConsumer<MedicalCardAccessGrantedEvent, MedicalCardAccessGrantedEventConsumer>()
+            .AddConsumer<MedicalCardEmergencyAccessGrantedEvent, MedicalCardEmergencyAccessGrantedEventConsumer>()
+            .AddConsumer<MedicalCardAccessRevokedEvent, MedicalCardAccessRevokedEventConsumer>()
+            .AddConsumer<AllergyRecordedEvent, AllergyRecordedEventConsumer>()
+            .AddConsumer<VaccinationRecordedEvent, VaccinationRecordedEventConsumer>()
+            .AddConsumer<ReferralIssuedEvent, ReferralIssuedEventConsumer>()
+            .AddConsumer<ReferralCancelledEvent, ReferralCancelledEventConsumer>()
+            .AddConsumer<EncounterFinishedEvent, EncounterFinishedEventConsumer>();
     }
 }

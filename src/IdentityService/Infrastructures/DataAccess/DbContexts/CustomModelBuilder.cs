@@ -1,3 +1,4 @@
+using MassTransit;
 using Microsoft.EntityFrameworkCore;
 using WhatCouldPossiblyGoWrong.IdentityService.Infrastructures.DataAccess.DbContexts.Configurations;
 
@@ -15,5 +16,9 @@ public static class CustomModelBuilder
     {
         modelBuilder
             .ApplyConfiguration(new UserConfiguration());
+
+        modelBuilder.AddInboxStateEntity();
+        modelBuilder.AddOutboxMessageEntity();
+        modelBuilder.AddOutboxStateEntity();
     }
 }

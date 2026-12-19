@@ -51,9 +51,6 @@ public sealed class Encounter
     /// <summary>Diagnoses established during the encounter.</summary>
     public IReadOnlyCollection<Diagnosis> Diagnoses => _diagnoses.AsReadOnly();
 
-    /// <summary>Date and time when the record was created (UTC).</summary>
-    public UtcTimestamp CreatedAt { get; }
-
     /// <summary>The main diagnosis of the encounter, if one is set.</summary>
     public Diagnosis? PrimaryDiagnosis => _diagnoses.SingleOrDefault(d => d.IsPrimary);
 
@@ -72,9 +69,8 @@ public sealed class Encounter
         PatientId patientId,
         DoctorId doctorId,
         FacilityId facilityId,
-        ReferralId? referralId,
-        UtcTimestamp startedAt,
-        UtcTimestamp createdAt)
+        ReferralId referralId,
+        UtcTimestamp startedAt)
     {
         Id = id;
         PatientId = patientId;
@@ -82,7 +78,6 @@ public sealed class Encounter
         FacilityId = facilityId;
         ReferralId = referralId;
         StartedAt = startedAt;
-        CreatedAt = createdAt;
         Status = EncounterStatus.InProgress;
     }
 
@@ -94,18 +89,16 @@ public sealed class Encounter
         Guid patientId,
         Guid doctorId,
         Guid facilityId,
-        DateTimeOffset startedAt,
-        DateTimeOffset createdAt,
-        Guid? referralId = null)
+        Guid referralId,
+        DateTimeOffset startedAt)
     {
         return new Encounter(
             EncounterId.Of(id),
             PatientId.Of(patientId),
             DoctorId.Of(doctorId),
             FacilityId.Of(facilityId),
-            referralId.HasValue ? ValueObjects.ReferralId.Of(referralId.Value) : null,
-            UtcTimestamp.Of(startedAt),
-            UtcTimestamp.Of(createdAt));
+            ValueObjects.ReferralId.Of(referralId),
+            UtcTimestamp.Of(startedAt));
     }
 
     /// <summary>

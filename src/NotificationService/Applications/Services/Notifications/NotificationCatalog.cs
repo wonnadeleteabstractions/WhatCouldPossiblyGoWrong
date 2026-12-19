@@ -19,7 +19,16 @@ public static class NotificationCatalog
     public static readonly IReadOnlyDictionary<string, NotificationDefinition> Definitions =
         new Dictionary<string, NotificationDefinition>
         {
-            { NotificationTypes.TestCatalog, new NotificationDefinition(NotificationSeverity.Low, "test-catalog", null) }
+            { NotificationTypes.TestCatalog, new NotificationDefinition(NotificationSeverity.Low, "test-catalog", null) },
+            { NotificationTypes.ClinicalAccessGranted, new NotificationDefinition(NotificationSeverity.Medium, "clinical-access-granted", null) },
+            { NotificationTypes.ClinicalEmergencyAccess, new NotificationDefinition(NotificationSeverity.High, "clinical-emergency-access", null) },
+            { NotificationTypes.ClinicalAccessRevoked, new NotificationDefinition(NotificationSeverity.Low, "clinical-access-revoked", null) },
+            { NotificationTypes.ClinicalAllergyRecorded, new NotificationDefinition(NotificationSeverity.Medium, "clinical-allergy-recorded", null) },
+            { NotificationTypes.ClinicalCriticalAllergyRecorded, new NotificationDefinition(NotificationSeverity.High, "clinical-critical-allergy-recorded", null) },
+            { NotificationTypes.ClinicalVaccinationRecorded, new NotificationDefinition(NotificationSeverity.Low, "clinical-vaccination-recorded", null) },
+            { NotificationTypes.ClinicalReferralIssued, new NotificationDefinition(NotificationSeverity.Medium, "clinical-referral-issued", null) },
+            { NotificationTypes.ClinicalReferralCancelled, new NotificationDefinition(NotificationSeverity.Medium, "clinical-referral-cancelled", null) },
+            { NotificationTypes.ClinicalEncounterFinished, new NotificationDefinition(NotificationSeverity.Low, "clinical-encounter-finished", null) }
         };
 
     /// <summary>

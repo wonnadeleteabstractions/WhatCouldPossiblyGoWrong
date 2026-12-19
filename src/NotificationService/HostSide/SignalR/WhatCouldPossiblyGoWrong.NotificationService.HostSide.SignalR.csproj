@@ -11,6 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\ClinicalService\Contracts\WhatCouldPossiblyGoWrong.ClinicalService.Contracts.csproj" />
     <ProjectReference Include="..\..\..\IdentityService\Contracts\WhatCouldPossiblyGoWrong.IdentityService.Contracts.csproj" />
     <ProjectReference Include="..\..\..\Shared\HostSide\SignalR\WhatCouldPossiblyGoWrong.Shared.HostSide.SignalR.csproj" />
     <ProjectReference Include="..\..\..\Shared\HostSide\WebApi\WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.csproj" />

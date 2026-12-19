@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Shared\Common\Authorization\WhatCouldPossiblyGoWrong.Shared.Common.Authorization.csproj" />
+    <ProjectReference Include="..\..\..\Shared\Cqs\Abstractions\WhatCouldPossiblyGoWrong.Shared.Cqs.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\Shared\Cqs\Contracts\WhatCouldPossiblyGoWrong.Shared.Cqs.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\Shared\RabbitMq\Abstractions\WhatCouldPossiblyGoWrong.Shared.RabbitMq.Abstractions.csproj" />
+    <ProjectReference Include="..\..\Contracts\WhatCouldPossiblyGoWrong.ClinicalService.Contracts.csproj" />
+    <ProjectReference Include="..\Services\WhatCouldPossiblyGoWrong.ClinicalService.Applications.Services.csproj" />
+  </ItemGroup>
+
+</Project>

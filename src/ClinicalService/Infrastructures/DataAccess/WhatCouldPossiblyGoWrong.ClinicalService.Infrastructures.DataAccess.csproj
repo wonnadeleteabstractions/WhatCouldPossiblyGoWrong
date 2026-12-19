@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="MassTransit.EntityFrameworkCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Shared\Postgres\Base\WhatCouldPossiblyGoWrong.Shared.Postgres.csproj" />
+    <ProjectReference Include="..\..\Domain\WhatCouldPossiblyGoWrong.ClinicalService.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
