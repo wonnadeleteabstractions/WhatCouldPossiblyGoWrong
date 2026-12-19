@@ -1,0 +1,38 @@
+<Solution>
+  <Folder Name="/Applications/" />
+  <Folder Name="/Applications/Handlers/">
+    <Project Path="src/Applications/Handlers/WhatCouldPossiblyGoWrong.ClinicalService.Applications.Handlers.csproj" />
+  </Folder>
+  <Folder Name="/Applications/Services/">
+    <Project Path="src/Applications/Services/WhatCouldPossiblyGoWrong.ClinicalService.Applications.Services.csproj" />
+  </Folder>
+  <Folder Name="/Contracts/">
+    <Project Path="src/Contracts/WhatCouldPossiblyGoWrong.ClinicalService.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/Domain/">
+    <Project Path="src/Domain/WhatCouldPossiblyGoWrong.ClinicalService.Domain.csproj" />
+  </Folder>
+  <Folder Name="/HostSide/" />
+  <Folder Name="/HostSide/Migrations/">
+    <Project Path="src/HostSide/Migrations/WhatCouldPossiblyGoWrong.ClinicalService.HostSide.Migrations.csproj" />
+  </Folder>
+  <Folder Name="/HostSide/WebApi/">
+    <Project Path="src/HostSide/WebApi/WhatCouldPossiblyGoWrong.ClinicalService.HostSide.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructures/" />
+  <Folder Name="/Infrastructures/DataAccess/">
+    <Project Path="src/Infrastructures/DataAccess/WhatCouldPossiblyGoWrong.ClinicalService.Infrastructures.DataAccess.csproj" />
+  </Folder>
+  <Folder Name="/Providers/">
+    <Project Path="src/Providers/WhatCouldPossiblyGoWrong.ClinicalService.Providers.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="../.config/dotnet-tools.json" />
+    <File Path="../Directory.Build.props" />
+    <File Path="../Directory.Build.targets" />
+    <File Path="../Directory.Packages.props" />
+    <File Path="../global.json" />
+    <File Path="../nuget.config" />
+    <File Path="../roslynator.config" />
+  </Folder>
+</Solution>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Authorization" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Cqs.Abstractions" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Cqs.Contracts" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.RabbitMq.Abstractions" />
+    <ProjectReference Include="..\..\Contracts\WhatCouldPossiblyGoWrong.BlobService.Contracts.csproj" />
+    <ProjectReference Include="..\Services\WhatCouldPossiblyGoWrong.BlobService.Applications.Services.csproj" />
+  </ItemGroup>
+
+</Project>

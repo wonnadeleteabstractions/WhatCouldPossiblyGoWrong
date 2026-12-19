@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Authorization" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Exceptions" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Pagination" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Postgres.Abstractions" />
+    <ProjectReference Include="..\..\Contracts\WhatCouldPossiblyGoWrong.ClinicalService.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

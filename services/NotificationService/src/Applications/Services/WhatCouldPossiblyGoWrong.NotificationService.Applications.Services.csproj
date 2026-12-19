@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Pagination" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Postgres.Abstractions" />
+    <ProjectReference Include="..\..\..\..\StaticService\src\Contracts\WhatCouldPossiblyGoWrong.StaticService.Contracts.csproj" />
+    <ProjectReference Include="..\..\Contracts\WhatCouldPossiblyGoWrong.NotificationService.Contracts.csproj" />
+    <ProjectReference Include="..\..\Domain\WhatCouldPossiblyGoWrong.NotificationService.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Grpc.Net.ClientFactory" />
+    <PackageReference Include="MailKit" />
+  </ItemGroup>
+
+</Project>

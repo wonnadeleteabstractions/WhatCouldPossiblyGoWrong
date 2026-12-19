@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Authorization" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Cqs.Abstractions" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Cqs.Contracts" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.RabbitMq.Abstractions" />
+    <ProjectReference Include="..\..\Contracts\WhatCouldPossiblyGoWrong.IdentityService.Contracts.csproj" />
+    <ProjectReference Include="..\Services\WhatCouldPossiblyGoWrong.IdentityService.Applications.Services.csproj" />
+  </ItemGroup>
+
+</Project>

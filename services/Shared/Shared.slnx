@@ -1,0 +1,70 @@
+<Solution>
+  <Folder Name="/Common/" />
+  <Folder Name="/Common/Authorization/">
+    <Project Path="src/Common/Authorization/WhatCouldPossiblyGoWrong.Shared.Common.Authorization.csproj" />
+  </Folder>
+  <Folder Name="/Common/Domain/">
+    <Project Path="src/Common/Domain/WhatCouldPossiblyGoWrong.Shared.Common.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Common/Exceptions/">
+    <Project Path="src/Common/Exceptions/WhatCouldPossiblyGoWrong.Shared.Common.Exceptions.csproj" />
+  </Folder>
+  <Folder Name="/Common/Pagination/">
+    <Project Path="src/Common/Pagination/WhatCouldPossiblyGoWrong.Shared.Common.Pagination.csproj" />
+  </Folder>
+  <Folder Name="/Common/Utilities/">
+    <Project Path="src/Common/Utilities/WhatCouldPossiblyGoWrong.Shared.Common.Utilities.csproj" />
+  </Folder>
+  <Folder Name="/Cqs/" />
+  <Folder Name="/Cqs/Abstractions/">
+    <Project Path="src/Cqs/Abstractions/WhatCouldPossiblyGoWrong.Shared.Cqs.Abstractions.csproj" />
+  </Folder>
+  <Folder Name="/Cqs/Base/">
+    <Project Path="src/Cqs/Base/WhatCouldPossiblyGoWrong.Shared.Cqs.csproj" />
+  </Folder>
+  <Folder Name="/Cqs/Contracts/">
+    <Project Path="src/Cqs/Contracts/WhatCouldPossiblyGoWrong.Shared.Cqs.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/HostSide/" />
+  <Folder Name="/HostSide/Endpoints/">
+    <Project Path="src/HostSide/Endpoints/WhatCouldPossiblyGoWrong.Shared.HostSide.Endpoints.csproj" />
+  </Folder>
+  <Folder Name="/HostSide/RateLimit/">
+    <Project Path="src/HostSide/RateLimit/WhatCouldPossiblyGoWrong.Shared.HostSide.RateLimit.csproj" />
+  </Folder>
+  <Folder Name="/HostSide/SignalR/">
+    <Project Path="src/HostSide/SignalR/WhatCouldPossiblyGoWrong.Shared.HostSide.SignalR.csproj" />
+  </Folder>
+  <Folder Name="/HostSide/WebApi/">
+    <Project Path="src/HostSide/WebApi/WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/Postgres/" />
+  <Folder Name="/Postgres/Abstractions/">
+    <Project Path="src/Postgres/Abstractions/WhatCouldPossiblyGoWrong.Shared.Postgres.Abstractions.csproj" />
+  </Folder>
+  <Folder Name="/Postgres/Base/">
+    <Project Path="src/Postgres/Base/WhatCouldPossiblyGoWrong.Shared.Postgres.csproj" />
+  </Folder>
+  <Folder Name="/Postgres/Migrations/">
+    <Project Path="src/Postgres/Migrations/WhatCouldPossiblyGoWrong.Shared.Postgres.Migrations.csproj" />
+  </Folder>
+  <Folder Name="/RabbitMq/" />
+  <Folder Name="/RabbitMq/Abstractions/">
+    <Project Path="src/RabbitMq/Abstractions/WhatCouldPossiblyGoWrong.Shared.RabbitMq.Abstractions.csproj" />
+  </Folder>
+  <Folder Name="/RabbitMq/Base/">
+    <Project Path="src/RabbitMq/Base/WhatCouldPossiblyGoWrong.Shared.RabbitMq.csproj" />
+  </Folder>
+  <Folder Name="/RabbitMq/Contracts/">
+    <Project Path="src/RabbitMq/Contracts/WhatCouldPossiblyGoWrong.Shared.RabbitMq.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="../.config/dotnet-tools.json" />
+    <File Path="../Directory.Build.props" />
+    <File Path="../Directory.Build.targets" />
+    <File Path="../Directory.Packages.props" />
+    <File Path="../global.json" />
+    <File Path="../nuget.config" />
+    <File Path="../roslynator.config" />
+  </Folder>
+</Solution>

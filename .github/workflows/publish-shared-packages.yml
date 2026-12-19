@@ -1,0 +1,61 @@
+name: Publish Shared packages
+
+# Publishes the WhatCouldPossiblyGoWrong.Shared.* NuGet packages to GitHub Packages.
+# Runs when services/Shared/version.txt changes (bump it to release), or manually.
+on:
+  push:
+    branches: [main, development]
+    paths:
+      - services/Shared/version.txt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-shared-packages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      # Read by services/nuget.config for the "github" source
+      GITHUB_USERNAME: ${{ github.actor }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # SourceLink / repository commit metadata
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: services/global.json
+
+      - name: Read Shared version
+        id: version
+        run: echo "value=$(tr -d '[:space:]' < services/Shared/version.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        run: dotnet build services/Shared/Shared.slnx -c Release
+
+      - name: Pack and push
+        run: bash services/Shared/publish-packages.sh
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: shared-packages-${{ steps.version.outputs.value }}
+          path: services/artifacts/packages/*.nupkg
+          if-no-files-found: error
+
+      - name: Summary
+        run: |
+          echo "### Published Shared ${{ steps.version.outputs.value }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Bump \`SharedPackagesVersion\` in \`services/Directory.Packages.props\` to consume it." >> "$GITHUB_STEP_SUMMARY"

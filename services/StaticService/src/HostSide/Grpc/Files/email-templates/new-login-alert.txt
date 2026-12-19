@@ -1,0 +1,14 @@
+Hello, {{UserName}}!
+
+We noticed a sign-in to your {{AppName}} account. Please check the details below and make sure it was you.
+
+Time: {{LoginTime}}
+User agent: {{UserAgent}}
+IP address: {{IpAddress}}
+
+Was this you? If so, no action is needed.
+If you do not recognize this activity, secure your account right away.
+
+This wasn't me: {{SecureAccountUrl}}
+
+This is an automated email. Please do not reply to this message.

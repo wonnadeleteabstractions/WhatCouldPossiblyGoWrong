@@ -1,0 +1,29 @@
+<Project>
+  <!-- Inherit the common build settings from services/Directory.Build.props -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <!-- Versioning: all Shared packages share one version, from services/Shared/version.txt -->
+  <PropertyGroup>
+    <SharedVersionFile>$(MSBuildThisFileDirectory)version.txt</SharedVersionFile>
+    <Version Condition="Exists('$(SharedVersionFile)')">$([System.IO.File]::ReadAllText('$(SharedVersionFile)').Trim())</Version>
+  </PropertyGroup>
+
+  <!-- NuGet package metadata -->
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>$(MSBuildProjectName)</PackageId>
+    <Authors>wonnadeleteabstractions</Authors>
+    <Description>Shared building block for WhatCouldPossiblyGoWrong services: $(MSBuildProjectName).</Description>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <RepositoryUrl>https://github.com/wonnadeleteabstractions/WhatCouldPossiblyGoWrong</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <!-- GitHub Packages does not host .snupkg, so embed PDBs and sources in the package instead -->
+    <DebugType>embedded</DebugType>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../../LICENSE" Pack="true" PackagePath="" Visible="false" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Keycloak.AuthServices.Authentication" />
+    <PackageReference Include="Keycloak.AuthServices.Authorization" />
+    <PackageReference Include="Keycloak.AuthServices.Sdk.Kiota" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Authorization" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Exceptions" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Postgres.Abstractions" />
+    <ProjectReference Include="..\..\Contracts\WhatCouldPossiblyGoWrong.IdentityService.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

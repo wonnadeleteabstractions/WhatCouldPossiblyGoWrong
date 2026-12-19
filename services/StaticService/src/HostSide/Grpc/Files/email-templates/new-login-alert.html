@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" style="height:100%;background-color:#f1f2f3;">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <title>New sign-in to your account, {{UserName}}</title>
+</head>
+<body bgcolor="#f1f2f3" style="margin:0;padding:0;width:100%;height:100%;background-color:#f1f2f3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#232629;">
+    <table role="presentation" width="100%" height="100%" bgcolor="#f1f2f3" cellspacing="0" cellpadding="0" border="0"
+           style="width:100%;min-height:100%;background-color:#f1f2f3;border-collapse:collapse;">
+        <tr>
+            <td align="center" valign="top" bgcolor="#f1f2f3" style="padding:36px 14px;background-color:#f1f2f3;">
+                <!-- Email container -->
+                <table role="presentation" width="600" bgcolor="#ffffff" cellspacing="0" cellpadding="0" border="0"
+                       style="width:100%;max-width:600px;border-collapse:collapse;background-color:#ffffff;border:1px solid #d6d9dc;border-radius:0;">
+
+                    <!-- Brand header -->
+                    <tr>
+                        <td style="padding:20px 28px;background-color:#ffffff;border-bottom:1px solid #d6d9dc;">
+                            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                                <tr>
+                                    <td valign="middle" style="font-size:17px;line-height:22px;font-weight:700;color:#232629;">
+                                        {{AppName}}
+                                    </td>
+                                    <td align="right" valign="middle">
+                                        <span style="display:inline-block;padding:4px 8px;border:1px solid #e0b4b4;border-radius:0;background-color:#f9e9e9;color:#8a2c2c;font-size:11px;line-height:14px;font-weight:600;">
+                                            Security alert
+                                        </span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Main content -->
+                    <tr>
+                        <td style="padding:32px 28px 28px;">
+                            <h1 style="margin:0 0 14px;color:#232629;font-size:22px;line-height:30px;font-weight:600;">
+                                New sign-in to your account
+                            </h1>
+                            <p style="margin:0 0 22px;color:#3b4045;font-size:14px;line-height:22px;">
+                                Hello, <strong style="color:#232629;">{{UserName}}</strong>! We noticed a sign-in to your
+                                <strong style="color:#232629;">{{AppName}}</strong> account. Please check the details below
+                                and make sure it was you.
+                            </p>
+
+                            <!-- Details panel -->
+                            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"
+                                   style="width:100%;border-collapse:collapse;background-color:#f8f9f9;border:1px solid #d6d9dc;border-radius:0;">
+                                <tr>
+                                    <td style="padding:12px 18px;border-bottom:1px solid #d6d9dc;color:#6a737c;font-size:12px;line-height:18px;width:130px;">Time</td>
+                                    <td style="padding:12px 18px;border-bottom:1px solid #d6d9dc;color:#232629;font-size:14px;line-height:22px;font-weight:600;">{{LoginTime}}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:12px 18px;border-bottom:1px solid #d6d9dc;color:#6a737c;font-size:12px;line-height:18px;">User agent</td>
+                                    <td style="padding:12px 18px;border-bottom:1px solid #d6d9dc;color:#232629;font-size:13px;line-height:20px;font-weight:500;word-break:break-word;">{{UserAgent}}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:12px 18px;color:#6a737c;font-size:12px;line-height:18px;">IP address</td>
+                                    <td style="padding:12px 18px;color:#232629;font-size:14px;line-height:22px;font-weight:600;">{{IpAddress}}</td>
+                                </tr>
+                            </table>
+
+                            <p style="margin:22px 0 0;color:#3b4045;font-size:14px;line-height:22px;">
+                                <strong style="color:#232629;">Was this you?</strong> If so, no action is needed.
+                                If you do not recognize this activity, secure your account right away.
+                            </p>
+
+                            <!-- Actions -->
+                            <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-top:20px;">
+                                <tr>
+                                    <td align="center" style="background-color:#8a2c2c;border:1px solid #6e2222;border-radius:0;">
+                                        <a href="{{SecureAccountUrl}}"
+                                           style="display:inline-block;padding:10px 16px;color:#ffffff;text-decoration:none;font-size:13px;line-height:16px;font-weight:600;">
+                                            This wasn't me
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <p style="margin:24px 0 0;padding-top:18px;border-top:1px solid #d6d9dc;color:#6a737c;font-size:12px;line-height:18px;">
+                                If the button above does not work, copy and paste this link into your browser to secure your account:
+                                <br />
+                                <a href="{{SecureAccountUrl}}" style="color:#3b5978;text-decoration:none;word-break:break-all;">{{SecureAccountUrl}}</a>
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding:18px 28px;background-color:#f1f2f3;border-top:1px solid #d6d9dc;">
+                            <p style="margin:0 0 4px;color:#525960;font-size:12px;line-height:17px;font-weight:600;">
+                                {{AppName}}
+                            </p>
+                            <p style="margin:0;color:#6a737c;font-size:11px;line-height:16px;">
+                                This is an automated email. Please do not reply to this message.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+
+                <p style="margin:14px 0 0;color:#6a737c;font-size:11px;line-height:16px;text-align:center;">
+                    You received this email because of a sign-in to your {{AppName}} account.
+                </p>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

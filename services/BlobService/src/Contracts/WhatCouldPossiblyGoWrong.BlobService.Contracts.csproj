@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Exceptions" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Pagination" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.RabbitMq.Contracts" />
+    <ProjectReference Include="..\Domain\WhatCouldPossiblyGoWrong.BlobService.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

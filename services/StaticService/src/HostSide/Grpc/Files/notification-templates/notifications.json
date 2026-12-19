@@ -1,0 +1,44 @@
+﻿{
+  "texts": {
+    "test.catalog": {
+      "title": "Test message",
+      "body": "{{UserName}}, {{Message}}"
+    },
+    "clinical.access-granted": {
+      "title": "A patient shared their medical card",
+      "body": "A patient granted you access to their medical card until {{ExpiresAt}}."
+    },
+    "clinical.emergency-access": {
+      "title": "Emergency access to your medical card",
+      "body": "A doctor opened your medical card in an emergency at {{GrantedAt}}. Reason: {{Reason}}. Access ends at {{ExpiresAt}}. You can revoke it at any time."
+    },
+    "clinical.access-revoked": {
+      "title": "Access to a medical card ended",
+      "body": "A patient revoked your access to their medical card at {{RevokedAt}}."
+    },
+    "clinical.allergy-recorded": {
+      "title": "Allergy added to your medical card",
+      "body": "Your doctor recorded an allergy to {{Substance}} (reaction: {{Reaction}})."
+    },
+    "clinical.critical-allergy-recorded": {
+      "title": "Critical allergy added to your medical card",
+      "body": "Your doctor recorded a critical allergy to {{Substance}} (reaction: {{Reaction}}). Tell every doctor and pharmacist about it."
+    },
+    "clinical.vaccination-recorded": {
+      "title": "Vaccination recorded",
+      "body": "{{Vaccine}} (dose {{Dose}}), given on {{AdministeredAt}}, was added to your medical card."
+    },
+    "clinical.referral-issued": {
+      "title": "New referral",
+      "body": "You have a referral to a {{Speciality}} specialist. Book an appointment before {{ValidUntil}}."
+    },
+    "clinical.referral-cancelled": {
+      "title": "Referral cancelled",
+      "body": "Your referral to a {{Speciality}} specialist was cancelled by your doctor."
+    },
+    "clinical.encounter-finished": {
+      "title": "Visit summary is ready",
+      "body": "Your visit finished at {{FinishedAt}}. Main diagnosis: {{Diagnosis}}."
+    }
+  }
+}
