@@ -62,6 +62,18 @@
   <Folder Name="/NotificationService/Providers/">
     <Project Path="NotificationService/Providers/WhatCouldPossiblyGoWrong.NotificationService.Providers.csproj" />
   </Folder>
+  <Folder Name="/PrescriptionService/" />
+  <Folder Name="/PrescriptionService/Domain/">
+    <Project Path="PrescriptionService/Domain/WhatCouldPossiblyGoWrong.PrescriptionService.Domain.csproj" />
+  </Folder>
+  <Folder Name="/RegistryService/" />
+  <Folder Name="/RegistryService/Domain/">
+    <Project Path="RegistryService/Domain/WhatCouldPossiblyGoWrong.RegistryService.Domain.csproj" />
+  </Folder>
+  <Folder Name="/SchedulingService/" />
+  <Folder Name="/SchedulingService/Domain/">
+    <Project Path="SchedulingService/Domain/WhatCouldPossiblyGoWrong.SchedulingService.Domain.csproj" />
+  </Folder>
   <Folder Name="/Shared/" />
   <Folder Name="/Shared/Common/" />
   <Folder Name="/Shared/Common/Authorization/">
