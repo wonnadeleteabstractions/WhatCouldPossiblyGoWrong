@@ -13,6 +13,13 @@
 	<Features>$(Features);runtime-async=on</Features>
   </PropertyGroup>
 
+ <!-- Versioning: single source of truth in <repo-root>/version.txt -->
+  <PropertyGroup>
+	<VersionFile>$(MSBuildThisFileDirectory)..\version.txt</VersionFile>
+	<Version Condition="Exists('$(VersionFile)')">$([System.IO.File]::ReadAllText('$(VersionFile)').Trim())</Version>
+	<Version Condition="'$(Version)' == ''">0.1.0</Version>
+  </PropertyGroup>
+
   <ItemGroup>
 	  <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory)roslynator.config" />
   </ItemGroup>
