@@ -1,6 +1,5 @@
 using WhatCouldPossiblyGoWrong.ClinicalService.Contracts.Constants;
 using WhatCouldPossiblyGoWrong.ClinicalService.Contracts.Responses;
-using WhatCouldPossiblyGoWrong.Shared.Common.Authorization;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.Endpoints;
 
 namespace WhatCouldPossiblyGoWrong.ClinicalService.HostSide.WebApi.Endpoints.MedicalCards.GrantEmergencyAccess;
@@ -17,7 +16,6 @@ public sealed class GrantEmergencyAccessEndpoint : IEndpoint
             .WithName(EndpointName.GrantEmergencyAccess)
             .WithTags(EndpointTag.MedicalCards)
             .Produces<AccessGrantResponse>()
-            .RequireAuthorization(policy => policy.RequireRole(
-                nameof(UserRole.Doctor)));
+            .RequireAuthorization();
     }
 }

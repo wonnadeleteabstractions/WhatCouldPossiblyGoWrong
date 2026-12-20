@@ -1,5 +1,4 @@
 using WhatCouldPossiblyGoWrong.ClinicalService.Contracts.Constants;
-using WhatCouldPossiblyGoWrong.Shared.Common.Authorization;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.Endpoints;
 
 namespace WhatCouldPossiblyGoWrong.ClinicalService.HostSide.WebApi.Endpoints.MedicalCards.MarkAllergyAsEnteredInError;
@@ -15,7 +14,6 @@ public sealed class MarkAllergyAsEnteredInErrorEndpoint : IEndpoint
         app.MapPost(Routes.MarkAllergyAsEnteredInError, MarkAllergyAsEnteredInErrorHandler.Handle)
             .WithName(EndpointName.MarkAllergyAsEnteredInError)
             .WithTags(EndpointTag.MedicalCards)
-            .RequireAuthorization(policy => policy.RequireRole(
-                nameof(UserRole.Doctor)));
+            .RequireAuthorization();
     }
 }

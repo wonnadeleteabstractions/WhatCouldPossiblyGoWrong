@@ -1,6 +1,5 @@
 using WhatCouldPossiblyGoWrong.ClinicalService.Contracts.Constants;
 using WhatCouldPossiblyGoWrong.ClinicalService.Contracts.Responses;
-using WhatCouldPossiblyGoWrong.Shared.Common.Authorization;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.Endpoints;
 
 namespace WhatCouldPossiblyGoWrong.ClinicalService.HostSide.WebApi.Endpoints.Encounters.MarkDiagnosisAsPrimary;
@@ -17,7 +16,6 @@ public sealed class MarkDiagnosisAsPrimaryEndpoint : IEndpoint
             .WithName(EndpointName.MarkDiagnosisAsPrimary)
             .WithTags(EndpointTag.Encounters)
             .Produces<EncounterResponse>()
-            .RequireAuthorization(policy => policy.RequireRole(
-                nameof(UserRole.Doctor)));
+            .RequireAuthorization();
     }
 }

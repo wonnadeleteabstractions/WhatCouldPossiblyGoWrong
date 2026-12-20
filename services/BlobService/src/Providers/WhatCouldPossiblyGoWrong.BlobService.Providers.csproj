@@ -5,6 +5,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.BlobStorage" />
     <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Cqs" />
     <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Postgres" />
     <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.RabbitMq" />

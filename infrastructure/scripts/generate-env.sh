@@ -91,5 +91,5 @@ EOF
 ) || fail "failed to write $ENV_FILE"
 
 info ".env generated: $ENV_FILE"
-info "Note: Postgres, pgAdmin, Keycloak, Seq and RabbitMQ apply passwords only on first start."
+info "Note: Postgres, pgAdmin, Keycloak, Seq, RabbitMQ and MinIO apply passwords only on first start."
 info "If their volumes already exist, run 'docker compose -f <file> down -v' first, or the new passwords will not match."

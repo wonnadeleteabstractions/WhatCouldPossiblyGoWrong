@@ -1,6 +1,5 @@
 using WhatCouldPossiblyGoWrong.ClinicalService.Contracts.Constants;
 using WhatCouldPossiblyGoWrong.ClinicalService.Contracts.Responses;
-using WhatCouldPossiblyGoWrong.Shared.Common.Authorization;
 using WhatCouldPossiblyGoWrong.Shared.Common.Pagination;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.Endpoints;
 
@@ -18,7 +17,6 @@ public sealed class GetDoctorEncountersEndpoint : IEndpoint
             .WithName(EndpointName.GetDoctorEncounters)
             .WithTags(EndpointTag.Encounters)
             .Produces<PagedResponse<EncounterResponse>>()
-            .RequireAuthorization(policy => policy.RequireRole(
-                nameof(UserRole.Doctor)));
+            .RequireAuthorization();
     }
 }

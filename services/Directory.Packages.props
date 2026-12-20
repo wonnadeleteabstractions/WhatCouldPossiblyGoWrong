@@ -9,6 +9,7 @@
     <SharedPackagesVersion>0.1.0</SharedPackagesVersion>
   </PropertyGroup>
   <ItemGroup Label="Shared packages">
+    <PackageVersion Include="WhatCouldPossiblyGoWrong.Shared.BlobStorage" Version="$(SharedPackagesVersion)" />
     <PackageVersion Include="WhatCouldPossiblyGoWrong.Shared.Common.Authorization" Version="$(SharedPackagesVersion)" />
     <PackageVersion Include="WhatCouldPossiblyGoWrong.Shared.Common.Domain" Version="$(SharedPackagesVersion)" />
     <PackageVersion Include="WhatCouldPossiblyGoWrong.Shared.Common.Exceptions" Version="$(SharedPackagesVersion)" />
@@ -70,6 +71,7 @@
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.1" />
     <PackageVersion Include="Microsoft.OpenApi" Version="3.11.1" />
+    <PackageVersion Include="Minio" Version="7.0.0" />
     <PackageVersion Include="Npgsql" Version="11.0.0" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
     <PackageVersion Include="Serilog.AspNetCore" Version="11.0.1" />

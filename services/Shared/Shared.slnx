@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/BlobStorage/">
+    <Project Path="src/BlobStorage/WhatCouldPossiblyGoWrong.Shared.BlobStorage.csproj" />
+  </Folder>
   <Folder Name="/Common/" />
   <Folder Name="/Common/Authorization/">
     <Project Path="src/Common/Authorization/WhatCouldPossiblyGoWrong.Shared.Common.Authorization.csproj" />

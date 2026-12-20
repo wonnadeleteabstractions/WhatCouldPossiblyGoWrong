@@ -1,7 +1,7 @@
 namespace WhatCouldPossiblyGoWrong.Shared.Common.Authorization;
 
 /// <summary>
-///     Defines the roles available across the platform, ordered from the least to the most privileged.
+///     Defines the roles available across the platform.
 /// </summary>
 public enum UserRole
 {

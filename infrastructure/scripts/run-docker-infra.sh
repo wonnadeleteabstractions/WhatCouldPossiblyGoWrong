@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts only the core infrastructure (postgres, pgadmin, redis, papercut).
+# Starts only the core infrastructure (postgres, pgadmin, redis, papercut, rabbitmq, minio, keycloak).
 # Compose files live in: infrastructure/docker/
 set -euo pipefail
 

@@ -1,5 +1,4 @@
 using WhatCouldPossiblyGoWrong.ClinicalService.Contracts.Constants;
-using WhatCouldPossiblyGoWrong.Shared.Common.Authorization;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.Endpoints;
 
 namespace WhatCouldPossiblyGoWrong.ClinicalService.HostSide.WebApi.Endpoints.MedicalCards.ReactivateAllergy;
@@ -15,7 +14,6 @@ public sealed class ReactivateAllergyEndpoint : IEndpoint
         app.MapPost(Routes.ReactivateAllergy, ReactivateAllergyHandler.Handle)
             .WithName(EndpointName.ReactivateAllergy)
             .WithTags(EndpointTag.MedicalCards)
-            .RequireAuthorization(policy => policy.RequireRole(
-                nameof(UserRole.Doctor)));
+            .RequireAuthorization();
     }
 }

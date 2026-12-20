@@ -15,7 +15,6 @@ public static class HttpUserSessionFactory
     private const string SessionIdClaim = "sid";
     private const string SessionStateClaim = "session_state";
     private const string RoleClaim = "role";
-    private const string TenantIdClaim = "tenant_id";
 
     public static ICurrentUserSession Create(IServiceProvider provider)
     {
@@ -33,7 +32,6 @@ public static class HttpUserSessionFactory
         {
             return new CurrentUserSession(
                 userId: null,
-                tenantId: null,
                 roles: null,
                 sessionId: null,
                 ipAddress: request.GetIpAddress()?.ToString(),
@@ -43,7 +41,6 @@ public static class HttpUserSessionFactory
         return new CurrentUserSession(
             userId: ParseGuid(user.FindFirstValue(JwtRegisteredClaimNames.Sub)
                 ?? user.FindFirstValue(ClaimTypes.NameIdentifier)),
-            tenantId: ParseGuid(user.FindFirstValue(TenantIdClaim)),
             roles: ParseRoles(user),
             sessionId: NullIfEmpty(user.FindFirstValue(SessionIdClaim) ?? user.FindFirstValue(SessionStateClaim)),
             ipAddress: request.GetIpAddress()?.ToString(),

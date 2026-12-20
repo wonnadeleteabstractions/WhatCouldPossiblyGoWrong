@@ -13,9 +13,6 @@ public class CurrentUserSession : ICurrentUserSession
     public Guid? UserId { get; }
 
     /// <inheritdoc />
-    public Guid? TenantId { get; }
-
-    /// <inheritdoc />
     public IReadOnlyCollection<UserRole>? Roles { get; }
 
     /// <inheritdoc />
@@ -64,14 +61,12 @@ public class CurrentUserSession : ICurrentUserSession
     /// </summary>
     public CurrentUserSession(
         Guid? userId,
-        Guid? tenantId,
         IReadOnlyCollection<UserRole>? roles,
         string? sessionId,
         string? ipAddress,
         string? userAgent)
     {
         UserId = userId;
-        TenantId = tenantId;
         Roles = roles;
         RoleDefinitions = roles?.Select(UserRoleMapper.ToDefinition).ToList();
         SessionId = sessionId;

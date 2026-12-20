@@ -13,11 +13,6 @@ public interface ICurrentUserSession
     Guid? UserId { get; }
 
     /// <summary>
-    ///     Tenant the user belongs to.
-    /// </summary>
-    Guid? TenantId { get; }
-
-    /// <summary>
     ///     Roles assigned to the current user.
     /// </summary>
     IReadOnlyCollection<UserRole>? Roles { get; }

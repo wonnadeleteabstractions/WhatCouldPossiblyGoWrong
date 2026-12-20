@@ -58,6 +58,7 @@ public static class ServiceRegistrar
             {
                 options
                     .FromAssembly(HandlersAssemblyMarker.Assembly)
+                    .UseAuthorization()
                     .UseValidation()
                     .UseTransactions();
             });
