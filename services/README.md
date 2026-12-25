@@ -9,3 +9,48 @@
 - **ReportService** -- is responsible for generating all reports centrally; Address:
 - **SchedulingService** -- is responsible for doctors' schedules, slots and patients' appointment bookings; Address: TBD
 - **StaticService** -- is responsible for storing static content centrally, i.e. email templates, notification content, .pdf reports; Address: gRPC `http://localhost:5200`
+
+### System overview
+
+```mermaid
+flowchart LR
+    subgraph Services
+        Blob[BlobService]
+        Clinical[ClinicalService]
+        Identity[IdentityService]
+        Notification[NotificationService]
+        Report[ReportService]
+        Static[StaticService]
+        Prescription[PrescriptionService]
+        Registry[RegistryService]
+        Scheduling[SchedulingService]
+    end
+
+    subgraph Postgres
+        BlobDb[(blob_service)]
+        ClinicalDb[(clinical_service)]
+        IdentityDb[(identity_service)]
+        NotificationDb[(notification_service)]
+        ReportDb[(report_service)]
+        PrescriptionDb[(prescription_service)]
+        RegistryDb[(registry_service)]
+        SchedulingDb[(scheduling_service)]
+    end
+
+    Minio[(MinIO bucket<br/>wcpgw-files)]
+    StaticFiles[(Files on disk<br/>templates)]
+
+    Blob --> BlobDb
+    Blob --> Minio
+    Clinical --> ClinicalDb
+    Identity --> IdentityDb
+    Notification --> NotificationDb
+    Report --> ReportDb
+    Static --> StaticFiles
+    Prescription -.-> PrescriptionDb
+    Registry -.-> RegistryDb
+    Scheduling -.-> SchedulingDb
+
+    classDef planned stroke-dasharray: 5 5,color:#888
+    class Prescription,Registry,Scheduling,PrescriptionDb,RegistryDb,SchedulingDb planned
+```
