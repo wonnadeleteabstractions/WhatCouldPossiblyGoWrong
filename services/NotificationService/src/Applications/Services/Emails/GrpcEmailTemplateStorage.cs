@@ -1,6 +1,5 @@
 ﻿using System.Text.RegularExpressions;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
-using WhatCouldPossiblyGoWrong.StaticService.Contracts;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Emails;
 
@@ -11,6 +10,8 @@ public sealed partial class GrpcEmailTemplateStorage(
     StaticFileClient files,
     StaticContentCache cache) : IEmailTemplateStorage
 {
+    private const string Collection = "email-templates";
+
     /// <inheritdoc />
     public async ValueTask<EmailTemplate> GetAsync(
         string name,
@@ -22,8 +23,8 @@ public sealed partial class GrpcEmailTemplateStorage(
 
     private async Task<EmailTemplate> LoadAsync(string name, CancellationToken cancellationToken)
     {
-        var htmlTask = files.GetTextAsync(StaticCollections.EmailTemplates, $"{name}.html", cancellationToken);
-        var textTask = files.GetTextAsync(StaticCollections.EmailTemplates, $"{name}.txt", cancellationToken);
+        var htmlTask = files.GetTextAsync(Collection, $"{name}.html", cancellationToken);
+        var textTask = files.GetTextAsync(Collection, $"{name}.txt", cancellationToken);
 
         await Task.WhenAll(htmlTask, textTask);
 

@@ -10,5 +10,9 @@ public sealed class MarkAllergyAsEnteredInErrorCommandAuthorizationHandler(ICurr
     : BaseRoleAuthorizationHandler<MarkAllergyAsEnteredInErrorCommand>(currentUser)
 {
     /// <inheritdoc />
-    protected override IReadOnlyCollection<UserRole> AllowedRoles { get; } = [UserRole.Doctor];
+    public override Task AuthorizeAsync(MarkAllergyAsEnteredInErrorCommand request, CancellationToken cancellationToken)
+    {
+        RequireRole(nameof(MarkAllergyAsEnteredInErrorCommand), UserRoleTypes.Doctor);
+        return Task.CompletedTask;
+    }
 }

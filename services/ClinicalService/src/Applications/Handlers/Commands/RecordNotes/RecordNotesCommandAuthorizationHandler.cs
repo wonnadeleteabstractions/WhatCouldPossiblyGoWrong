@@ -10,5 +10,9 @@ public sealed class RecordNotesCommandAuthorizationHandler(ICurrentUserSession c
     : BaseRoleAuthorizationHandler<RecordNotesCommand>(currentUser)
 {
     /// <inheritdoc />
-    protected override IReadOnlyCollection<UserRole> AllowedRoles { get; } = [UserRole.Doctor];
+    public override Task AuthorizeAsync(RecordNotesCommand request, CancellationToken cancellationToken)
+    {
+        RequireRole(nameof(RecordNotesCommand), UserRoleTypes.Doctor);
+        return Task.CompletedTask;
+    }
 }

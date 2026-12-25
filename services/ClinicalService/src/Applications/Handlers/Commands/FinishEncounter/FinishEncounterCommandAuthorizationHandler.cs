@@ -10,5 +10,9 @@ public sealed class FinishEncounterCommandAuthorizationHandler(ICurrentUserSessi
     : BaseRoleAuthorizationHandler<FinishEncounterCommand>(currentUser)
 {
     /// <inheritdoc />
-    protected override IReadOnlyCollection<UserRole> AllowedRoles { get; } = [UserRole.Doctor];
+    public override Task AuthorizeAsync(FinishEncounterCommand request, CancellationToken cancellationToken)
+    {
+        RequireRole(nameof(FinishEncounterCommand), UserRoleTypes.Doctor);
+        return Task.CompletedTask;
+    }
 }

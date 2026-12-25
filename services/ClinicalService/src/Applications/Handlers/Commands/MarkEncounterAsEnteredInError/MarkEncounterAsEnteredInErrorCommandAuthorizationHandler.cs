@@ -10,5 +10,9 @@ public sealed class MarkEncounterAsEnteredInErrorCommandAuthorizationHandler(ICu
     : BaseRoleAuthorizationHandler<MarkEncounterAsEnteredInErrorCommand>(currentUser)
 {
     /// <inheritdoc />
-    protected override IReadOnlyCollection<UserRole> AllowedRoles { get; } = [UserRole.Doctor];
+    public override Task AuthorizeAsync(MarkEncounterAsEnteredInErrorCommand request, CancellationToken cancellationToken)
+    {
+        RequireRole(nameof(MarkEncounterAsEnteredInErrorCommand), UserRoleTypes.Doctor);
+        return Task.CompletedTask;
+    }
 }

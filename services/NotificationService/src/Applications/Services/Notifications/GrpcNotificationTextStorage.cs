@@ -1,7 +1,6 @@
 using Microsoft.Extensions.Logging;
 using System.Text.Json;
 using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstractions;
-using WhatCouldPossiblyGoWrong.StaticService.Contracts;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Notifications;
 
@@ -13,6 +12,7 @@ public sealed class GrpcNotificationTextStorage(
     StaticContentCache cache,
     ILogger<GrpcNotificationTextStorage> logger) : INotificationTextStorage
 {
+    private const string Collection = "notification-templates";
     private const string FileName = "notifications.json";
 
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -47,7 +47,7 @@ public sealed class GrpcNotificationTextStorage(
         CancellationToken cancellationToken)
     {
         var json = await files.GetTextAsync(
-            StaticCollections.NotificationTemplates,
+            Collection,
             FileName,
             cancellationToken);
 

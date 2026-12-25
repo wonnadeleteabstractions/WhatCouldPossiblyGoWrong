@@ -10,5 +10,9 @@ public sealed class MarkVaccinationAsEnteredInErrorCommandAuthorizationHandler(I
     : BaseRoleAuthorizationHandler<MarkVaccinationAsEnteredInErrorCommand>(currentUser)
 {
     /// <inheritdoc />
-    protected override IReadOnlyCollection<UserRole> AllowedRoles { get; } = [UserRole.Doctor, UserRole.Nurse];
+    public override Task AuthorizeAsync(MarkVaccinationAsEnteredInErrorCommand request, CancellationToken cancellationToken)
+    {
+        RequireRole(nameof(MarkVaccinationAsEnteredInErrorCommand), UserRoleTypes.Doctor, UserRoleTypes.Nurse);
+        return Task.CompletedTask;
+    }
 }

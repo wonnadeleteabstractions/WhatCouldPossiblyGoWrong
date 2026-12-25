@@ -10,5 +10,9 @@ public sealed class NameCaseCommandAuthorizationHandler(ICurrentUserSession curr
     : BaseRoleAuthorizationHandler<NameCaseCommand>(currentUser)
 {
     /// <inheritdoc />
-    protected override IReadOnlyCollection<UserRole> AllowedRoles { get; } = [UserRole.Doctor];
+    public override Task AuthorizeAsync(NameCaseCommand request, CancellationToken cancellationToken)
+    {
+        RequireRole(nameof(NameCaseCommand), UserRoleTypes.Doctor);
+        return Task.CompletedTask;
+    }
 }

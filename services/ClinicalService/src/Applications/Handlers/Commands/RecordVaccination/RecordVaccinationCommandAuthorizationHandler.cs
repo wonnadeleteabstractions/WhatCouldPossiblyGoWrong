@@ -10,5 +10,9 @@ public sealed class RecordVaccinationCommandAuthorizationHandler(ICurrentUserSes
     : BaseRoleAuthorizationHandler<RecordVaccinationCommand>(currentUser)
 {
     /// <inheritdoc />
-    protected override IReadOnlyCollection<UserRole> AllowedRoles { get; } = [UserRole.Doctor, UserRole.Nurse];
+    public override Task AuthorizeAsync(RecordVaccinationCommand request, CancellationToken cancellationToken)
+    {
+        RequireRole(nameof(RecordVaccinationCommand), UserRoleTypes.Doctor, UserRoleTypes.Nurse);
+        return Task.CompletedTask;
+    }
 }

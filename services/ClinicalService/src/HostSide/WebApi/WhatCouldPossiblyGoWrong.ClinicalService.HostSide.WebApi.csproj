@@ -6,7 +6,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\IdentityService\src\Contracts\WhatCouldPossiblyGoWrong.IdentityService.Contracts.csproj" />
     <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.HostSide.Endpoints" />
     <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi" />
     <ProjectReference Include="..\..\Providers\WhatCouldPossiblyGoWrong.ClinicalService.Providers.csproj" />

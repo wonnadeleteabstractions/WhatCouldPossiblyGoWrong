@@ -28,7 +28,8 @@ public static class NotificationCatalog
             { NotificationTypes.ClinicalVaccinationRecorded, new NotificationDefinition(NotificationSeverity.Low, "clinical-vaccination-recorded", null) },
             { NotificationTypes.ClinicalReferralIssued, new NotificationDefinition(NotificationSeverity.Medium, "clinical-referral-issued", null) },
             { NotificationTypes.ClinicalReferralCancelled, new NotificationDefinition(NotificationSeverity.Medium, "clinical-referral-cancelled", null) },
-            { NotificationTypes.ClinicalEncounterFinished, new NotificationDefinition(NotificationSeverity.Low, "clinical-encounter-finished", null) }
+            { NotificationTypes.ClinicalEncounterFinished, new NotificationDefinition(NotificationSeverity.Low, "clinical-encounter-finished", null) },
+            { NotificationTypes.ClinicalReportReady, new NotificationDefinition(NotificationSeverity.Low, "clinical-report-ready", null) }
         };
 
     /// <summary>

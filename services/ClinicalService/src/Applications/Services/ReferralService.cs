@@ -58,12 +58,11 @@ public sealed class ReferralService(
         CancellationToken cancellationToken)
     {
         var referral = await FindReferralAsync(referralId, tracking: false, cancellationToken);
-
         var isParticipant = referral.PatientId.Value == requesterId || referral.IssuedByDoctorId.Value == requesterId;
 
         if (!isParticipant && !await HasMedicalCardAccessAsync(referral.PatientId, requesterId, now, cancellationToken))
         {
-            throw ReferralNotFound(referralId);
+            throw new NotFoundException($"Referral {referralId} was not found.");
         }
 
         return referral.ToResponse(now);
@@ -121,7 +120,7 @@ public sealed class ReferralService(
 
         if (referral.IssuedByDoctorId.Value != doctorId)
         {
-            throw ReferralNotFound(referralId);
+            throw new NotFoundException($"Referral {referralId} was not found.");
         }
 
         referral.Cancel();
@@ -147,7 +146,7 @@ public sealed class ReferralService(
         return await query
             .Where(r => r.Id == rid)
             .SingleOrDefaultAsync(cancellationToken)
-            ?? throw ReferralNotFound(referralId);
+            ?? throw new NotFoundException($"Referral {referralId} was not found.");
     }
 
     private async Task EnsureMedicalCardAccessAsync(
@@ -177,7 +176,4 @@ public sealed class ReferralService(
 
         return medicalCard?.CanBeAccessedBy(doctorId, now) ?? false;
     }
-
-    private static NotFoundException ReferralNotFound(Guid referralId) =>
-        new($"Referral {referralId} was not found.");
 }

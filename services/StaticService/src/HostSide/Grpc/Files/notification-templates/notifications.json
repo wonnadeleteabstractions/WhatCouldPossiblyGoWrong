@@ -39,6 +39,10 @@
     "clinical.encounter-finished": {
       "title": "Visit summary is ready",
       "body": "Your visit finished at {{FinishedAt}}. Main diagnosis: {{Diagnosis}}."
+    },
+    "clinical.report-ready": {
+      "title": "Your report is ready",
+      "body": "The {{Report}} PDF you requested is ready to download."
     }
   }
 }

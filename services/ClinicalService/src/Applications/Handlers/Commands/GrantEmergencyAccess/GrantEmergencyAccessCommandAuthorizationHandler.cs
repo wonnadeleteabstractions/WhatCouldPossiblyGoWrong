@@ -10,5 +10,9 @@ public sealed class GrantEmergencyAccessCommandAuthorizationHandler(ICurrentUser
     : BaseRoleAuthorizationHandler<GrantEmergencyAccessCommand>(currentUser)
 {
     /// <inheritdoc />
-    protected override IReadOnlyCollection<UserRole> AllowedRoles { get; } = [UserRole.Doctor];
+    public override Task AuthorizeAsync(GrantEmergencyAccessCommand request, CancellationToken cancellationToken)
+    {
+        RequireRole(nameof(GrantEmergencyAccessCommand), UserRoleTypes.Doctor);
+        return Task.CompletedTask;
+    }
 }

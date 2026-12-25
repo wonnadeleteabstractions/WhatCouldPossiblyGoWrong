@@ -10,5 +10,9 @@ public sealed class SetBloodTypeCommandAuthorizationHandler(ICurrentUserSession 
     : BaseRoleAuthorizationHandler<SetBloodTypeCommand>(currentUser)
 {
     /// <inheritdoc />
-    protected override IReadOnlyCollection<UserRole> AllowedRoles { get; } = [UserRole.Doctor];
+    public override Task AuthorizeAsync(SetBloodTypeCommand request, CancellationToken cancellationToken)
+    {
+        RequireRole(nameof(SetBloodTypeCommand), UserRoleTypes.Doctor);
+        return Task.CompletedTask;
+    }
 }

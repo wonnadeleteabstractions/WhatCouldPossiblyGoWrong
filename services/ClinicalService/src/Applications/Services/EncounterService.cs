@@ -82,13 +82,13 @@ public sealed class EncounterService(
             .Include(e => e.Diagnoses)
             .Where(e => e.Id == eid)
             .SingleOrDefaultAsync(cancellationToken)
-            ?? throw EncounterNotFound(encounterId);
+            ?? throw new NotFoundException($"Encounter {encounterId} was not found.");
 
         var isParticipant = encounter.PatientId.Value == requesterId || encounter.DoctorId.Value == requesterId;
 
         if (!isParticipant && !await HasMedicalCardAccessAsync(encounter.PatientId, requesterId, now, cancellationToken))
         {
-            throw EncounterNotFound(encounterId);
+            throw new NotFoundException($"Encounter {encounterId} was not found.");
         }
 
         return encounter.ToResponse();
@@ -279,9 +279,6 @@ public sealed class EncounterService(
         return encounter.ToResponse();
     }
 
-    /// <summary>
-    ///     Loads a tracked encounter conducted by the doctor; anyone else gets "not found".
-    /// </summary>
     private async Task<Encounter> FindConductedEncounterAsync(
         Guid encounterId,
         Guid doctorId,
@@ -296,7 +293,7 @@ public sealed class EncounterService(
             .Include(e => e.Diagnoses)
             .Where(e => e.Id == eid && e.DoctorId == did)
             .SingleOrDefaultAsync(cancellationToken)
-            ?? throw EncounterNotFound(encounterId);
+            ?? throw new NotFoundException($"Encounter {encounterId} was not found.");
     }
 
     private async Task<bool> HasMedicalCardAccessAsync(
@@ -335,7 +332,4 @@ public sealed class EncounterService(
             pageSize,
             totalCount);
     }
-
-    private static NotFoundException EncounterNotFound(Guid encounterId) =>
-        new($"Encounter {encounterId} was not found.");
 }

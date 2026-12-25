@@ -10,5 +10,9 @@ public sealed class RecordAllergyCommandAuthorizationHandler(ICurrentUserSession
     : BaseRoleAuthorizationHandler<RecordAllergyCommand>(currentUser)
 {
     /// <inheritdoc />
-    protected override IReadOnlyCollection<UserRole> AllowedRoles { get; } = [UserRole.Doctor];
+    public override Task AuthorizeAsync(RecordAllergyCommand request, CancellationToken cancellationToken)
+    {
+        RequireRole(nameof(RecordAllergyCommand), UserRoleTypes.Doctor);
+        return Task.CompletedTask;
+    }
 }

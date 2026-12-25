@@ -10,5 +10,9 @@ public sealed class IssueReferralCommandAuthorizationHandler(ICurrentUserSession
     : BaseRoleAuthorizationHandler<IssueReferralCommand>(currentUser)
 {
     /// <inheritdoc />
-    protected override IReadOnlyCollection<UserRole> AllowedRoles { get; } = [UserRole.Doctor];
+    public override Task AuthorizeAsync(IssueReferralCommand request, CancellationToken cancellationToken)
+    {
+        RequireRole(nameof(IssueReferralCommand), UserRoleTypes.Doctor);
+        return Task.CompletedTask;
+    }
 }

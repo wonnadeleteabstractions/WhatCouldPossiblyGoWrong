@@ -10,5 +10,9 @@ public sealed class GetDoctorEncountersQueryAuthorizationHandler(ICurrentUserSes
     : BaseRoleAuthorizationHandler<GetDoctorEncountersQuery>(currentUser)
 {
     /// <inheritdoc />
-    protected override IReadOnlyCollection<UserRole> AllowedRoles { get; } = [UserRole.Doctor];
+    public override Task AuthorizeAsync(GetDoctorEncountersQuery request, CancellationToken cancellationToken)
+    {
+        RequireRole(nameof(GetDoctorEncountersQuery), UserRoleTypes.Doctor);
+        return Task.CompletedTask;
+    }
 }

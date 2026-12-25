@@ -13,6 +13,9 @@
     <Project Path="src/Domain/WhatCouldPossiblyGoWrong.ClinicalService.Domain.csproj" />
   </Folder>
   <Folder Name="/HostSide/" />
+  <Folder Name="/HostSide/Consumers/">
+    <Project Path="src/HostSide/Consumers/WhatCouldPossiblyGoWrong.ClinicalService.HostSide.Consumers.csproj" />
+  </Folder>
   <Folder Name="/HostSide/Migrations/">
     <Project Path="src/HostSide/Migrations/WhatCouldPossiblyGoWrong.ClinicalService.HostSide.Migrations.csproj" />
   </Folder>

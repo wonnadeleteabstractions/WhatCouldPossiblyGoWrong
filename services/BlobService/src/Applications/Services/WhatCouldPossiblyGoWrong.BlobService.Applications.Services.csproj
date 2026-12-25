@@ -5,6 +5,7 @@
     <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Exceptions" />
     <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Pagination" />
     <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Postgres.Abstractions" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.BlobStorage" />
     <ProjectReference Include="..\..\Contracts\WhatCouldPossiblyGoWrong.BlobService.Contracts.csproj" />
   </ItemGroup>
 

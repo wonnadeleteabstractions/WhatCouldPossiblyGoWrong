@@ -10,5 +10,9 @@ public sealed class AddDiagnosisCommandAuthorizationHandler(ICurrentUserSession 
     : BaseRoleAuthorizationHandler<AddDiagnosisCommand>(currentUser)
 {
     /// <inheritdoc />
-    protected override IReadOnlyCollection<UserRole> AllowedRoles { get; } = [UserRole.Doctor];
+    public override Task AuthorizeAsync(AddDiagnosisCommand request, CancellationToken cancellationToken)
+    {
+        RequireRole(nameof(AddDiagnosisCommand), UserRoleTypes.Doctor);
+        return Task.CompletedTask;
+    }
 }

@@ -16,8 +16,8 @@
   <Folder Name="/HostSide/Migrations/">
     <Project Path="src/HostSide/Migrations/WhatCouldPossiblyGoWrong.BlobService.HostSide.Migrations.csproj" />
   </Folder>
-  <Folder Name="/HostSide/WebApi/">
-    <Project Path="src/HostSide/WebApi/WhatCouldPossiblyGoWrong.BlobService.HostSide.WebApi.csproj" />
+  <Folder Name="/HostSide/Grpc/">
+    <Project Path="src/HostSide/Grpc/WhatCouldPossiblyGoWrong.BlobService.HostSide.Grpc.csproj" />
   </Folder>
   <Folder Name="/Infrastructures/" />
   <Folder Name="/Infrastructures/DataAccess/">

@@ -9,7 +9,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-postgres}
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      POSTGRES_MULTIPLE_DATABASES: ${POSTGRES_MULTIPLE_DATABASES:-notification_service,identity_service,clinical_service,blob_service,keycloak }
+      POSTGRES_MULTIPLE_DATABASES: ${POSTGRES_MULTIPLE_DATABASES:-notification_service,identity_service,clinical_service,blob_service,keycloak}
     ports:
       - "127.0.0.1:5432:5432"
     healthcheck:
@@ -90,7 +90,7 @@ services:
 
   minio:
     container_name: wcpgw-minio
-    image: minio/minio:latest
+    image: pgsty/silo:RELEASE.2026-09-16T00-00-00Z
     restart: on-failure
     command: ["server", "/data", "--console-address", ":9001"]
     environment:
@@ -100,7 +100,7 @@ services:
       - "127.0.0.1:9000:9000"
       - "127.0.0.1:9001:9001"
     healthcheck:
-      test: ["CMD", "mc", "ready", "local"]
+      test: ["CMD", "mcli", "ready", "local"]
       interval: 10s
       timeout: 5s
       retries: 5

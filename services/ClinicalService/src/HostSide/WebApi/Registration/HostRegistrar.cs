@@ -1,14 +1,11 @@
 using System.Reflection;
-using WhatCouldPossiblyGoWrong.ClinicalService.HostSide.WebApi.Consumers;
 using WhatCouldPossiblyGoWrong.ClinicalService.Infrastructures.DataAccess.Configurators;
 using WhatCouldPossiblyGoWrong.ClinicalService.Providers;
-using WhatCouldPossiblyGoWrong.IdentityService.Contracts.Events;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.Endpoints.Registration;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Modules.Caching;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Modules.HealthCheck.Contributors.Postgres;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Modules.HealthCheck.Contributors.Redis;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Registration;
-using WhatCouldPossiblyGoWrong.Shared.RabbitMq.Configurations;
 
 namespace WhatCouldPossiblyGoWrong.ClinicalService.HostSide.WebApi.Registration;
 
@@ -55,16 +52,10 @@ public static class HostRegistrar
                             Password = redisPassword
                         }));
             })
-            .AddAllLayers(configuration, AddConsumers)
+            .AddAllLayers(configuration)
             .AddEndpoints(assembly);
 
         return services;
-    }
-
-    private static void AddConsumers(RabbitMqConsumerBuilder consumers)
-    {
-        consumers
-            .AddConsumer<UserRegisteredEvent, UserRegisteredEventConsumer>();
     }
 
     private static string GetPostgresConnectionString(IConfiguration configuration)

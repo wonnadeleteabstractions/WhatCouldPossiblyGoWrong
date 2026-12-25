@@ -10,5 +10,9 @@ public sealed class MarkDiagnosisAsPrimaryCommandAuthorizationHandler(ICurrentUs
     : BaseRoleAuthorizationHandler<MarkDiagnosisAsPrimaryCommand>(currentUser)
 {
     /// <inheritdoc />
-    protected override IReadOnlyCollection<UserRole> AllowedRoles { get; } = [UserRole.Doctor];
+    public override Task AuthorizeAsync(MarkDiagnosisAsPrimaryCommand request, CancellationToken cancellationToken)
+    {
+        RequireRole(nameof(MarkDiagnosisAsPrimaryCommand), UserRoleTypes.Doctor);
+        return Task.CompletedTask;
+    }
 }

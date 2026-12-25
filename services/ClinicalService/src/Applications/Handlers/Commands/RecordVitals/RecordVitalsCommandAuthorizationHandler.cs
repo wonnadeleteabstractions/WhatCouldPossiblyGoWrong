@@ -10,5 +10,9 @@ public sealed class RecordVitalsCommandAuthorizationHandler(ICurrentUserSession 
     : BaseRoleAuthorizationHandler<RecordVitalsCommand>(currentUser)
 {
     /// <inheritdoc />
-    protected override IReadOnlyCollection<UserRole> AllowedRoles { get; } = [UserRole.Doctor];
+    public override Task AuthorizeAsync(RecordVitalsCommand request, CancellationToken cancellationToken)
+    {
+        RequireRole(nameof(RecordVitalsCommand), UserRoleTypes.Doctor);
+        return Task.CompletedTask;
+    }
 }

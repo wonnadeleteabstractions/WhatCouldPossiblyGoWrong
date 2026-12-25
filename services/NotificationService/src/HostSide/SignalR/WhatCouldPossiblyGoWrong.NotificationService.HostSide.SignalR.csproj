@@ -12,11 +12,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\ClinicalService\src\Contracts\WhatCouldPossiblyGoWrong.ClinicalService.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\..\ReportService\src\Contracts\WhatCouldPossiblyGoWrong.ReportService.Contracts.csproj" />
     <ProjectReference Include="..\..\..\..\IdentityService\src\Contracts\WhatCouldPossiblyGoWrong.IdentityService.Contracts.csproj" />
     <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.HostSide.SignalR" />
     <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi" />
     <ProjectReference Include="..\..\..\..\StaticService\src\Contracts\WhatCouldPossiblyGoWrong.StaticService.Contracts.csproj" />
-    <ProjectReference Include="..\..\..\..\TempService\Contracts\WhatCouldPossiblyGoWrong.TempService.Contracts.csproj" />
     <ProjectReference Include="..\..\Providers\WhatCouldPossiblyGoWrong.NotificationService.Providers.csproj" />
   </ItemGroup>
 

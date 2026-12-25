@@ -16,4 +16,5 @@ public static class NotificationTypes
     public const string ClinicalReferralIssued = "clinical.referral-issued";
     public const string ClinicalReferralCancelled = "clinical.referral-cancelled";
     public const string ClinicalEncounterFinished = "clinical.encounter-finished";
+    public const string ClinicalReportReady = "clinical.report-ready";
 }

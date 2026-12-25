@@ -6,11 +6,12 @@ using WhatCouldPossiblyGoWrong.NotificationService.Applications.Services.Abstrac
 using WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.BackgroundJobs;
 using WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.Consumers;
 using WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.Consumers.Clinical;
+using WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.Consumers.Reports;
+using WhatCouldPossiblyGoWrong.ReportService.Contracts.Events;
 using WhatCouldPossiblyGoWrong.NotificationService.Providers;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.SignalR.Registration;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Registration;
 using WhatCouldPossiblyGoWrong.Shared.RabbitMq.Configurations;
-using WhatCouldPossiblyGoWrong.TempService.Contracts.Events;
 
 namespace WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.Registration;
 
@@ -53,7 +54,6 @@ public static class HostRegistrar
     private static void AddConsumers(RabbitMqConsumerBuilder consumers)
     {
         consumers
-            .AddConsumer<TestEvent, TestEventConsumer>()
             .AddConsumer<EmailConfirmationRequestedEvent, EmailConfirmationRequestedEventConsumer>()
             .AddConsumer<UserLoggedInEvent, UserLoggedInEventConsumer>()
             .AddConsumer<MedicalCardAccessGrantedEvent, MedicalCardAccessGrantedEventConsumer>()
@@ -63,6 +63,7 @@ public static class HostRegistrar
             .AddConsumer<VaccinationRecordedEvent, VaccinationRecordedEventConsumer>()
             .AddConsumer<ReferralIssuedEvent, ReferralIssuedEventConsumer>()
             .AddConsumer<ReferralCancelledEvent, ReferralCancelledEventConsumer>()
-            .AddConsumer<EncounterFinishedEvent, EncounterFinishedEventConsumer>();
+            .AddConsumer<EncounterFinishedEvent, EncounterFinishedEventConsumer>()
+            .AddConsumer<ReportReadyEvent, ReportReadyEventConsumer>();
     }
 }

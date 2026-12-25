@@ -53,7 +53,7 @@ public sealed class MedicalCardService(
         DateTimeOffset now,
         CancellationToken cancellationToken)
     {
-        var medicalCard = await GetCardAsync(patientId, tracking: false, cancellationToken);
+        var medicalCard = await RetreiveCardAsync(patientId, tracking: false, cancellationToken);
         var isPatient = patientId == requesterId;
 
         if (!isPatient)
@@ -204,7 +204,7 @@ public sealed class MedicalCardService(
         DateTimeOffset now,
         CancellationToken cancellationToken)
     {
-        var medicalCard = await GetCardAsync(patientId, tracking: true, cancellationToken);
+        var medicalCard = await RetreiveCardAsync(patientId, tracking: true, cancellationToken);
 
         var grant = medicalCard.GrantAccess(
             Guid.CreateVersion7(),
@@ -230,7 +230,7 @@ public sealed class MedicalCardService(
         DateTimeOffset now,
         CancellationToken cancellationToken)
     {
-        var medicalCard = await GetCardAsync(patientId, tracking: true, cancellationToken);
+        var medicalCard = await RetreiveCardAsync(patientId, tracking: true, cancellationToken);
 
         var grant = medicalCard.GrantAccess(
             Guid.CreateVersion7(),
@@ -256,7 +256,7 @@ public sealed class MedicalCardService(
         DateTimeOffset now,
         CancellationToken cancellationToken)
     {
-        var medicalCard = await GetCardAsync(patientId, tracking: true, cancellationToken);
+        var medicalCard = await RetreiveCardAsync(patientId, tracking: true, cancellationToken);
 
         medicalCard.RevokeAccess(accessGrantId, now);
         await medicalCardRepository.UpdateAsync(medicalCard, cancellationToken);
@@ -297,13 +297,13 @@ public sealed class MedicalCardService(
         DateTimeOffset now,
         CancellationToken cancellationToken)
     {
-        var medicalCard = await GetCardAsync(patientId, tracking: true, cancellationToken);
+        var medicalCard = await RetreiveCardAsync(patientId, tracking: true, cancellationToken);
         EnsureAccess(medicalCard, practitionerId, now);
 
         return medicalCard;
     }
 
-    private async Task<MedicalCard> GetCardAsync(
+    private async Task<MedicalCard> RetreiveCardAsync(
         Guid patientId,
         bool tracking,
         CancellationToken cancellationToken) =>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Exceptions" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.RabbitMq.Contracts" />
+    <ProjectReference Include="..\Domain\WhatCouldPossiblyGoWrong.ReportService.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
