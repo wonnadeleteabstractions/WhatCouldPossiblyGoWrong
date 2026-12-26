@@ -13,7 +13,7 @@
 ### System overview
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Services
         Blob[BlobService]
         Clinical[ClinicalService]
@@ -51,6 +51,13 @@ flowchart LR
     Registry -.-> RegistryDb
     Scheduling -.-> SchedulingDb
 
-    classDef planned stroke-dasharray: 5 5,color:#888
+    classDef service fill:#000,stroke:#000,color:#fff
+    classDef store fill:#404040,stroke:#000,color:#fff
+    classDef planned fill:none,stroke:#404040,stroke-dasharray: 5 5,color:#404040
+    class Blob,Clinical,Identity,Notification,Report,Static service
+    class BlobDb,ClinicalDb,IdentityDb,NotificationDb,ReportDb,Minio,StaticFiles store
     class Prescription,Registry,Scheduling,PrescriptionDb,RegistryDb,SchedulingDb planned
+    style Services fill:none,stroke:#000,color:#000
+    style Postgres fill:none,stroke:#000,color:#000
+    linkStyle default stroke:#404040
 ```
