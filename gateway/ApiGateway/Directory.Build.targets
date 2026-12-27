@@ -1,0 +1,4 @@
+<Project>
+  <!-- Reuse the services build settings and central package versions -->
+  <Import Project="$(MSBuildThisFileDirectory)../../services/Directory.Build.targets" />
+</Project>

@@ -1,0 +1,70 @@
+{
+  "ReverseProxy": {
+    "Routes": {
+      "notifications": {
+        "ClusterId": "notifications",
+        "AuthorizationPolicy": "authenticated",
+        "Match": {
+          "Path": "/api/notifications/{**rest}"
+        }
+      },
+      "notifications-hub": {
+        "ClusterId": "notifications-hub",
+        "AuthorizationPolicy": "authenticated",
+        "Match": {
+          "Path": "/hubs/notifications/{**rest}"
+        }
+      }
+    },
+    "Clusters": {
+      "notifications": {
+        "Destinations": {
+          "primary": {
+            "Address": "http://notification-service:8080/"
+          }
+        },
+        "HttpRequest": {
+          "ActivityTimeout": "00:00:30"
+        },
+        "HealthCheck": {
+          "Active": {
+            "Enabled": true,
+            "Interval": "00:00:15",
+            "Timeout": "00:00:05",
+            "Policy": "ConsecutiveFailures",
+            "Path": "/health"
+          },
+          "Passive": {
+            "Enabled": true,
+            "Policy": "TransportFailureRate",
+            "ReactivationPeriod": "00:00:30"
+          }
+        }
+      },
+      "notifications-hub": {
+        "Destinations": {
+          "primary": {
+            "Address": "http://notification-signalr:8080/"
+          }
+        },
+        "HttpRequest": {
+          "ActivityTimeout": "00:02:00"
+        },
+        "HealthCheck": {
+          "Active": {
+            "Enabled": false,
+            "Interval": "00:00:15",
+            "Timeout": "00:00:05",
+            "Policy": "ConsecutiveFailures",
+            "Path": "/health"
+          },
+          "Passive": {
+            "Enabled": true,
+            "Policy": "TransportFailureRate",
+            "ReactivationPeriod": "00:00:30"
+          }
+        }
+      }
+    }
+  }
+}

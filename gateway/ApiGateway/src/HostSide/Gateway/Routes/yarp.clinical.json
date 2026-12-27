@@ -1,0 +1,42 @@
+{
+  "ReverseProxy": {
+    "Routes": {
+      "clinical": {
+        "ClusterId": "clinical",
+        "AuthorizationPolicy": "authenticated",
+        "Match": {
+          "Path": "/api/clinical/{**rest}"
+        },
+        "Transforms": [
+          { "PathPattern": "/api/{**rest}" }
+        ]
+      }
+    },
+    "Clusters": {
+      "clinical": {
+        "Destinations": {
+          "primary": {
+            "Address": "http://clinical-service:8080/"
+          }
+        },
+        "HttpRequest": {
+          "ActivityTimeout": "00:00:30"
+        },
+        "HealthCheck": {
+          "Active": {
+            "Enabled": true,
+            "Interval": "00:00:15",
+            "Timeout": "00:00:05",
+            "Policy": "ConsecutiveFailures",
+            "Path": "/health"
+          },
+          "Passive": {
+            "Enabled": true,
+            "Policy": "TransportFailureRate",
+            "ReactivationPeriod": "00:00:30"
+          }
+        }
+      }
+    }
+  }
+}

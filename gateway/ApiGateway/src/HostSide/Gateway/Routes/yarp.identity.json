@@ -1,0 +1,54 @@
+{
+  "ReverseProxy": {
+    "Routes": {
+      "identity-auth": {
+        "ClusterId": "identity",
+        "AuthorizationPolicy": "anonymous",
+        "Match": {
+          "Path": "/api/identity/auth/{**rest}"
+        },
+        "RateLimiterPolicy": "sensitive",
+        "Order": -1,
+        "Transforms": [
+          { "PathPattern": "/api/auth/{**rest}" }
+        ]
+      },
+      "identity": {
+        "ClusterId": "identity",
+        "AuthorizationPolicy": "authenticated",
+        "Match": {
+          "Path": "/api/identity/{**rest}"
+        },
+        "Transforms": [
+          { "PathPattern": "/api/{**rest}" }
+        ]
+      }
+    },
+    "Clusters": {
+      "identity": {
+        "Destinations": {
+          "primary": {
+            "Address": "http://identity-service:8080/"
+          }
+        },
+        "HttpRequest": {
+          "ActivityTimeout": "00:00:30"
+        },
+        "HealthCheck": {
+          "Active": {
+            "Enabled": true,
+            "Interval": "00:00:15",
+            "Timeout": "00:00:05",
+            "Policy": "ConsecutiveFailures",
+            "Path": "/health"
+          },
+          "Passive": {
+            "Enabled": true,
+            "Policy": "TransportFailureRate",
+            "ReactivationPeriod": "00:00:30"
+          }
+        }
+      }
+    }
+  }
+}

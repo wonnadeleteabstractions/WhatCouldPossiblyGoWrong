@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/HostSide/" />
+  <Folder Name="/HostSide/Gateway/">
+    <Project Path="src/HostSide/Gateway/WhatCouldPossiblyGoWrong.ApiGateway.HostSide.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="nuget.config" />
+  </Folder>
+</Solution>

@@ -38,7 +38,6 @@ public static class HostRegistrar
                     .FromAssemblies(assembly)
                     .UseLogging()
                     .UseExceptionHandling()
-                    .UseCors()
                     .UseUserSessions();
             })
             .AddAllLayers(configuration, AddConsumers)

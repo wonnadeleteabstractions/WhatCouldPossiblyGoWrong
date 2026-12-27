@@ -1,0 +1,42 @@
+{
+  "ReverseProxy": {
+    "Routes": {
+      "reports": {
+        "ClusterId": "reports",
+        "AuthorizationPolicy": "authenticated",
+        "Match": {
+          "Path": "/api/reports/{**rest}"
+        },
+        "Transforms": [
+          { "PathPattern": "/api/{**rest}" }
+        ]
+      }
+    },
+    "Clusters": {
+      "reports": {
+        "Destinations": {
+          "primary": {
+            "Address": "http://report-service:8080/"
+          }
+        },
+        "HttpRequest": {
+          "ActivityTimeout": "00:00:30"
+        },
+        "HealthCheck": {
+          "Active": {
+            "Enabled": true,
+            "Interval": "00:00:15",
+            "Timeout": "00:00:05",
+            "Policy": "ConsecutiveFailures",
+            "Path": "/health"
+          },
+          "Passive": {
+            "Enabled": true,
+            "Policy": "TransportFailureRate",
+            "ReactivationPeriod": "00:00:30"
+          }
+        }
+      }
+    }
+  }
+}

@@ -39,7 +39,6 @@ public static class HostRegistrar
                     .UseCaching()
                     .UseLogging()
                     .UseExceptionHandling()
-                    .UseCors()
                     .UseTrafficControl()
                     .UseUserSessions()
                     .UseSwagger()
