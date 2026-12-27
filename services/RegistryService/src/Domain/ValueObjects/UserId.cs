@@ -23,7 +23,7 @@ public readonly record struct UserId : IValueObject<Guid>
     {
         if (value == Guid.Empty)
         {
-            throw new RegistryException("Notification ID cannot be empty.");
+            throw new RegistryException("User ID cannot be empty.");
         }
 
         return new(value);

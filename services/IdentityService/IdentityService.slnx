@@ -13,6 +13,9 @@
     <Project Path="src/Domain/WhatCouldPossiblyGoWrong.IdentityService.Domain.csproj" />
   </Folder>
   <Folder Name="/HostSide/" />
+  <Folder Name="/HostSide/Consumers/">
+    <Project Path="src/HostSide/Consumers/WhatCouldPossiblyGoWrong.IdentityService.HostSide.Consumers.csproj" />
+  </Folder>
   <Folder Name="/HostSide/Migrations/">
     <Project Path="src/HostSide/Migrations/WhatCouldPossiblyGoWrong.IdentityService.HostSide.Migrations.csproj" />
   </Folder>

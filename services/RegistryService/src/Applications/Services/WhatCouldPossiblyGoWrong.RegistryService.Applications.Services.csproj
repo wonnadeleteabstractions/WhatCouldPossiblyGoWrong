@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Authorization" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Exceptions" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Common.Pagination" />
+    <PackageReference Include="WhatCouldPossiblyGoWrong.Shared.Postgres.Abstractions" />
+    <ProjectReference Include="..\..\Contracts\WhatCouldPossiblyGoWrong.RegistryService.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>
