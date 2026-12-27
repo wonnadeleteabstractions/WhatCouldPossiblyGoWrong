@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wcpgw-common
+  namespace: wcpgw
+data:
+  ASPNETCORE_ENVIRONMENT: "Docker"
+  DOTNET_ENVIRONMENT: "Docker"
+
+  # Logging
+  Serilog__WriteTo__1__Args__serverUrl: "http://host.docker.internal:5341"
+
+  # Keycloak
+  JwtSettings__Authority: "http://host.docker.internal:8080/realms/wcpgw"
+  KeycloakSettings__AuthServerUrl: "http://host.docker.internal:8080"
+
+  # RabbitMQ, Redis, SMTP
+  RabbitMqSetting__HostName: "host.docker.internal"
+  RedisCacheSettings__ConnectionString: "host.docker.internal:6379"
+  SignalRSetting__RedisConnectionString: "host.docker.internal:6379"
+  SmtpSettings__Host: "host.docker.internal"
+
+  # MinIO
+  BlobStorageSettings__Endpoint: "host.docker.internal:9000"
+  BlobServiceSettings__PublicEndpoint: "localhost:9000"

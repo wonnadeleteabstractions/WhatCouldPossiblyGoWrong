@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - common-config.yaml
+  - apps/api-gateway.yaml
+  - apps/identity.yaml
+  - apps/clinical.yaml
+  - apps/notification.yaml
+  - apps/registry.yaml
+  - apps/report.yaml
+  - apps/blob.yaml
+  - apps/static.yaml

@@ -9,7 +9,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-postgres}
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      POSTGRES_MULTIPLE_DATABASES: ${POSTGRES_MULTIPLE_DATABASES:-notification_service,identity_service,clinical_service,blob_service,keycloak}
+      POSTGRES_MULTIPLE_DATABASES: ${POSTGRES_MULTIPLE_DATABASES:-notification_service,identity_service,clinical_service,blob_service,registry_service,report_service,keycloak}
     ports:
       - "127.0.0.1:5432:5432"
     healthcheck:
@@ -122,6 +122,8 @@ services:
       KC_DB_USERNAME: ${POSTGRES_USER:-postgres}
       KC_DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       KC_HOSTNAME: http://localhost:8080
+      # Containers reach Keycloak as keycloak:8080; tokens keep the browser-facing issuer above.
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
       KC_HEALTH_ENABLED: "true"
     ports:
       - "127.0.0.1:8080:8080"

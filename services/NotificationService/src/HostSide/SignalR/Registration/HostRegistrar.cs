@@ -8,8 +8,12 @@ using WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.Consumers;
 using WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.Consumers.Clinical;
 using WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.Consumers.Reports;
 using WhatCouldPossiblyGoWrong.ReportService.Contracts.Events;
+using WhatCouldPossiblyGoWrong.NotificationService.Infrastructures.DataAccess.Configurators;
 using WhatCouldPossiblyGoWrong.NotificationService.Providers;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.SignalR.Registration;
+using WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Modules.Caching;
+using WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Modules.HealthCheck.Contributors.Postgres;
+using WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Modules.HealthCheck.Contributors.Redis;
 using WhatCouldPossiblyGoWrong.Shared.HostSide.WebApi.Registration;
 using WhatCouldPossiblyGoWrong.Shared.RabbitMq.Configurations;
 
@@ -20,6 +24,8 @@ namespace WhatCouldPossiblyGoWrong.NotificationService.HostSide.SignalR.Registra
 /// </summary>
 public static class HostRegistrar
 {
+    private const string PostgresConnectionStringName = NotificationDbContextSettings.ConnectingStringName;
+
     /// <summary>
     ///     Adds all services required by the SignalR host.
     /// </summary>
@@ -30,6 +36,7 @@ public static class HostRegistrar
         IHostBuilder host)
     {
         var assembly = Assembly.GetExecutingAssembly();
+        var (redisConnectionString, redisPassword) = GetRedisOptions(configuration);
 
         services
             .AddWebModules(configuration, environment, host, options =>
@@ -38,7 +45,17 @@ public static class HostRegistrar
                     .FromAssemblies(assembly)
                     .UseLogging()
                     .UseExceptionHandling()
-                    .UseUserSessions();
+                    .UseUserSessions()
+                    .UseHealthChecks(health => health
+                        .UsePostgres(new PostgresHealthCheckOptions
+                        {
+                            ConnectionString = GetPostgresConnectionString(configuration)
+                        })
+                        .UseRedis(new RedisHealthCheckOptions
+                        {
+                            ConnectionString = redisConnectionString,
+                            Password = redisPassword
+                        }));
             })
             .AddAllLayers(configuration, AddConsumers)
             .AddSignalR(configuration, environment)
@@ -64,5 +81,23 @@ public static class HostRegistrar
             .AddConsumer<ReferralCancelledEvent, ReferralCancelledEventConsumer>()
             .AddConsumer<EncounterFinishedEvent, EncounterFinishedEventConsumer>()
             .AddConsumer<ReportReadyEvent, ReportReadyEventConsumer>();
+    }
+
+    private static string GetPostgresConnectionString(IConfiguration configuration)
+    {
+        return configuration.GetConnectionString(PostgresConnectionStringName)
+            ?? throw new InvalidOperationException(
+                $"Connection string '{PostgresConnectionStringName}' was not found.");
+    }
+
+    private static (string ConnectionString, string Password) GetRedisOptions(IConfiguration configuration)
+    {
+        var options = configuration
+            .GetSection(CachingOptions.SectionName)
+            .Get<CachingOptions>()
+            ?? throw new InvalidOperationException(
+                $"Missing required configuration section '{CachingOptions.SectionName}'.");
+
+        return (options.ConnectionString, options.Password);
     }
 }

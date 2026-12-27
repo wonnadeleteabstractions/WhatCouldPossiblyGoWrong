@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: registry-service
+  namespace: wcpgw
+  labels: { app: registry-service, app.kubernetes.io/part-of: wcpgw }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: registry-service }
+  template:
+    metadata:
+      labels: { app: registry-service, app.kubernetes.io/part-of: wcpgw }
+    spec:
+      containers:
+        - name: registry-service
+          image: wcpgw/registry-service:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef: { name: wcpgw-common }
+            - secretRef: { name: wcpgw-connection-strings }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 6
+          livenessProbe:
+            tcpSocket: { port: http }
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: registry-service
+  namespace: wcpgw
+  labels: { app: registry-service, app.kubernetes.io/part-of: wcpgw }
+spec:
+  # Same name and port as in appsettings.Docker.json and the gateway routes: http://registry-service:8080
+  type: ClusterIP
+  selector: { app: registry-service }
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

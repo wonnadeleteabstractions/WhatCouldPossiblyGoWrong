@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: static-service
+  namespace: wcpgw
+  labels: { app: static-service, app.kubernetes.io/part-of: wcpgw }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: static-service }
+  template:
+    metadata:
+      labels: { app: static-service, app.kubernetes.io/part-of: wcpgw }
+    spec:
+      containers:
+        - name: static-service
+          image: wcpgw/static-service:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef: { name: wcpgw-common }
+            - secretRef: { name: wcpgw-connection-strings }
+          # HTTP/2-only gRPC endpoint: plain HTTP probes cannot talk to it.
+          readinessProbe:
+            tcpSocket: { port: http }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: { port: http }
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: static-service
+  namespace: wcpgw
+  labels: { app: static-service, app.kubernetes.io/part-of: wcpgw }
+spec:
+  # Same name and port as in appsettings.Docker.json and the gateway routes: http://static-service:8080
+  type: ClusterIP
+  selector: { app: static-service }
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

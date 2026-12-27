@@ -62,3 +62,21 @@ flowchart TB
     linkStyle default stroke:gray
     linkStyle 7,9 stroke:silver
 ```
+
+### Docker
+Every host has a `Dockerfile` next to its project and an `appsettings.Docker.json` (environment `Docker`) that points at the containers of `infrastructure/docker` (`postgres`, `redis`, `rabbitmq`, `keycloak`, `minio`, `papercut`, `seq`) and at the other services as `http://<name>:8080`.
+Images are built from the repository root; the Shared packages need `GITHUB_USERNAME` and `GITHUB_TOKEN` (read:packages):
+```bash
+docker build -f services/ClinicalService/src/HostSide/WebApi/Dockerfile \
+  --secret id=github_username,env=GITHUB_USERNAME --secret id=github_token,env=GITHUB_TOKEN \
+  -t wcpgw/clinical-service:local .
+```
+To build and run all of them (migrations first, then the services; only the gateway is published on `http://localhost:5000`), start the infrastructure and run `infrastructure/scripts/run-docker-services.sh`.
+
+### Kubernetes
+Manifests live in `infrastructure/kubernetes` (namespace `wcpgw`, images `wcpgw/<name>:dev`); the infrastructure keeps running in Docker and the pods reach it as `host.docker.internal`.
+With Docker Desktop Kubernetes and the infrastructure running:
+1. `infrastructure/scripts/k8s-build.sh` builds every image (or only the services passed as arguments);
+2. `infrastructure/scripts/k8s-deploy.sh` creates the connection strings secret from `infrastructure/docker/.env`, runs the migration jobs, deploys the services and waits until they are ready.
+
+The gateway is published on `http://localhost:5000`; stop the local or Docker Compose gateway first.

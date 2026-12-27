@@ -1,0 +1,23 @@
+# Images are built with the repository root as context: see the Dockerfile next to each host.
+**/.git
+**/.github
+**/.vs
+**/.vscode
+**/.idea
+**/.cr
+**/bin
+**/obj
+**/artifacts
+**/node_modules
+**/*.user
+**/*.rsuser
+**/*.suo
+**/.env
+**/.env.*
+**/Dockerfile
+**/.dockerignore
+
+# Not needed for any image: Shared packages are restored from GitHub Packages.
+services/Shared
+infrastructure
+perf

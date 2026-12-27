@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clinical-service
+  namespace: wcpgw
+  labels: { app: clinical-service, app.kubernetes.io/part-of: wcpgw }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: clinical-service }
+  template:
+    metadata:
+      labels: { app: clinical-service, app.kubernetes.io/part-of: wcpgw }
+    spec:
+      containers:
+        - name: clinical-service
+          image: wcpgw/clinical-service:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef: { name: wcpgw-common }
+            - secretRef: { name: wcpgw-connection-strings }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 6
+          livenessProbe:
+            tcpSocket: { port: http }
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: clinical-service
+  namespace: wcpgw
+  labels: { app: clinical-service, app.kubernetes.io/part-of: wcpgw }
+spec:
+  # Same name and port as in appsettings.Docker.json and the gateway routes: http://clinical-service:8080
+  type: ClusterIP
+  selector: { app: clinical-service }
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clinical-consumers
+  namespace: wcpgw
+  labels: { app: clinical-consumers, app.kubernetes.io/part-of: wcpgw }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: clinical-consumers }
+  template:
+    metadata:
+      labels: { app: clinical-consumers, app.kubernetes.io/part-of: wcpgw }
+    spec:
+      containers:
+        - name: clinical-consumers
+          image: wcpgw/clinical-consumers:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef: { name: wcpgw-common }
+            - secretRef: { name: wcpgw-connection-strings }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 6
+          livenessProbe:
+            tcpSocket: { port: http }
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }

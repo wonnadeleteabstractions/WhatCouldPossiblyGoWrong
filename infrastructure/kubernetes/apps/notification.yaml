@@ -1,0 +1,103 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-service
+  namespace: wcpgw
+  labels: { app: notification-service, app.kubernetes.io/part-of: wcpgw }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: notification-service }
+  template:
+    metadata:
+      labels: { app: notification-service, app.kubernetes.io/part-of: wcpgw }
+    spec:
+      containers:
+        - name: notification-service
+          image: wcpgw/notification-service:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef: { name: wcpgw-common }
+            - secretRef: { name: wcpgw-connection-strings }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 6
+          livenessProbe:
+            tcpSocket: { port: http }
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notification-service
+  namespace: wcpgw
+  labels: { app: notification-service, app.kubernetes.io/part-of: wcpgw }
+spec:
+  # Same name and port as in appsettings.Docker.json and the gateway routes: http://notification-service:8080
+  type: ClusterIP
+  selector: { app: notification-service }
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-signalr
+  namespace: wcpgw
+  labels: { app: notification-signalr, app.kubernetes.io/part-of: wcpgw }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: notification-signalr }
+  template:
+    metadata:
+      labels: { app: notification-signalr, app.kubernetes.io/part-of: wcpgw }
+    spec:
+      containers:
+        - name: notification-signalr
+          image: wcpgw/notification-signalr:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef: { name: wcpgw-common }
+            - secretRef: { name: wcpgw-connection-strings }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 6
+          livenessProbe:
+            tcpSocket: { port: http }
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notification-signalr
+  namespace: wcpgw
+  labels: { app: notification-signalr, app.kubernetes.io/part-of: wcpgw }
+spec:
+  # Same name and port as in appsettings.Docker.json and the gateway routes: http://notification-signalr:8080
+  type: ClusterIP
+  selector: { app: notification-signalr }
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

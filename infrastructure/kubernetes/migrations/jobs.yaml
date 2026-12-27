@@ -1,0 +1,131 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: blob-migrations
+  namespace: wcpgw
+  labels: { app: blob-migrations, app.kubernetes.io/part-of: wcpgw, app.kubernetes.io/component: migrations }
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels: { app: blob-migrations, app.kubernetes.io/part-of: wcpgw, app.kubernetes.io/component: migrations }
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: blob-migrations
+          image: wcpgw/blob-migrations:dev
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef: { name: wcpgw-common }
+            - secretRef: { name: wcpgw-connection-strings }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: clinical-migrations
+  namespace: wcpgw
+  labels: { app: clinical-migrations, app.kubernetes.io/part-of: wcpgw, app.kubernetes.io/component: migrations }
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels: { app: clinical-migrations, app.kubernetes.io/part-of: wcpgw, app.kubernetes.io/component: migrations }
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: clinical-migrations
+          image: wcpgw/clinical-migrations:dev
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef: { name: wcpgw-common }
+            - secretRef: { name: wcpgw-connection-strings }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: identity-migrations
+  namespace: wcpgw
+  labels: { app: identity-migrations, app.kubernetes.io/part-of: wcpgw, app.kubernetes.io/component: migrations }
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels: { app: identity-migrations, app.kubernetes.io/part-of: wcpgw, app.kubernetes.io/component: migrations }
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: identity-migrations
+          image: wcpgw/identity-migrations:dev
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef: { name: wcpgw-common }
+            - secretRef: { name: wcpgw-connection-strings }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: notification-migrations
+  namespace: wcpgw
+  labels: { app: notification-migrations, app.kubernetes.io/part-of: wcpgw, app.kubernetes.io/component: migrations }
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels: { app: notification-migrations, app.kubernetes.io/part-of: wcpgw, app.kubernetes.io/component: migrations }
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: notification-migrations
+          image: wcpgw/notification-migrations:dev
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef: { name: wcpgw-common }
+            - secretRef: { name: wcpgw-connection-strings }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: registry-migrations
+  namespace: wcpgw
+  labels: { app: registry-migrations, app.kubernetes.io/part-of: wcpgw, app.kubernetes.io/component: migrations }
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels: { app: registry-migrations, app.kubernetes.io/part-of: wcpgw, app.kubernetes.io/component: migrations }
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: registry-migrations
+          image: wcpgw/registry-migrations:dev
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef: { name: wcpgw-common }
+            - secretRef: { name: wcpgw-connection-strings }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: report-migrations
+  namespace: wcpgw
+  labels: { app: report-migrations, app.kubernetes.io/part-of: wcpgw, app.kubernetes.io/component: migrations }
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels: { app: report-migrations, app.kubernetes.io/part-of: wcpgw, app.kubernetes.io/component: migrations }
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: report-migrations
+          image: wcpgw/report-migrations:dev
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef: { name: wcpgw-common }
+            - secretRef: { name: wcpgw-connection-strings }

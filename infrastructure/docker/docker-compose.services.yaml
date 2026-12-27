@@ -1,0 +1,202 @@
+name: wcpgw-services
+
+x-build: &build
+  context: ../..
+  secrets:
+    - github_username
+    - github_token
+
+x-service: &service
+  restart: on-failure
+  networks:
+    - internal
+
+x-migrations: &migrations
+  restart: "no"
+  networks:
+    - internal
+
+services:
+  #  Migrations
+  blob-migrations:
+    <<: *migrations
+    image: wcpgw/blob-migrations:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/BlobService/src/HostSide/Migrations/Dockerfile
+
+  clinical-migrations:
+    <<: *migrations
+    image: wcpgw/clinical-migrations:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/ClinicalService/src/HostSide/Migrations/Dockerfile
+
+  identity-migrations:
+    <<: *migrations
+    image: wcpgw/identity-migrations:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/IdentityService/src/HostSide/Migrations/Dockerfile
+
+  notification-migrations:
+    <<: *migrations
+    image: wcpgw/notification-migrations:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/NotificationService/src/HostSide/Migrations/Dockerfile
+
+  registry-migrations:
+    <<: *migrations
+    image: wcpgw/registry-migrations:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/RegistryService/src/HostSide/Migrations/Dockerfile
+
+  report-migrations:
+    <<: *migrations
+    image: wcpgw/report-migrations:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/ReportService/src/HostSide/Migrations/Dockerfile
+
+  # Internal gRPC services
+  static-service:
+    <<: *service
+    image: wcpgw/static-service:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/StaticService/src/HostSide/Grpc/Dockerfile
+
+  blob-service:
+    <<: *service
+    image: wcpgw/blob-service:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/BlobService/src/HostSide/Grpc/Dockerfile
+    depends_on:
+      blob-migrations:
+        condition: service_completed_successfully
+
+  # IdentityService
+  identity-service:
+    <<: *service
+    image: wcpgw/identity-service:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/IdentityService/src/HostSide/WebApi/Dockerfile
+    depends_on:
+      identity-migrations:
+        condition: service_completed_successfully
+
+  identity-consumers:
+    <<: *service
+    image: wcpgw/identity-consumers:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/IdentityService/src/HostSide/Consumers/Dockerfile
+    depends_on:
+      identity-migrations:
+        condition: service_completed_successfully
+
+  # ClinicalService
+  clinical-service:
+    <<: *service
+    image: wcpgw/clinical-service:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/ClinicalService/src/HostSide/WebApi/Dockerfile
+    depends_on:
+      clinical-migrations:
+        condition: service_completed_successfully
+
+  clinical-consumers:
+    <<: *service
+    image: wcpgw/clinical-consumers:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/ClinicalService/src/HostSide/Consumers/Dockerfile
+    depends_on:
+      clinical-migrations:
+        condition: service_completed_successfully
+
+  # NotificationService
+  notification-service:
+    <<: *service
+    image: wcpgw/notification-service:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/NotificationService/src/HostSide/WebApi/Dockerfile
+    depends_on:
+      notification-migrations:
+        condition: service_completed_successfully
+
+  notification-signalr:
+    <<: *service
+    image: wcpgw/notification-signalr:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/NotificationService/src/HostSide/SignalR/Dockerfile
+    depends_on:
+      notification-migrations:
+        condition: service_completed_successfully
+
+  # RegistryService
+  registry-service:
+    <<: *service
+    image: wcpgw/registry-service:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/RegistryService/src/HostSide/WebApi/Dockerfile
+    depends_on:
+      registry-migrations:
+        condition: service_completed_successfully
+
+  # ReportService
+  report-service:
+    <<: *service
+    image: wcpgw/report-service:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/ReportService/src/HostSide/WebApi/Dockerfile
+    depends_on:
+      report-migrations:
+        condition: service_completed_successfully
+
+  report-consumers:
+    <<: *service
+    image: wcpgw/report-consumers:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: services/ReportService/src/HostSide/Consumers/Dockerfile
+    depends_on:
+      report-migrations:
+        condition: service_completed_successfully
+
+  # ApiGateway: the only published port
+  api-gateway:
+    <<: *service
+    image: wcpgw/api-gateway:${IMAGE_TAG:-local}
+    build:
+      <<: *build
+      dockerfile: gateway/ApiGateway/src/HostSide/Gateway/Dockerfile
+    ports:
+      - "127.0.0.1:5000:8080"
+    depends_on:
+      - identity-service
+      - clinical-service
+      - notification-service
+      - notification-signalr
+      - registry-service
+      - report-service
+
+secrets:
+  github_username:
+    environment: GITHUB_USERNAME
+  github_token:
+    environment: GITHUB_TOKEN
+
+networks:
+  internal:
+    name: wcpgw-internal-development
+    external: true
